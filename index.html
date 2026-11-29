@@ -170,7 +170,7 @@
 
 <header>
   <h1>✝️ الكنيسة الرسولية الأولى بالعزية</h1>
-  <p>منصة المتابعة الروحية • الحضور والغياب • 100 سؤال يومي • كأس العالم</p>
+  <p>منصة المتابعة الروحية • الحضور والغياب • 100 سؤال متغير يومياً • كأس العالم</p>
 </header>
 
 <div class="container">
@@ -181,7 +181,7 @@
 
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('register', this)">👤 العضوية</button>
-    <button class="tab-btn" onclick="switchTab('quiz', this)">📖 المسابقة</button>
+    <button class="tab-btn" onclick="switchTab('quiz', this)">📖 100 سؤال</button>
     <button class="tab-btn" onclick="switchTab('worldcup', this)">🌍 كأس العالم</button>
     <button class="tab-btn" onclick="switchTab('leaderboard', this)">🏆 المتصدرين</button>
     <button class="tab-btn" onclick="switchTab('chat', this)">💬 تواصل وصلاة</button>
@@ -246,20 +246,24 @@
     </div>
   </div>
 
-  <!-- 2. المسابقة اليومية / أسئلة الدرس -->
+  <!-- 2. المسابقة اليومية 100 سؤال متغير كل يوم عن اليوم السابق -->
   <div id="quiz" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">📖 مسابقة الكتاب المقدس والدرس</h2>
-        <span id="activeTopicBadge" class="badge badge-gold">الوضع: 100 سؤال يومي</span>
+        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">📖 المسابقة اليومية (100 سؤال متغير عن أمس)</h2>
+        <span id="activeTopicBadge" class="badge badge-gold">الوضع: 100 سؤال متغير اليوم</span>
       </div>
       <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin:10px 0; font-weight:700;">
-        <span id="qProgress">السؤال 1</span>
-        <span id="qCompletedToday">مُجاب: 0</span>
+        <span id="qProgress">السؤال 1 من 100</span>
+        <span id="qCompletedToday">مُجاب اليوم: 0</span>
         <span id="qScore">مجموع نقاطك: 0</span>
       </div>
-      <h3 id="questionText" style="font-size:1.05rem;">جاري تحميل الأسئلة...</h3>
+      <h3 id="questionText" style="font-size:1.05rem;">جاري تحميل أسئلة اليوم...</h3>
       <div id="optionsContainer"></div>
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <button class="btn btn-dark btn-sm" style="flex:1;" onclick="prevQuestion()">⬅️ السؤال السابق</button>
+        <button class="btn btn-primary btn-sm" style="flex:1;" onclick="nextQuestion()">السؤال التالي ➡️</button>
+      </div>
     </div>
   </div>
 
@@ -325,7 +329,7 @@
     </div>
   </div>
 
-  <!-- 6. لوحة تحكم الخادم -->
+  <!-- 6. لوحة تحكم الخادم الكاملة -->
   <div id="admin" class="section">
     <div class="card" id="adminLoginCard">
       <h2>🛡️ دخول لوحة تحكم الخادم</h2>
@@ -346,11 +350,51 @@
           <span id="activeAdminBadge" class="badge badge-ok">🛡️ الخادم الحالي: -</span>
           <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">تسجيل خروج</button>
         </div>
-        <h2>📚 تحديد وإضافة أسئلة على درس أو موضوع</h2>
+        <h2>✨ التحكم في آية اليوم وقراءة الكتاب المقدس</h2>
+        <div class="form-group">
+          <label>نص آية اليوم وقراءة اليوم (يظهر للجميع فور حفظه)</label>
+          <textarea id="customVerseInput" rows="2" placeholder="اكتب آية اليوم والقراءة اليومية..."></textarea>
+        </div>
+        <button class="btn btn-gold" onclick="saveCustomDailyVerse()">💾 حفظ آية اليوم في قاعدة البيانات</button>
+      </div>
+
+      <div class="card">
+        <h2>🤖 ربط الخادم بـ Gemini AI لتوليد أسئلة الدرس والموضوع</h2>
+        <div class="form-group">
+          <label>مفتاح Gemini API Key (يُحفظ في قاعدة البيانات للخدام)</label>
+          <input type="password" id="geminiApiKeyInput" placeholder="AIzaSy..." />
+        </div>
+        <button class="btn btn-dark" onclick="saveGeminiApiKey()">🔑 حفظ مفتاح Gemini في قاعدة البيانات</button>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;" />
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>الدرس أو الموضوع المطلوب توليد أسئلة له</label>
+            <input type="text" id="aiTopicInput" placeholder="مثال: درس الخدمة - يوحنا 13 أو سفر المزامير" />
+          </div>
+          <div class="form-group">
+            <label>عدد الأسئلة (1 إلى 10)</label>
+            <input type="number" id="aiCountInput" min="1" max="10" value="4" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>إضافة الأسئلة المولدة إلى:</label>
+          <select id="aiTargetSelect">
+            <option value="LESSON">مسابقة الدرس / الموضوع (+10 نقاط)</option>
+            <option value="WORLDCUP">أسئلة كأس العالم (+15 نقطة)</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="generateQuestionsWithGemini()">✨ توليد الأسئلة بواسطة Gemini وإضافتها تلقائياً</button>
+        <div id="geminiStatusText" style="margin-top:8px; font-weight:700; color:var(--gold);"></div>
+      </div>
+
+      <div class="card">
+        <h2>📚 تحديد وإضافة أسئلة يدوياً على درس أو موضوع</h2>
         <div class="form-group">
           <label>تحديد درس / موضوع للمسابقة الحالية:</label>
           <select id="selectedLessonFilter" onchange="applyLessonFilter(this.value)">
-            <option value="ALL_100">الوضع الافتراضي (100 سؤال يومي متنوع)</option>
+            <option value="ALL_100">الوضع الافتراضي (100 سؤال متغير يومياً)</option>
           </select>
         </div>
 
@@ -436,7 +480,7 @@
       </div>
 
       <div class="card">
-        <h2>📋 كشف الحضور والغياب وإدارة الأعضاء</h2>
+        <h2>📋 كشف الحضور والغياب وإدارة الأعضاء والنقاط</h2>
         <div class="filter-row">
           <input type="text" id="adminSearchInput" placeholder="🔍 ابحث بالاسم أو رقم الهاتف..." oninput="renderAdminTable()" />
           <select id="adminGroupFilter" onchange="renderAdminTable()">
@@ -498,7 +542,9 @@
     wcOpen: false,
     customQuestions: [],
     activeTopic: "ALL_100",
-    cloudPassHash: ""
+    cloudPassHash: "",
+    geminiApiKey: "",
+    customVerse: ""
   };
   let currentUser = JSON.parse(localStorage.getItem("church_current_user") || "null");
   let currentAdminName = localStorage.getItem("church_admin_name") || "";
@@ -537,6 +583,10 @@
   ];
 
   function renderDailyVerse() {
+    if (churchState.customVerse) {
+      document.getElementById("dailyVerseText").textContent = churchState.customVerse;
+      return;
+    }
     const daySeed = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
     document.getElementById("dailyVerseText").textContent = DAILY_VERSES[daySeed % DAILY_VERSES.length];
   }
@@ -592,7 +642,7 @@
     renderAll();
   }
 
-  const BIBLE_100_BANK = [
+  const BIBLE_120_BANK = [
     { q: "من هو النبي الذي ابتلعه الحوت ثلاثة أيام؟", opts: ["يونان", "إيليا", "أرميا", "دانيال"], a: 0 },
     { q: "كم عدد تلاميذ السيد المسيح؟", opts: ["7", "10", "12", "70"], a: 2 },
     { q: "في أي مدينة وُلد السيد المسيح؟", opts: ["الناصرة", "بيت لحم", "أورشليم", "أريحا"], a: 1 },
@@ -692,22 +742,43 @@
     { q: "من هو الشاب الذي سقط من الطابق الثالث أثناء عظة بولس فأقامه بولس حياً؟", opts: ["أفتيخوس", "تيموثاوس", "تيطس", "أنسيمس"], a: 0 },
     { q: "من هو الابن الروحي لبولس الرسول الذي كتب له رسالتين باسمه؟", opts: ["تيموثاوس", "فليمون", "لوقا", "مرقس"], a: 0 },
     { q: "كم عدد الأسفار الشعرية في العهد القديم (أيوب، المزامير، الأمثال، الجامعة، نشيد الأنشاد)؟", opts: ["3 أسفار", "5 أسفار", "7 أسفار", "4 أسفار"], a: 1 },
-    { q: "ما هي آخر كلمات السيد المسيح على الصليب في إنجيل يوحنا؟", opts: ["قد أُكمل", "يا أبتاه اغفر لهم", "اليوم تكون معي في الفردوس", "أنا عطشان"], a: 0 }
+    { q: "ما هي آخر كلمات السيد المسيح على الصليب في إنجيل يوحنا؟", opts: ["قد أُكمل", "يا أبتاه اغفر لهم", "اليوم تكون معي في الفردوس", "أنا عطشان"], a: 0 },
+    { q: "من هو الرجل الذي نزل من أورشليم إلى أريحا فوقع بين لصوص؟", opts: ["السامري الصالح", "الذي وقع بين لصوص", "بارتيماوس", "فيليب"], a: 1 },
+    { q: "كم يوماً أقام السيد المسيح على الأرض بعد قيامته قبل الصعود؟", opts: ["20 يوماً", "30 يوماً", "40 يوماً", "50 يوماً"], a: 2 },
+    { q: "في أي يوم حلّ الروح القدس على التلاميذ في العلية؟", opts: ["يوم الفصح", "يوم الخمسين", "يوم المظال", "يوم السبت"], a: 1 },
+    { q: "من هي المرأة الخياطة المحسنة التي أقامها بطرس في يافا؟", opts: ["طابيثا (دوركاس)", "ليديا", "برسكلا", "فيبي"], a: 0 },
+    { q: "ما اسم بائعة الأرجوان في فيلبي التي آمنت على يد بولس؟", opts: ["ليديا", "طابيثا", "أفرامية", "مريم"], a: 0 },
+    { q: "من هو رفيق بولس الرسول الذي كان يرافقه في رحلاته وكتب سفر الأعمال؟", opts: ["لوقا", "مرقس", "برنابا", "أبولّوس"], a: 0 },
+    { q: "ما اسم السفر الذي يليه سفر القضاة مباشرة؟", opts: ["راعوث", "صموئيل الأول", "الملوك الأول", "التكوين"], a: 0 },
+    { q: "من هو الملك الذي رأى رؤيا التمثال ذي الرأس الذهبي؟", opts: ["نبوخذنصر", "بيلشاصر", "كورش", "داريوس"], a: 0 },
+    { q: "من هو النبي الذي كتب سفر المراثي بعد سقوط أورشليم؟", opts: ["إرميا", "إشعياء", "حزقيال", "دانيال"], a: 0 },
+    { q: "ما اسم السفر الذي يقع بين أيوب والمزامير؟", opts: ["المزامير يأتي بعد أيوب مباشرة", "الأمثال", "الجامعة", "نشيد الأنشاد"], a: 0 },
+    { q: "من الذي صارع الله ورفض أن يطلقه ما لم يباركه؟", opts: ["يعقوب", "موسى", "يشوع", "إيليا"], a: 0 },
+    { q: "كم عدد الكنائس السبع المذكورة في سفر الرؤيا؟", opts: ["5 كنائس", "7 كنائس", "10 كنائس", "12 كنيسة"], a: 1 },
+    { q: "من هو التلميذ الذي أُعطيت له مفاتيح ملكوت السماوات بحسب إنجيل متى؟", opts: ["بطرس", "يوحنا", "يعقوب", "أندراوس"], a: 0 },
+    { q: "ما اسم الجبل الذي تجلى عليه السيد المسيح أمام بطرس ويعقوب ويوحنا؟", opts: ["جبل التجلي / طابور", "جبل الكرمل", "جبل نبو", "جبل حوريب"], a: 0 },
+    { q: "من هما النبيان اللذان ظهرا مع السيد المسيح وقت التجلي؟", opts: ["موسى وإيليا", "إشعياء وإرميا", "إيليا وأليشع", "موسى ويشوع"], a: 0 },
+    { q: "كم عدد الشماسين السبعة الذين اختيروا للخدمة في أعمال الرسل 6؟", opts: ["5", "7", "10", "12"], a: 1 },
+    { q: "من هو الخصي الحبشي الذي عمّده فيلبس الرسول؟", opts: ["وزير كنداكة ملكة الحبشة", "كرنيليوس", "سرجيوس بولس", "يوليوس"], a: 0 },
+    { q: "ما اسم المدينة التي كان فيها بولس وسيلا في السجن فسبّحا الله عند منتصف الليل؟", opts: ["فيلبي", "تسالونيكي", "بيرية", "أثينا"], a: 0 },
+    { q: "من هو الشيخ البار الذي حمل السيد المسيح على ذراعيه في الهيكل وقال الآن أطلق عبدك؟", opts: ["سمعان الشيخ", "زكريا", "حنانيا", "أغابوس"], a: 0 },
+    { q: "ما اسم النبية المسنة التي كانت في الهيكل وتحدثت عن المسيح؟", opts: ["حنة بنت فنوئيل", "دبورة", "خلدة", "مريم"], a: 0 },
+    { q: "ما هي وصية السيد المسيح العظمى الأولى؟", opts: ["تحب الرب إلهك من كل قلبك ونفسك وفكرك", "لا تسرق", "أكرم أباك وأمك", "لا تشهد بالزور"], a: 0 }
   ];
 
   function generateDaily100Questions() {
-    const daySeed = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
-    const list = [...BIBLE_100_BANK];
-    let seed = daySeed * 9301 + 49297;
+    const dayIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+    const list = [...BIBLE_120_BANK];
+    let seed = (dayIndex * 2654435761) >>> 0;
     for (let i = list.length - 1; i > 0; i--) {
-      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      seed = ((seed * 1664525) + 1013904223) >>> 0;
       const j = seed % (i + 1);
       [list[i], list[j]] = [list[j], list[i]];
     }
-    dailyQuestions = list.map((item, idx) => ({
-      id: "d100_" + idx,
-      topic: "100 سؤال يومي",
-      q: `(سؤال اليوم #${idx + 1}) ${item.q}`,
+    dailyQuestions = list.slice(0, 100).map((item, idx) => ({
+      id: `d_${dayIndex}_${idx}`,
+      topic: "100 سؤال متغير يومياً",
+      q: `(سؤال اليوم #${idx + 1} - يوم ${todayKey}) ${item.q}`,
       opts: item.opts,
       a: item.a
     }));
@@ -727,6 +798,24 @@
     return dailyQuestions;
   }
 
+  function nextQuestion() {
+    const pool = getActiveQuizPool();
+    if (!pool.length) return;
+    currentQuestionIdx = (currentQuestionIdx + 1) % pool.length;
+    savedProgress.idx = currentQuestionIdx;
+    localStorage.setItem("church_quiz_progress_" + todayKey, JSON.stringify(savedProgress));
+    renderQuiz();
+  }
+
+  function prevQuestion() {
+    const pool = getActiveQuizPool();
+    if (!pool.length) return;
+    currentQuestionIdx = (currentQuestionIdx - 1 + pool.length) % pool.length;
+    savedProgress.idx = currentQuestionIdx;
+    localStorage.setItem("church_quiz_progress_" + todayKey, JSON.stringify(savedProgress));
+    renderQuiz();
+  }
+
   function renderQuiz() {
     if (!dailyQuestions.length) generateDaily100Questions();
     const pool = getActiveQuizPool();
@@ -737,7 +826,7 @@
     if (churchState.activeTopic && churchState.activeTopic !== "ALL_100") {
       badge.textContent = churchState.activeTopic === "ALL_CUSTOM" ? "الوضع: أسئلة الدروس المضافة" : `الدرس: ${churchState.activeTopic}`;
     } else {
-      badge.textContent = "الوضع: 100 سؤال يومي";
+      badge.textContent = "الوضع: 100 سؤال متغير عن أمس";
     }
 
     document.getElementById("qProgress").textContent = `السؤال ${currentQuestionIdx + 1} من ${pool.length}`;
@@ -809,6 +898,117 @@
     }, 700);
   }
 
+  async function saveCustomDailyVerse() {
+    const verseText = document.getElementById("customVerseInput").value.trim();
+    if (!verseText) {
+      alert("اكتب نص الآية والقراءة اليومية أولاً.");
+      return;
+    }
+    try {
+      await sbFetch("messages", "?sender=eq.VERSE_CONTROL", "DELETE");
+      await sbFetch("messages", "", "POST", [{
+        sender: "VERSE_CONTROL",
+        text: verseText,
+        time: currentAdminName || "الخادم"
+      }]);
+      churchState.customVerse = verseText;
+      await pullFromCloud(false);
+      alert("✅ تم حفظ آية اليوم وتحديثها للجميع!");
+    } catch (err) {
+      alert("تعذر حفظ آية اليوم: " + err.message);
+    }
+  }
+
+  async function saveGeminiApiKey() {
+    const key = document.getElementById("geminiApiKeyInput").value.trim();
+    if (!key) {
+      alert("أدخل مفتاح Gemini API أولاً.");
+      return;
+    }
+    try {
+      await sbFetch("messages", "?sender=eq.GEMINI_KEY", "DELETE");
+      await sbFetch("messages", "", "POST", [{
+        sender: "GEMINI_KEY",
+        text: key,
+        time: currentAdminName || "الخادم"
+      }]);
+      churchState.geminiApiKey = key;
+      await pullFromCloud(false);
+      alert("✅ تم حفظ مفتاح Gemini في قاعدة البيانات بنجاح!");
+    } catch (err) {
+      alert("تعذر حفظ المفتاح: " + err.message);
+    }
+  }
+
+  async function generateQuestionsWithGemini() {
+    const apiKey = document.getElementById("geminiApiKeyInput").value.trim() || churchState.geminiApiKey;
+    const topic = document.getElementById("aiTopicInput").value.trim();
+    const count = Math.min(10, Math.max(1, Number(document.getElementById("aiCountInput").value) || 4));
+    const target = document.getElementById("aiTargetSelect").value;
+    const statusEl = document.getElementById("geminiStatusText");
+
+    if (!apiKey) {
+      alert("برجاء إدخال مفتاح Gemini API أولاً.");
+      return;
+    }
+    if (!topic) {
+      alert("برجاء كتابة اسم الدرس أو الموضوع.");
+      return;
+    }
+
+    statusEl.textContent = "⏳ جاري توليد الأسئلة بواسطة Gemini...";
+
+    const prompt = `أنشئ ${count} أسئلة اختيار من متعدد باللغة العربية عن الدرس أو الموضوع التالي في الكتاب المقدس / الخدمة: "${topic}".
+أعد النتيجة بصيغة JSON فقط كـ Array بهذا الشكل الدقيق بدون أي نص إضافي أو علامات markdown:
+[{"q":"نص السؤال","opts":["اختيار 1","اختيار 2","اختيار 3","اختيار 4"],"a":0}]
+حيث "a" هو رقم الاختيار الصحيح من 0 إلى 3.`;
+
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }]
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data?.error?.message || "خطأ في الاتصال بـ Gemini");
+      }
+
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const cleanJson = rawText.replace(/```json|```/gi, "").trim();
+      const parsedArray = JSON.parse(cleanJson);
+      if (!Array.isArray(parsedArray) || !parsedArray.length) {
+        throw new Error("لم يتم استلام أسئلة صالحة من Gemini");
+      }
+
+      for (let i = 0; i < parsedArray.length; i++) {
+        const item = parsedArray[i];
+        if (!item.q || !Array.isArray(item.opts) || item.opts.length < 4) continue;
+        const payloadObj = {
+          id: `ai_${Date.now()}_${i}`,
+          topic,
+          q: item.q,
+          opts: item.opts.slice(0, 4),
+          a: Number(item.a) || 0,
+          target
+        };
+        await sbFetch("messages", "", "POST", [{
+          sender: "CUSTOM_Q",
+          text: JSON.stringify(payloadObj),
+          time: currentAdminName || "Gemini"
+        }]);
+      }
+
+      statusEl.textContent = `✅ تم توليد وإضافة ${parsedArray.length} أسئلة بنجاح!`;
+      await pullFromCloud(false);
+    } catch (err) {
+      statusEl.textContent = "❌ فشل التوليد: " + err.message;
+      alert("تعذر توليد الأسئلة من Gemini:\n" + err.message);
+    }
+  }
+
   async function addCustomQuestion() {
     const topic = document.getElementById("newQTopic").value.trim() || "درس عام";
     const q = document.getElementById("newQText").value.trim();
@@ -851,6 +1051,21 @@
     }
   }
 
+  async function deleteCustomQuestion(qId) {
+    try {
+      const targetRow = churchState.messages.find(m => {
+        if (m.sender !== "CUSTOM_Q") return false;
+        try { return JSON.parse(m.text).id === qId; } catch (_) { return false; }
+      });
+      if (targetRow && targetRow.id) {
+        await sbFetch("messages", `?id=eq.${encodeURIComponent(targetRow.id)}`, "DELETE");
+      }
+      await pullFromCloud(false);
+    } catch (err) {
+      alert("تعذر حذف السؤال: " + err.message);
+    }
+  }
+
   async function applyLessonFilter(topicVal) {
     currentQuestionIdx = 0;
     try {
@@ -869,10 +1084,20 @@
   function renderAdminQuestionsManager() {
     const selectEl = document.getElementById("selectedLessonFilter");
     const listEl = document.getElementById("customQuestionsList");
+    const verseInput = document.getElementById("customVerseInput");
+    const geminiInput = document.getElementById("geminiApiKeyInput");
+
+    if (verseInput && !verseInput.value && churchState.customVerse) {
+      verseInput.value = churchState.customVerse;
+    }
+    if (geminiInput && !geminiInput.value && churchState.geminiApiKey) {
+      geminiInput.value = churchState.geminiApiKey;
+    }
+
     if (!selectEl || !listEl) return;
 
     const lessonTopics = [...new Set(churchState.customQuestions.filter(q => q.target === "LESSON").map(q => q.topic))];
-    let optionsHtml = `<option value="ALL_100">الوضع الافتراضي (100 سؤال يومي متنوع)</option>`;
+    let optionsHtml = `<option value="ALL_100">الوضع الافتراضي (100 سؤال متغير يومياً)</option>`;
     if (churchState.customQuestions.some(q => q.target === "LESSON")) {
       optionsHtml += `<option value="ALL_CUSTOM">كل أسئلة الدروس المضافة</option>`;
     }
@@ -883,7 +1108,7 @@
     selectEl.value = churchState.activeTopic || "ALL_100";
 
     if (!churchState.customQuestions.length) {
-      listEl.innerHTML = "<p style='color:var(--muted); font-size:0.85rem;'>لا توجد أسئلة مضافة يدوياً بعد.</p>";
+      listEl.innerHTML = "<p style='color:var(--muted); font-size:0.85rem;'>لا توجد أسئلة مضافة بعد.</p>";
       return;
     }
 
@@ -894,6 +1119,7 @@
           <div style="font-weight:700; margin-top:4px;">${item.q}</div>
           <small style="color:var(--muted);">الإجابة الصحيحة: ${item.opts[item.a]}</small>
         </div>
+        <button class="btn btn-danger btn-sm" onclick="deleteCustomQuestion('${item.id}')">حذف</button>
       </div>
     `).join("");
   }
@@ -1177,7 +1403,7 @@
 
   function renderChat() {
     const box = document.getElementById("chatBox");
-    const hiddenSenders = ["WC_CONTROL", "CUSTOM_Q", "TOPIC_CONTROL", "PASS_CONTROL"];
+    const hiddenSenders = ["WC_CONTROL", "CUSTOM_Q", "TOPIC_CONTROL", "PASS_CONTROL", "GEMINI_KEY", "VERSE_CONTROL"];
     const visibleMsgs = churchState.messages.filter(m => !hiddenSenders.includes(m.sender));
     box.innerHTML = visibleMsgs.slice(-60).map(m => `
       <div class="msg">
@@ -1311,6 +1537,18 @@
     }
   }
 
+  async function adjustMemberPoints(memberId, delta) {
+    const member = churchState.members.find(m => m.id === memberId);
+    if (!member) return;
+    const nextPoints = Math.max(0, (member.points || 0) + delta);
+    try {
+      await sbFetch("members", `?id=eq.${encodeURIComponent(memberId)}`, "PATCH", { points: nextPoints });
+      await pullFromCloud(false);
+    } catch (err) {
+      alert("تعذر تعديل النقاط: " + err.message);
+    }
+  }
+
   function renderServantsReport(selectedDate, presentIds) {
     const servants = churchState.members.filter(m => m.group === "خدام");
     const presentServantsCount = servants.filter(s => presentIds.includes(s.id)).length;
@@ -1368,7 +1606,13 @@
         <tr>
           <td><strong>${m.name}</strong> ${repeatedAbsenceAlert}<br><small>${m.phone}</small></td>
           <td>${m.group}</td>
-          <td>${m.points || 0}</td>
+          <td>
+            <strong>${m.points || 0}</strong>
+            <div style="display:flex; gap:4px; margin-top:4px;">
+              <button class="btn btn-success btn-sm" onclick="adjustMemberPoints('${m.id}', 10)">+10</button>
+              <button class="btn btn-dark btn-sm" onclick="adjustMemberPoints('${m.id}', -10)">-10</button>
+            </div>
+          </td>
           <td>
             <span class="badge ${isPresent ? 'badge-ok' : 'badge-warn'}">
               ${isPresent ? 'حاضر ✅' : 'غائب ⚠️'}
@@ -1476,7 +1720,7 @@
       const [membersRows, attRows, msgRows] = await Promise.all([
         sbFetch("members", "?order=points.desc"),
         sbFetch("attendance", ""),
-        sbFetch("messages", "?order=id.asc&limit=150")
+        sbFetch("messages", "?order=id.asc&limit=180")
       ]);
 
       churchState.members = membersRows.map(r => ({
@@ -1507,6 +1751,12 @@
         churchState.cloudPassHash = passMsgs[passMsgs.length - 1].text;
         localStorage.setItem("church_shared_pass_hash", churchState.cloudPassHash);
       }
+
+      const geminiMsgs = msgRows.filter(m => m.sender === "GEMINI_KEY");
+      churchState.geminiApiKey = geminiMsgs.length > 0 ? geminiMsgs[geminiMsgs.length - 1].text : "";
+
+      const verseMsgs = msgRows.filter(m => m.sender === "VERSE_CONTROL");
+      churchState.customVerse = verseMsgs.length > 0 ? verseMsgs[verseMsgs.length - 1].text : "";
 
       const parsedCustom = [];
       msgRows.filter(m => m.sender === "CUSTOM_Q").forEach(m => {
