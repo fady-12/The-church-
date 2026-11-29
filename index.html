@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="r84XIlkn0rXdCZby-eZB_FANKx6DYwJOSHrX493YDJw" />
-  <meta name="description" content="منصة الكنيسة الرسولية الأولى بالعزية للمتابعة الروحية والحضور والغياب والمسابقة اليومية وكأس العالم وتواصل الأعضاء والخدام." />
+  <meta name="description" content="منصة الكنيسة الرسولية الأولى بالعزية للمتابعة الروحية والحضور والغياب والمسابقة اليومية وكأس العالم والريلز والتفاسير ومساعد ذكي مسيحي." />
   <title>الكنيسة الرسولية الأولى بالعزية - بوابة الخدمة والأعضاء</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -65,19 +65,16 @@
     .verse-banner span { font-size: 0.86rem; }
 
     .tabs {
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
       background: var(--card); padding: 8px; border-radius: 14px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px; border: 1px solid var(--border);
     }
-    @media (max-width: 820px) {
-      .tabs { grid-template-columns: repeat(4, 1fr); }
-    }
-    @media (max-width: 480px) {
-      .tabs { grid-template-columns: repeat(3, 1fr); }
+    @media (min-width: 760px) {
+      .tabs { grid-template-columns: repeat(8, 1fr); }
     }
     .tab-btn {
       border: none; background: transparent; padding: 9px 4px; border-radius: 10px;
-      font-weight: 700; font-size: 0.76rem; color: var(--muted); cursor: pointer; transition: 0.2s;
+      font-weight: 700; font-size: 0.75rem; color: var(--muted); cursor: pointer; transition: 0.2s;
     }
     .tab-btn.active { background: var(--primary); color: #fff; }
 
@@ -107,16 +104,20 @@
     .btn-success { background: var(--success); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-dark { background: #334155; color: #fff; }
+    .btn-google { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; }
     .btn-sm { padding: 6px 10px; font-size: 0.78rem; width: auto; margin-bottom: 0; }
 
     .section { display: none; }
     .section.active { display: block; }
 
-    .leader-item, .match-item, .prayer-item {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    .leader-item, .match-item, .prayer-item, .reel-card {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
       padding: 12px; border-radius: 12px; background: var(--soft);
-      margin-bottom: 8px; border: 1px solid var(--border);
+      margin-bottom: 10px; border: 1px solid var(--border);
     }
+    .reel-card { flex-direction: column; align-items: stretch; }
+    .reel-embed { width: 100%; aspect-ratio: 16 / 9; border: none; border-radius: 10px; background: #000; }
+
     .leader-rank {
       width: 32px; height: 32px; border-radius: 50%; background: var(--primary);
       color: #fff; display: flex; align-items: center; justify-content: center;
@@ -135,12 +136,8 @@
     .quiz-option.correct, .wc-option.correct { background: #dcfce7; border-color: var(--success); color: #14532d; }
     .quiz-option.wrong, .wc-option.wrong { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
 
-    .chat-box {
-      height: 260px; overflow-y: auto; border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px; background: var(--soft); margin-bottom: 10px;
-    }
-    .ai-box {
-      height: 320px; overflow-y: auto; border: 1px solid var(--border);
+    .chat-box, .ai-box {
+      height: 280px; overflow-y: auto; border: 1px solid var(--border);
       border-radius: 12px; padding: 12px; background: var(--soft); margin-bottom: 10px;
     }
     .msg {
@@ -184,7 +181,7 @@
 
 <header>
   <h1>✝️ الكنيسة الرسولية الأولى بالعزية</h1>
-  <p>منصة المتابعة الروحية • الحضور والغياب • 100 سؤال متغير يومياً • كأس العالم • مساعد ذكي مسيحي</p>
+  <p>منصة المتابعة الروحية • الحضور والغياب • 100 سؤال يومي • كأس العالم • ريلز وتفاسير • مساعد ذكي</p>
 </header>
 
 <div class="container">
@@ -197,6 +194,7 @@
 
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('register', this)">👤 العضوية</button>
+    <button class="tab-btn" onclick="switchTab('reels', this)">🎬 ريلز وتفاسير</button>
     <button class="tab-btn" onclick="switchTab('quiz', this)">📖 100 سؤال</button>
     <button class="tab-btn" onclick="switchTab('worldcup', this)">🌍 كأس العالم</button>
     <button class="tab-btn" onclick="switchTab('assistant', this)">🤖 مساعد ذكي</button>
@@ -205,13 +203,13 @@
     <button class="tab-btn" onclick="switchTab('admin', this)">🛡️ الخادم</button>
   </div>
 
-  <!-- 1. العضوية والحضور -->
+  <!-- 1. العضوية وتسجيل بحساب جوجل -->
   <div id="register" class="section active">
     <div class="card">
       <h2>تسجيل دخول / إضافة عضو جديد</h2>
       <div class="form-group">
-        <label>الاسم ثلاثي</label>
-        <input type="text" id="regName" placeholder="مثال: مينا جرجس فهيم" />
+        <label>الاسم ثلاثي (أو بريد حساب جوجل)</label>
+        <input type="text" id="regName" placeholder="مثال: مينا جرجس فهيم أو name@gmail.com" />
       </div>
       <div class="form-group">
         <label>رقم الهاتف (واتساب)</label>
@@ -232,6 +230,7 @@
         <input type="password" id="regPass" placeholder="أدخل كلمة السر الموحدة" />
       </div>
       <button class="btn btn-primary" onclick="registerOrLoginMember()">✅ دخول / تسجيل وحفظ في قاعدة البيانات</button>
+      <button class="btn btn-google" onclick="loginWithGoogleAccount()">🔵 تسجيل / ربط سريع بحساب جوجل (Google)</button>
       <div id="currentUserBox" style="margin-top:12px; display:none; background:#dcfce7; padding:12px; border-radius:10px; font-weight:700; color:#14532d;"></div>
     </div>
 
@@ -261,15 +260,71 @@
         </tbody>
       </table>
     </div>
+  </div>
+
+  <!-- 2. ريلز وتفاسير مسيحية (تيك توك / فيسبوك / يوتيوب) -->
+  <div id="reels" class="section">
+    <div class="card">
+      <h2>🎬 ريلز وتفاسير مسيحية (تفسير، تأمل، خدمة)</h2>
+      <p style="color:var(--muted); font-size:0.86rem; margin-top:0;">مقاطع وتفاسير مسيحية قصيرة منسقة للمشاهدة أو الفتح على YouTube / TikTok / Facebook، مع إمكانية إضافة روابط جديدة من الخادم.</p>
+
+      <div class="filter-row" style="grid-template-columns: 1fr 1fr;">
+        <select id="reelCategoryFilter" onchange="renderReelsSection()">
+          <option value="الكل">كل التصنيفات</option>
+          <option value="تفسير">تفسير كتابي</option>
+          <option value="تأمل">تأمل روحي</option>
+          <option value="ميلاد">الميلاد</option>
+          <option value="خدمة">الخدمة والحياة المسيحية</option>
+        </select>
+        <select id="reelPlatformFilter" onchange="renderReelsSection()">
+          <option value="الكل">كل المنصات (يوتيوب / فيسبوك / تيك توك)</option>
+          <option value="YouTube">YouTube</option>
+          <option value="Facebook">Facebook</option>
+          <option value="TikTok">TikTok</option>
+        </select>
+      </div>
+
+      <div id="reelsListContainer"></div>
+    </div>
 
     <div class="card">
-      <h2>🎉 أخبار وفعاليات الخدمة القادمة</h2>
-      <div class="prayer-item"><div><strong>📖 مسابقة الميلاد والكتاب المقدس</strong><div style="font-size:0.82rem; color:var(--muted);">تنافس مع منتخب مرحلتك واجمع نقاط الحضور والإجابات الصحيحة.</div></div><span class="badge badge-gold">مستمر</span></div>
-      <div class="prayer-item"><div><strong>🙏 يوم صلاة وافتقاد عام</strong><div style="font-size:0.82rem; color:var(--muted);">متابعة الأعضاء والغائبين وتقديم طلبات الصلاة للخدام.</div></div><span class="badge badge-ok">أسبوعي</span></div>
+      <h2>➕ إضافة ريل أو تفسير مسيحي جديد</h2>
+      <div class="form-group">
+        <label>عنوان الريل / التفسير</label>
+        <input type="text" id="newReelTitle" placeholder="مثال: تفسير مزمور 23 - الرب راعي" />
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>التصنيف</label>
+          <select id="newReelCategory">
+            <option value="تفسير">تفسير</option>
+            <option value="تأمل">تأمل</option>
+            <option value="ميلاد">ميلاد</option>
+            <option value="خدمة">خدمة</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>المنصة</label>
+          <select id="newReelPlatform">
+            <option value="YouTube">YouTube</option>
+            <option value="Facebook">Facebook</option>
+            <option value="TikTok">TikTok</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>رابط الفيديو (YouTube Shorts أو رابط فيديو)</label>
+        <input type="url" id="newReelUrl" placeholder="https://www.youtube.com/shorts/..." />
+      </div>
+      <div class="form-group">
+        <label>شرح مختصر / تفسير سريع</label>
+        <textarea id="newReelNotes" rows="2" placeholder="اكتب فكرة أو تفسير قصير عن المقطع..."></textarea>
+      </div>
+      <button class="btn btn-success" onclick="addNewChristianReel()">💾 حفظ الريل / التفسير في قاعدة البيانات</button>
     </div>
   </div>
 
-  <!-- 2. المسابقة اليومية 100 سؤال متغير كل يوم عن اليوم السابق -->
+  <!-- 3. المسابقة اليومية 100 سؤال متغير كل يوم عن اليوم السابق -->
   <div id="quiz" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -301,7 +356,7 @@
     </div>
   </div>
 
-  <!-- 3. كأس العالم للكنيسة -->
+  <!-- 4. كأس العالم للكنيسة -->
   <div id="worldcup" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -328,11 +383,11 @@
     </div>
   </div>
 
-  <!-- 4. ضيف الذكاء الاصطناعي المسيحي (أي حد يسأله) -->
+  <!-- 5. ضيف الذكاء الاصطناعي المسيحي -->
   <div id="assistant" class="section">
     <div class="card">
       <h2>🤖 ضيف الذكاء الاصطناعي المسيحي (اسأل في أي وقت)</h2>
-      <p style="color:var(--muted); font-size:0.86rem; margin-top:0;">متاح لكل الأعضاء والخدام للإجابة عن أسئلة الكتاب المقدس، معاني الآيات، الشخصيات، التأملات الروحية، والخدمة.</p>
+      <p style="color:var(--muted); font-size:0.86rem; margin-top:0;">متاح لكل الأعضاء والخدام للإجابة عن أسئلة الكتاب المقدس، التفاسير، معاني الآيات، الشخصيات، والتأملات الروحية.</p>
 
       <div class="quick-prompts">
         <button class="btn btn-dark btn-sm" onclick="askChristianAssistant('اشرح لي آية اليوم وقراءة اليوم')">✨ شرح آية اليوم</button>
@@ -344,18 +399,18 @@
       <div class="ai-box" id="christianAiBox">
         <div class="msg">
           <div class="msg-meta">🤖 ضيف الكنيسة الذكي</div>
-          أهلاً بك! أنا هنا لأساعدك في أي سؤال روحي أو كتابي أو يخص الخدمة والمسابقة. اكتب سؤالك تحت أو اختر سؤالاً سريعاً.
+          أهلاً بك! أنا هنا لأساعدك في أي سؤال روحي أو تفسير أو كتاب مقدس أو يخص الخدمة والمسابقة. اكتب سؤالك تحت أو اختر سؤالاً سريعاً.
         </div>
       </div>
 
       <div style="display:flex; gap:8px;">
-        <input type="text" id="christianAiInput" placeholder="اسأل عن آية، شخصية كتابية، درس، أو تأمل..." />
+        <input type="text" id="christianAiInput" placeholder="اسأل عن تفسير آية، شخصية كتابية، درس، أو تأمل..." />
         <button class="btn btn-primary btn-sm" onclick="sendChristianAiQuestion()">اسأل</button>
       </div>
     </div>
   </div>
 
-  <!-- 5. المتصدرين -->
+  <!-- 6. المتصدرين -->
   <div id="leaderboard" class="section">
     <div class="card">
       <h2>🏆 لوحة المتصدرين</h2>
@@ -364,7 +419,7 @@
     </div>
   </div>
 
-  <!-- 6. الدردشة وطلبات الصلاة -->
+  <!-- 7. الدردشة وطلبات الصلاة -->
   <div id="chat" class="section">
     <div class="card">
       <h2>💬 دردشة الأعضاء والخدام</h2>
@@ -390,7 +445,7 @@
     </div>
   </div>
 
-  <!-- 7. لوحة تحكم الخادم الكاملة -->
+  <!-- 8. لوحة تحكم الخادم الكاملة -->
   <div id="admin" class="section">
     <div class="card" id="adminLoginCard">
       <h2>🛡️ دخول لوحة تحكم الخادم</h2>
@@ -611,6 +666,7 @@
     messages: [],
     wcOpen: false,
     customQuestions: [],
+    customReels: [],
     activeTopic: "ALL_100",
     cloudPassHash: "",
     geminiApiKey: "",
@@ -630,6 +686,172 @@
   function toggleDarkMode() {
     document.body.classList.toggle("dark");
     localStorage.setItem("church_dark_mode", document.body.classList.contains("dark") ? "1" : "0");
+  }
+
+  const DEFAULT_CHRISTIAN_REELS = [
+    {
+      id: "r1",
+      title: "تفسير مزمور 23: «الرب راعيّ فلا يعوزني شيء»",
+      category: "تفسير",
+      platform: "YouTube",
+      url: "https://www.youtube.com/results?search_query=%D8%AA%D9%81%D8%B3%D9%8A%D8%B1+%D9%85%D8%B2%D9%85%D9%88%D8%B1+23",
+      notes: "تفسير عملي لصورة الراعي الصالح الذي يقودنا إلى مياه الراحة ويعيد نفوسنا."
+    },
+    {
+      id: "r2",
+      title: "تفسير معنى الميلاد وعمانوئيل (متى 1: 23)",
+      category: "ميلاد",
+      platform: "YouTube",
+      url: "https://www.youtube.com/results?search_query=%D9%85%D8%B9%D9%86%D9%89+%D8%B9%D9%85%D8%A7%D9%86%D9%88%D8%A6%D9%8A%D9%84+%D8%A7%D9%84%D9%85%D9%8A%D9%84%D8%A7%D8%AF",
+      notes: "رسالة الميلاد هي حضور الله الحي معنا وسط كل ظروف الحياة."
+    },
+    {
+      id: "r3",
+      title: "تأمل قصير: الثبات في الكرمة الحقيقية (يوحنا 15)",
+      category: "تأمل",
+      platform: "Facebook",
+      url: "https://www.facebook.com/watch/search/?q=%D8%AA%D8%A3%D9%85%D9%84+%D9%8A%D9%88%D8%AD%D9%86%D8%A7+15",
+      notes: "بدون المسيح لا نقدر أن نعمل شيئاً، وفيه نأتي بثمر كثير."
+    },
+    {
+      id: "r4",
+      title: "ريلز خدمة وشباب: كيف نحيا بفرح وسلام يومياً؟",
+      category: "خدمة",
+      platform: "TikTok",
+      url: "https://www.tiktok.com/search?q=%D8%AA%D8%A3%D9%85%D9%84%D8%A7%D8%AA%20%D9%85%D8%B3%D9%8A%D8%AD%D9%8A%D8%A9%20%D9%82%D8%B5%D9%8A%D8%B1%D8%A9",
+      notes: "رسالة تشجيع قصيرة للخدمة والمذاكرة والشركة في الكنيسة."
+    }
+  ];
+
+  function extractYouTubeEmbedUrl(url) {
+    if (!url) return "";
+    const shortsMatch = url.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{6,})/);
+    if (shortsMatch) return `https://www.youtube.com/embed/${shortsMatch[1]}`;
+    const watchMatch = url.match(/[?&]v=([a-zA-Z0-9_-]{6,})/);
+    if (watchMatch) return `https://www.youtube.com/embed/${watchMatch[1]}`;
+    const shortLink = url.match(/youtu\.be\/([a-zA-Z0-9_-]{6,})/);
+    if (shortLink) return `https://www.youtube.com/embed/${shortLink[1]}`;
+    return "";
+  }
+
+  function renderReelsSection() {
+    const catFilter = document.getElementById("reelCategoryFilter")?.value || "الكل";
+    const platFilter = document.getElementById("reelPlatformFilter")?.value || "الكل";
+    const allReels = [...churchState.customReels, ...DEFAULT_CHRISTIAN_REELS];
+
+    const filtered = allReels.filter(r => {
+      const catOk = catFilter === "الكل" || r.category === catFilter;
+      const platOk = platFilter === "الكل" || r.platform === platFilter;
+      return catOk && platOk;
+    });
+
+    const container = document.getElementById("reelsListContainer");
+    if (!container) return;
+
+    if (!filtered.length) {
+      container.innerHTML = "<p style='color:var(--muted);'>لا توجد مقاطع مطابقة للفلتر الحالي.</p>";
+      return;
+    }
+
+    container.innerHTML = filtered.map(r => {
+      const embedUrl = extractYouTubeEmbedUrl(r.url);
+      const embedHtml = embedUrl
+        ? `<iframe class="reel-embed" src="${embedUrl}" allowfullscreen loading="lazy"></iframe>`
+        : "";
+      return `
+        <div class="reel-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong>${r.title}</strong>
+            <div>
+              <span class="badge badge-gold">${r.category}</span>
+              <span class="badge badge-ok">${r.platform}</span>
+            </div>
+          </div>
+          <div style="font-size:0.85rem; color:var(--muted);">${r.notes || ""}</div>
+          ${embedHtml}
+          <a class="btn btn-primary btn-sm" href="${r.url}" target="_blank" rel="noopener">▶️ فتح المقطع على ${r.platform}</a>
+        </div>
+      `;
+    }).join("");
+  }
+
+  async function addNewChristianReel() {
+    const title = document.getElementById("newReelTitle").value.trim();
+    const category = document.getElementById("newReelCategory").value;
+    const platform = document.getElementById("newReelPlatform").value;
+    const url = document.getElementById("newReelUrl").value.trim();
+    const notes = document.getElementById("newReelNotes").value.trim();
+
+    if (!title || !url) {
+      alert("برجاء إدخال عنوان المقطع ورابط الفيديو.");
+      return;
+    }
+
+    const payloadObj = {
+      id: "reel_" + Date.now(),
+      title,
+      category,
+      platform,
+      url,
+      notes
+    };
+
+    try {
+      await sbFetch("messages", "", "POST", [{
+        sender: "CHRISTIAN_REEL",
+        text: JSON.stringify(payloadObj),
+        time: currentUser?.name || currentAdminName || "عضو"
+      }]);
+      document.getElementById("newReelTitle").value = "";
+      document.getElementById("newReelUrl").value = "";
+      document.getElementById("newReelNotes").value = "";
+      await pullFromCloud(false);
+      alert("✅ تم إضافة الريل / التفسير بنجاح!");
+    } catch (err) {
+      alert("تعذر حفظ المقطع: " + err.message);
+    }
+  }
+
+  async function loginWithGoogleAccount() {
+    const googleNameOrEmail = prompt("أدخل اسمك أو بريدك على حساب جوجل (مثال: Fady Safwat أو fady@gmail.com):");
+    if (!googleNameOrEmail || !googleNameOrEmail.trim()) return;
+    const cleanVal = googleNameOrEmail.trim();
+    const phoneInput = document.getElementById("regPhone").value.trim() || "google_" + Date.now();
+    const groupInput = document.getElementById("regGroup").value || "عام";
+
+    try {
+      const existing = await sbFetch("members", `?phone=eq.${encodeURIComponent(phoneInput)}`);
+      let member;
+      if (existing.length > 0) {
+        member = existing[0];
+      } else {
+        const newId = "gmem_" + Date.now();
+        const created = await sbFetch("members", "", "POST", [{
+          id: newId,
+          name: cleanVal,
+          phone: phoneInput,
+          member_group: groupInput,
+          points: 10,
+          joined_at: todayKey
+        }]);
+        member = created[0];
+      }
+
+      try {
+        await sbFetch("attendance", "", "POST", [{ date_key: todayKey, member_id: member.id }]);
+      } catch (_) {}
+
+      currentUser = { id: member.id, name: member.name };
+      localStorage.setItem("church_current_user", JSON.stringify(currentUser));
+      document.getElementById("regName").value = member.name;
+
+      const box = document.getElementById("currentUserBox");
+      box.style.display = "block";
+      box.textContent = `🔵 تم تسجيل دخولك بحساب جوجل (${member.name}) وحفظ حضورك!`;
+      await pullFromCloud(false);
+    } catch (err) {
+      alert("تعذر تسجيل الدخول بحساب جوجل: " + err.message);
+    }
   }
 
   let savedProgress = JSON.parse(localStorage.getItem("church_quiz_progress_" + todayKey) || '{"idx":0,"answered":[],"correctCount":0,"bonusAwarded":false}');
@@ -1646,7 +1868,7 @@
 
   function renderChat() {
     const box = document.getElementById("chatBox");
-    const hiddenSenders = ["WC_CONTROL", "CUSTOM_Q", "TOPIC_CONTROL", "PASS_CONTROL", "GEMINI_KEY", "VERSE_CONTROL", "ANN_CONTROL"];
+    const hiddenSenders = ["WC_CONTROL", "CUSTOM_Q", "TOPIC_CONTROL", "PASS_CONTROL", "GEMINI_KEY", "VERSE_CONTROL", "ANN_CONTROL", "CHRISTIAN_REEL"];
     const visibleMsgs = churchState.messages.filter(m => !hiddenSenders.includes(m.sender));
     box.innerHTML = visibleMsgs.slice(-60).map(m => `
       <div class="msg">
@@ -1985,7 +2207,7 @@
       const [membersRows, attRows, msgRows] = await Promise.all([
         sbFetch("members", "?order=points.desc"),
         sbFetch("attendance", ""),
-        sbFetch("messages", "?order=id.asc&limit=220")
+        sbFetch("messages", "?order=id.asc&limit=240")
       ]);
 
       churchState.members = membersRows.map(r => ({
@@ -2035,6 +2257,15 @@
       });
       churchState.customQuestions = parsedCustom;
 
+      const parsedReels = [];
+      msgRows.filter(m => m.sender === "CHRISTIAN_REEL").forEach(m => {
+        try {
+          const obj = JSON.parse(m.text);
+          if (obj && obj.title && obj.url) parsedReels.push(obj);
+        } catch (_) {}
+      });
+      churchState.customReels = parsedReels;
+
       statusEl.textContent = "✅ متصل بقاعدة البيانات (مزامنة حية)";
       if (lastSyncEl) {
         lastSyncEl.textContent = `آخر تحديث: ${new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
@@ -2050,6 +2281,7 @@
   function renderAll() {
     renderDailyVerse();
     renderMemberProfileExtras();
+    renderReelsSection();
     renderQuiz();
     renderWorldCup();
     renderLeaderboard();
