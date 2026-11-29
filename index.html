@@ -116,7 +116,6 @@
       margin-bottom: 10px; border: 1px solid var(--border);
     }
 
-    /* مشغل ريلز داخلي متصفح بالكامل داخل المنصة */
     .reel-viewer-box {
       background: linear-gradient(155deg, #0f172a, #1e293b);
       color: #ffffff;
@@ -261,10 +260,10 @@
     <button class="tab-btn" onclick="switchTab('admin', this)">🛡️ الخادم</button>
   </div>
 
-  <!-- 1. العضوية وتسجيل بحساب جوجل -->
+  <!-- 1. العضوية وتسجيل بحساب جوجل بدون كلمة سر -->
   <div id="register" class="section active">
     <div class="card">
-      <h2>تسجيل دخول / إضافة عضو جديد</h2>
+      <h2>تسجيل دخول / إضافة عضو جديد (دخول مباشر بدون كلمة سر)</h2>
       <div class="form-group">
         <label>الاسم ثلاثي (أو بريد حساب جوجل)</label>
         <input type="text" id="regName" placeholder="مثال: مينا جرجس فهيم أو name@gmail.com" />
@@ -282,10 +281,6 @@
           <option value="خدام">خدام</option>
           <option value="عام">اجتماع عام</option>
         </select>
-      </div>
-      <div class="form-group">
-        <label>كلمة السر الموحدة للكنيسة</label>
-        <input type="password" id="regPass" placeholder="أدخل كلمة السر الموحدة" />
       </div>
       <button class="btn btn-primary" onclick="registerOrLoginMember()">✅ دخول / تسجيل وحفظ في قاعدة البيانات</button>
       <button class="btn btn-google" onclick="loginWithGoogleAccount()">🔵 تسجيل / ربط سريع بحساب جوجل (Google)</button>
@@ -511,7 +506,7 @@
     </div>
   </div>
 
-  <!-- 6. المساعد الذكي الشامل (يجيب على أي سؤال) -->
+  <!-- 6. المساعد الذكي الشامل -->
   <div id="assistant" class="section">
     <div class="card">
       <h2>🤖 المساعد الذكي (اسأل في أي سؤال أو موضوع)</h2>
@@ -573,26 +568,15 @@
     </div>
   </div>
 
-  <!-- 9. لوحة تحكم الخادم الكاملة -->
+  <!-- 9. لوحة تحكم الخادم المفتوحة مباشرة بدون كلمة سر -->
   <div id="admin" class="section">
-    <div class="card" id="adminLoginCard">
-      <h2>🛡️ دخول لوحة تحكم الخادم</h2>
-      <div class="form-group">
-        <label>اسم الخادم</label>
-        <input type="text" id="adminNameInput" placeholder="مثال: خادم فادي" />
-      </div>
-      <div class="form-group">
-        <label>كلمة السر الموحدة</label>
-        <input type="password" id="adminPassInput" placeholder="أدخل كلمة السر الموحدة" />
-      </div>
-      <button class="btn btn-primary" onclick="loginAdmin()">دخول باسم الخادم وفتح اللوحة</button>
-    </div>
-
-    <div id="adminDashboard" style="display:none;">
+    <div id="adminDashboard">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <span id="activeAdminBadge" class="badge badge-ok">🛡️ الخادم الحالي: -</span>
-          <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">تسجيل خروج</button>
+          <span id="activeAdminBadge" class="badge badge-ok">🛡️ لوحة الخادم مفتوحة مباشرة (بدون كلمة سر)</span>
+          <div class="form-group" style="margin:0; min-width:200px;">
+            <input type="text" id="adminNameInput" placeholder="اسم الخادم (اختياري)" oninput="updateAdminLabel()" />
+          </div>
         </div>
         <h2>📢 إعلان عاجل وآية اليوم</h2>
         <div class="form-group">
@@ -770,15 +754,6 @@
         <h2>🙏 طلبات الصلاة والمشاركات الواردة</h2>
         <div id="adminPrayersList"></div>
       </div>
-
-      <div class="card">
-        <h2>🔐 تغيير كلمة السر الموحدة لكل من في قاعدة البيانات</h2>
-        <div class="form-group">
-          <label>كلمة السر الموحدة الجديدة</label>
-          <input type="password" id="newAdminPassInput" placeholder="أدخل كلمة السر الجديدة" />
-        </div>
-        <button class="btn btn-danger" onclick="changeAdminPassword()">تحديث كلمة السر في قاعدة البيانات للجميع</button>
-      </div>
     </div>
   </div>
 </div>
@@ -786,7 +761,6 @@
 <script>
   const SUPABASE_URL = "https://kdxmrxcymeuzoxxmccgg.supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable_N3YDAUjaKH5rjmTMbAdZPA_c3JHhOrH";
-  const DEFAULT_SHARED_HASH = "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9";
 
   let churchState = {
     members: [],
@@ -797,16 +771,16 @@
     customReels: [],
     customSlides: [],
     activeTopic: "ALL_100",
-    cloudPassHash: "",
     geminiApiKey: "",
     customVerse: "",
     announcement: ""
   };
   let currentUser = JSON.parse(localStorage.getItem("church_current_user") || "null");
-  let currentAdminName = localStorage.getItem("church_admin_name") || "";
+  let currentAdminName = localStorage.getItem("church_admin_name") || "خادم الكنيسة";
   const todayKey = new Date().toISOString().split("T")[0];
   document.getElementById("todayDateBadge").textContent = todayKey;
   document.getElementById("adminDateSelect").value = todayKey;
+  document.getElementById("adminNameInput").value = currentAdminName;
 
   if (localStorage.getItem("church_dark_mode") === "1") {
     document.body.classList.add("dark");
@@ -815,6 +789,13 @@
   function toggleDarkMode() {
     document.body.classList.toggle("dark");
     localStorage.setItem("church_dark_mode", document.body.classList.contains("dark") ? "1" : "0");
+  }
+
+  function updateAdminLabel() {
+    const val = document.getElementById("adminNameInput").value.trim() || "خادم الكنيسة";
+    currentAdminName = val;
+    localStorage.setItem("church_admin_name", currentAdminName);
+    document.getElementById("activeAdminBadge").textContent = `🛡️ الخادم الحالي: ${currentAdminName}`;
   }
 
   /* ==================== الشرائح والعروض التقديمية (PowerPoint) ==================== */
@@ -999,7 +980,7 @@
       title: "معنى الميلاد وعمانوئيل (متى 1: 23)",
       category: "ميلاد",
       url: "",
-      notes: "عمانوئيل يعني «الله معنا». رسالة الميلاد الحقيقية هي أن الله قريب من بيتك وقلبك وحاضر وسط كل خطواتك."
+      notes: "عمانوئيل يعني «الله معنا». رسالة الميلاد الحقيقي هي أن الله قريب من بيتك وقلبك وحاضر وسط كل خطواتك."
     },
     {
       id: "r3",
@@ -1347,19 +1328,6 @@
     } catch (err) {
       alert(`❌ مشكلة في قاعدة البيانات:\n${err.message}`);
     }
-  }
-
-  async function sha256(str) {
-    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-  }
-
-  async function isValidSharedPassword(pass) {
-    if (!pass) return false;
-    const hash = await sha256(pass);
-    const activeHash = churchState.cloudPassHash || localStorage.getItem("church_shared_pass_hash") || DEFAULT_SHARED_HASH;
-    const hasCustomHash = Boolean(churchState.cloudPassHash || localStorage.getItem("church_shared_pass_hash"));
-    return hash === activeHash || (!hasCustomHash && pass === "admin123");
   }
 
   function switchTab(id, btnEl) {
@@ -2033,15 +2001,9 @@
     const name = document.getElementById("regName").value.trim();
     const phone = document.getElementById("regPhone").value.trim();
     const group = document.getElementById("regGroup").value;
-    const pass = document.getElementById("regPass").value;
 
-    if (!name || !phone || !pass) {
-      alert("برجاء إدخال الاسم ورقم الهاتف وكلمة السر الموحدة.");
-      return;
-    }
-
-    if (!(await isValidSharedPassword(pass))) {
-      alert("كلمة السر الموحدة غير صحيحة.");
+    if (!name || !phone) {
+      alert("برجاء إدخال الاسم ورقم الهاتف.");
       return;
     }
 
@@ -2070,7 +2032,6 @@
 
       currentUser = { id: member.id, name: member.name };
       localStorage.setItem("church_current_user", JSON.stringify(currentUser));
-      document.getElementById("regPass").value = "";
 
       const box = document.getElementById("currentUserBox");
       box.style.display = "block";
@@ -2276,58 +2237,13 @@
     }).join("") || "<p>لا يوجد أعضاء مسجلون بعد.</p>";
   }
 
-  async function loginAdmin() {
-    const adminName = document.getElementById("adminNameInput").value.trim();
-    const val = document.getElementById("adminPassInput").value;
-    if (!adminName) {
-      alert("برجاء إدخال اسم الخادم أولاً.");
-      return;
-    }
-    if (await isValidSharedPassword(val)) {
-      currentAdminName = adminName;
-      localStorage.setItem("church_admin_name", currentAdminName);
-      document.getElementById("adminPassInput").value = "";
-      showAdminDashboard();
-    } else {
-      alert("كلمة السر الموحدة غير صحيحة.");
-    }
-  }
-
   function showAdminDashboard() {
-    document.getElementById("adminLoginCard").style.display = "none";
     document.getElementById("adminDashboard").style.display = "block";
-    document.getElementById("activeAdminBadge").textContent = `🛡️ الخادم الحالي: ${currentAdminName}`;
+    updateAdminLabel();
     renderAdminTable();
     renderAdminPrayers();
     renderWorldCupQuestions();
     renderAdminQuestionsManager();
-  }
-
-  function logoutAdmin() {
-    currentAdminName = "";
-    localStorage.removeItem("church_admin_name");
-    document.getElementById("adminDashboard").style.display = "none";
-    document.getElementById("adminLoginCard").style.display = "block";
-  }
-
-  async function changeAdminPassword() {
-    const newPass = document.getElementById("newAdminPassInput").value.trim();
-    if (!newPass) {
-      alert("أدخل كلمة السر الموحدة الجديدة أولاً.");
-      return;
-    }
-    const newHash = await sha256(newPass);
-    try {
-      await sbFetch("messages", "?sender=eq.PASS_CONTROL", "DELETE");
-      await sbFetch("messages", "", "POST", [{ sender: "PASS_CONTROL", text: newHash, time: currentAdminName || "الخادم" }]);
-      churchState.cloudPassHash = newHash;
-      localStorage.setItem("church_shared_pass_hash", newHash);
-      document.getElementById("newAdminPassInput").value = "";
-      await pullFromCloud(false);
-      alert("✅ تم تغيير كلمة السر الموحدة في قاعدة البيانات للجميع!");
-    } catch (err) {
-      alert("تعذر حفظ كلمة السر الجديدة في قاعدة البيانات: " + err.message);
-    }
   }
 
   async function adjustMemberPoints(memberId, delta) {
@@ -2565,12 +2481,6 @@
       const topicMsgs = msgRows.filter(m => m.sender === "TOPIC_CONTROL");
       churchState.activeTopic = topicMsgs.length > 0 ? topicMsgs[topicMsgs.length - 1].text : "ALL_100";
 
-      const passMsgs = msgRows.filter(m => m.sender === "PASS_CONTROL");
-      if (passMsgs.length > 0) {
-        churchState.cloudPassHash = passMsgs[passMsgs.length - 1].text;
-        localStorage.setItem("church_shared_pass_hash", churchState.cloudPassHash);
-      }
-
       const geminiMsgs = msgRows.filter(m => m.sender === "GEMINI_KEY");
       churchState.geminiApiKey = geminiMsgs.length > 0 ? geminiMsgs[geminiMsgs.length - 1].text : "";
 
@@ -2636,9 +2546,7 @@
     }
   }
 
-  if (currentAdminName) {
-    showAdminDashboard();
-  }
+  showAdminDashboard();
   generateDaily100Questions();
   pullFromCloud(false);
   setInterval(() => pullFromCloud(false), 6000);
