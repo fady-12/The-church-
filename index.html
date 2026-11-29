@@ -45,6 +45,10 @@
       background: #0f172a; color: #e2e8f0; font-size: 0.76rem;
       padding: 6px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
     }
+    .announcement-bar {
+      background: #1d4ed8; color: #fff; padding: 9px 14px; border-radius: 12px;
+      margin-bottom: 12px; font-size: 0.85rem; font-weight: 700; display: none;
+    }
     .badge { padding: 2px 8px; border-radius: 99px; font-weight: 700; font-size: 0.74rem; display: inline-block; }
     .badge-ok { background: #166534; color: #dcfce7; }
     .badge-warn { background: #92400e; color: #fef3c7; }
@@ -61,16 +65,19 @@
     .verse-banner span { font-size: 0.86rem; }
 
     .tabs {
-      display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px;
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
       background: var(--card); padding: 8px; border-radius: 14px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px; border: 1px solid var(--border);
     }
-    @media (max-width: 720px) {
+    @media (max-width: 820px) {
+      .tabs { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 480px) {
       .tabs { grid-template-columns: repeat(3, 1fr); }
     }
     .tab-btn {
       border: none; background: transparent; padding: 9px 4px; border-radius: 10px;
-      font-weight: 700; font-size: 0.78rem; color: var(--muted); cursor: pointer; transition: 0.2s;
+      font-weight: 700; font-size: 0.76rem; color: var(--muted); cursor: pointer; transition: 0.2s;
     }
     .tab-btn.active { background: var(--primary); color: #fff; }
 
@@ -132,11 +139,17 @@
       height: 260px; overflow-y: auto; border: 1px solid var(--border);
       border-radius: 12px; padding: 12px; background: var(--soft); margin-bottom: 10px;
     }
+    .ai-box {
+      height: 320px; overflow-y: auto; border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; background: var(--soft); margin-bottom: 10px;
+    }
     .msg {
       background: var(--card); padding: 8px 12px; border-radius: 12px;
       margin-bottom: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid var(--border);
+      white-space: pre-line;
     }
-    .msg-meta { font-size: 0.75rem; color: var(--gold); font-weight: 700; }
+    .msg-meta { font-size: 0.75rem; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
+    .quick-prompts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 
     table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     th, td { padding: 10px 6px; border-bottom: 1px solid var(--border); text-align: right; }
@@ -162,7 +175,8 @@
 
 <div class="sync-bar">
   <span id="syncStatus">🔄 جاري الاتصال بقاعدة البيانات...</span>
-  <div style="display:flex; align-items:center; gap:8px;">
+  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+    <span id="lastSyncTime" style="color:#94a3b8;"></span>
     <button class="btn btn-dark btn-sm" onclick="toggleDarkMode()">🌓 وضع ليلي/نهاري</button>
     <span id="todayDateBadge" class="badge badge-ok"></span>
   </div>
@@ -170,10 +184,12 @@
 
 <header>
   <h1>✝️ الكنيسة الرسولية الأولى بالعزية</h1>
-  <p>منصة المتابعة الروحية • الحضور والغياب • 100 سؤال متغير يومياً • كأس العالم</p>
+  <p>منصة المتابعة الروحية • الحضور والغياب • 100 سؤال متغير يومياً • كأس العالم • مساعد ذكي مسيحي</p>
 </header>
 
 <div class="container">
+  <div id="churchAnnouncementBar" class="announcement-bar"></div>
+
   <div class="verse-banner">
     <strong>✨ آية اليوم وقراءة الكتاب المقدس</strong>
     <span id="dailyVerseText">«لِأَنَّهُ حَيْثُمَا اجْتَمَعَ اثْنَانِ أَوْ ثَلَاثَةٌ بِاسْمِي، فَهُنَاكَ أَكُونُ فِي وَسَطِهِمْ» (متى 18: 20) — قراءة اليوم: مزمور 23 وإنجيل يوحنا 15</span>
@@ -183,6 +199,7 @@
     <button class="tab-btn active" onclick="switchTab('register', this)">👤 العضوية</button>
     <button class="tab-btn" onclick="switchTab('quiz', this)">📖 100 سؤال</button>
     <button class="tab-btn" onclick="switchTab('worldcup', this)">🌍 كأس العالم</button>
+    <button class="tab-btn" onclick="switchTab('assistant', this)">🤖 مساعد ذكي</button>
     <button class="tab-btn" onclick="switchTab('leaderboard', this)">🏆 المتصدرين</button>
     <button class="tab-btn" onclick="switchTab('chat', this)">💬 تواصل وصلاة</button>
     <button class="tab-btn" onclick="switchTab('admin', this)">🛡️ الخادم</button>
@@ -244,6 +261,12 @@
         </tbody>
       </table>
     </div>
+
+    <div class="card">
+      <h2>🎉 أخبار وفعاليات الخدمة القادمة</h2>
+      <div class="prayer-item"><div><strong>📖 مسابقة الميلاد والكتاب المقدس</strong><div style="font-size:0.82rem; color:var(--muted);">تنافس مع منتخب مرحلتك واجمع نقاط الحضور والإجابات الصحيحة.</div></div><span class="badge badge-gold">مستمر</span></div>
+      <div class="prayer-item"><div><strong>🙏 يوم صلاة وافتقاد عام</strong><div style="font-size:0.82rem; color:var(--muted);">متابعة الأعضاء والغائبين وتقديم طلبات الصلاة للخدام.</div></div><span class="badge badge-ok">أسبوعي</span></div>
+    </div>
   </div>
 
   <!-- 2. المسابقة اليومية 100 سؤال متغير كل يوم عن اليوم السابق -->
@@ -256,14 +279,25 @@
       <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin:10px 0; font-weight:700;">
         <span id="qProgress">السؤال 1 من 100</span>
         <span id="qCompletedToday">مُجاب اليوم: 0</span>
+        <span id="qAccuracy">الدقة: 0%</span>
         <span id="qScore">مجموع نقاطك: 0</span>
       </div>
       <h3 id="questionText" style="font-size:1.05rem;">جاري تحميل أسئلة اليوم...</h3>
       <div id="optionsContainer"></div>
-      <div style="display:flex; gap:8px; margin-top:12px;">
+      <div id="quizFeedbackBox" style="margin-top:8px; font-weight:700;"></div>
+      <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
         <button class="btn btn-dark btn-sm" style="flex:1;" onclick="prevQuestion()">⬅️ السؤال السابق</button>
         <button class="btn btn-primary btn-sm" style="flex:1;" onclick="nextQuestion()">السؤال التالي ➡️</button>
+        <button class="btn btn-gold btn-sm" onclick="resetTodayQuizProgress()">🔄 إعادة الجولة</button>
       </div>
+    </div>
+
+    <div class="card">
+      <h2>✍️ سؤال التأمل والمشاركة اليومية</h2>
+      <div id="reflectionPromptText" style="font-weight:700; margin-bottom:8px;">كيف طبّقت درس اليوم أو آية اليوم في حياتك الأسبوع ده؟</div>
+      <textarea id="reflectionAnswerInput" rows="2" placeholder="اكتب مشاركتك أو إجابتك..."></textarea>
+      <button class="btn btn-success" style="margin-top:8px;" onclick="submitReflectionAnswer()">📩 إرسال مشاركتي للخادم (+10 نقاط)</button>
+      <div id="reflectionStatusMsg" style="font-weight:700; color:var(--success); margin-top:6px;"></div>
     </div>
   </div>
 
@@ -294,7 +328,34 @@
     </div>
   </div>
 
-  <!-- 4. المتصدرين -->
+  <!-- 4. ضيف الذكاء الاصطناعي المسيحي (أي حد يسأله) -->
+  <div id="assistant" class="section">
+    <div class="card">
+      <h2>🤖 ضيف الذكاء الاصطناعي المسيحي (اسأل في أي وقت)</h2>
+      <p style="color:var(--muted); font-size:0.86rem; margin-top:0;">متاح لكل الأعضاء والخدام للإجابة عن أسئلة الكتاب المقدس، معاني الآيات، الشخصيات، التأملات الروحية، والخدمة.</p>
+
+      <div class="quick-prompts">
+        <button class="btn btn-dark btn-sm" onclick="askChristianAssistant('اشرح لي آية اليوم وقراءة اليوم')">✨ شرح آية اليوم</button>
+        <button class="btn btn-gold btn-sm" onclick="askChristianAssistant('ما معنى الميلاد وعمانوئيل في الكتاب المقدس؟')">🎄 معنى الميلاد</button>
+        <button class="btn btn-primary btn-sm" onclick="askChristianAssistant('أعطني تأملاً روحياً قصيراً مشجعاً لليوم')">🙏 تأمل روحي قصير</button>
+        <button class="btn btn-success btn-sm" onclick="askChristianAssistant('كيف أجمع نقاط في المسابقة وكأس العالم؟')">🏆 نظام النقاط</button>
+      </div>
+
+      <div class="ai-box" id="christianAiBox">
+        <div class="msg">
+          <div class="msg-meta">🤖 ضيف الكنيسة الذكي</div>
+          أهلاً بك! أنا هنا لأساعدك في أي سؤال روحي أو كتابي أو يخص الخدمة والمسابقة. اكتب سؤالك تحت أو اختر سؤالاً سريعاً.
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="christianAiInput" placeholder="اسأل عن آية، شخصية كتابية، درس، أو تأمل..." />
+        <button class="btn btn-primary btn-sm" onclick="sendChristianAiQuestion()">اسأل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. المتصدرين -->
   <div id="leaderboard" class="section">
     <div class="card">
       <h2>🏆 لوحة المتصدرين</h2>
@@ -303,7 +364,7 @@
     </div>
   </div>
 
-  <!-- 5. الدردشة وطلبات الصلاة -->
+  <!-- 6. الدردشة وطلبات الصلاة -->
   <div id="chat" class="section">
     <div class="card">
       <h2>💬 دردشة الأعضاء والخدام</h2>
@@ -329,7 +390,7 @@
     </div>
   </div>
 
-  <!-- 6. لوحة تحكم الخادم الكاملة -->
+  <!-- 7. لوحة تحكم الخادم الكاملة -->
   <div id="admin" class="section">
     <div class="card" id="adminLoginCard">
       <h2>🛡️ دخول لوحة تحكم الخادم</h2>
@@ -350,18 +411,24 @@
           <span id="activeAdminBadge" class="badge badge-ok">🛡️ الخادم الحالي: -</span>
           <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">تسجيل خروج</button>
         </div>
-        <h2>✨ التحكم في آية اليوم وقراءة الكتاب المقدس</h2>
+        <h2>📢 إعلان عاجل وآية اليوم</h2>
         <div class="form-group">
-          <label>نص آية اليوم وقراءة اليوم (يظهر للجميع فور حفظه)</label>
+          <label>إعلان عاجل للأعضاء (اتركه فارغاً لإخفائه)</label>
+          <input type="text" id="announcementInput" placeholder="مثال: موعد الاجتماع القادم يوم الجمعة الساعة 5:00 مساءً" />
+        </div>
+        <button class="btn btn-primary" onclick="saveAnnouncement()">📣 حفظ ونشر الإعلان</button>
+
+        <div class="form-group" style="margin-top:12px;">
+          <label>نص آية اليوم وقراءة اليوم</label>
           <textarea id="customVerseInput" rows="2" placeholder="اكتب آية اليوم والقراءة اليومية..."></textarea>
         </div>
         <button class="btn btn-gold" onclick="saveCustomDailyVerse()">💾 حفظ آية اليوم في قاعدة البيانات</button>
       </div>
 
       <div class="card">
-        <h2>🤖 ربط الخادم بـ Gemini AI لتوليد أسئلة الدرس والموضوع</h2>
+        <h2>🤖 مولّد الأسئلة الذكي (بدون مفتاح + ربط Gemini AI)</h2>
         <div class="form-group">
-          <label>مفتاح Gemini API Key (يُحفظ في قاعدة البيانات للخدام)</label>
+          <label>مفتاح Gemini API Key (اختياري — يُحفظ في قاعدة البيانات)</label>
           <input type="password" id="geminiApiKeyInput" placeholder="AIzaSy..." />
         </div>
         <button class="btn btn-dark" onclick="saveGeminiApiKey()">🔑 حفظ مفتاح Gemini في قاعدة البيانات</button>
@@ -371,11 +438,11 @@
         <div class="grid-2">
           <div class="form-group">
             <label>الدرس أو الموضوع المطلوب توليد أسئلة له</label>
-            <input type="text" id="aiTopicInput" placeholder="مثال: درس الخدمة - يوحنا 13 أو سفر المزامير" />
+            <input type="text" id="aiTopicInput" placeholder="مثال: الميلاد أو درس الإيمان" />
           </div>
           <div class="form-group">
             <label>عدد الأسئلة (1 إلى 10)</label>
-            <input type="number" id="aiCountInput" min="1" max="10" value="4" />
+            <input type="number" id="aiCountInput" min="1" max="10" value="7" />
           </div>
         </div>
         <div class="form-group">
@@ -385,7 +452,9 @@
             <option value="WORLDCUP">أسئلة كأس العالم (+15 نقطة)</option>
           </select>
         </div>
-        <button class="btn btn-primary" onclick="generateQuestionsWithGemini()">✨ توليد الأسئلة بواسطة Gemini وإضافتها تلقائياً</button>
+        <button class="btn btn-success" onclick="generateSmartLocalQuestions()">⚡ توليد فوري ذكي (بدون مفتاح API)</button>
+        <button class="btn btn-gold" onclick="addPresetChristmas7Questions()">🎄 إضافة 7 أسئلة جاهزة عن "الميلاد" فوراً</button>
+        <button class="btn btn-primary" onclick="generateQuestionsWithGemini()">✨ توليد الأسئلة بواسطة Gemini API</button>
         <div id="geminiStatusText" style="margin-top:8px; font-weight:700; color:var(--gold);"></div>
       </div>
 
@@ -402,7 +471,7 @@
 
         <div class="form-group">
           <label>اسم الدرس أو الموضوع</label>
-          <input type="text" id="newQTopic" placeholder="مثال: درس الإيمان - عبرانيين 11 أو موضوع الصلاة" />
+          <input type="text" id="newQTopic" placeholder="مثال: الميلاد أو درس الإيمان" />
         </div>
         <div class="form-group">
           <label>نص السؤال</label>
@@ -459,6 +528,7 @@
         <button class="btn btn-success" onclick="exportServantsCSVReport()">✝️ تحميل تقرير الخدام فقط (CSV)</button>
         <button class="btn btn-danger" onclick="exportAbsentCSVReport()">⚠️ تحميل تقرير الغائبين فقط (CSV)</button>
         <button class="btn btn-dark" onclick="copyAbsentNames()">📋 نسخ أسماء الغائبين للواتساب</button>
+        <button class="btn btn-primary" onclick="copyFullSummaryForWhatsApp()">📲 نسخ ملخص الحضور والخدام للواتساب</button>
       </div>
 
       <div class="card">
@@ -514,7 +584,7 @@
       </div>
 
       <div class="card">
-        <h2>🙏 طلبات الصلاة والأسئلة الواردة</h2>
+        <h2>🙏 طلبات الصلاة والمشاركات الواردة</h2>
         <div id="adminPrayersList"></div>
       </div>
 
@@ -544,7 +614,8 @@
     activeTopic: "ALL_100",
     cloudPassHash: "",
     geminiApiKey: "",
-    customVerse: ""
+    customVerse: "",
+    announcement: ""
   };
   let currentUser = JSON.parse(localStorage.getItem("church_current_user") || "null");
   let currentAdminName = localStorage.getItem("church_admin_name") || "";
@@ -561,8 +632,9 @@
     localStorage.setItem("church_dark_mode", document.body.classList.contains("dark") ? "1" : "0");
   }
 
-  let savedProgress = JSON.parse(localStorage.getItem("church_quiz_progress_" + todayKey) || '{"idx":0,"answered":[],"bonusAwarded":false}');
+  let savedProgress = JSON.parse(localStorage.getItem("church_quiz_progress_" + todayKey) || '{"idx":0,"answered":[],"correctCount":0,"bonusAwarded":false}');
   if (!Array.isArray(savedProgress.answered)) savedProgress.answered = [];
+  if (typeof savedProgress.correctCount !== "number") savedProgress.correctCount = 0;
   let currentQuestionIdx = savedProgress.idx || 0;
   let dailyQuestions = [];
 
@@ -575,6 +647,26 @@
     { id: "wc4", topic: "كأس العالم", q: "سؤال كأس العالم #4: في أي مدينة وُلد أبولّوس الرجل الفصيح المقتدر في الكتب بحسب سفر أعمال الرسل؟", opts: ["أثينا", "الإسكندرية", "كوروثوس", "أفسس"], a: 1 }
   ];
 
+  const CHRISTMAS_7_QUESTIONS = [
+    { q: "في أي مدينة وُلد السيد المسيح بحسب النبوءة وإنجيل لوقا؟", opts: ["الناصرة", "بيت لحم", "أورشليم", "كفرناحوم"], a: 1 },
+    { q: "من هو الملاك الذي بشّر العذراء مريم بميلاد يسوع؟", opts: ["ميخائيل", "جبرائيل", "رافائيل", "أوريئيل"], a: 1 },
+    { q: "ما معنى اسم «عمانوئيل» المذكور في متى 1: 23؟", opts: ["الله معنا", "الله يخلص", "راعي الشعب", "نور العالم"], a: 0 },
+    { q: "إلى أي بلد هربت العائلة المقدسة بأمر الملاك خوفاً من هيرودس؟", opts: ["مصر", "سوريا", "لبنان", "الأردن"], a: 0 },
+    { q: "ما الهدايا الثلاث التي قدمها المجوس للسيد المسيح؟", opts: ["ذهب ولبان ومر", "فضة وبخور وطيب", "ذهب وعسل وزيت", "لؤلؤ وذهب ومر"], a: 0 },
+    { q: "لمن ظهر ملاك الرب أولاً ليعلن بشرى الميلاد العظيم في الحقول؟", opts: ["لرعاة الغنم", "للكتبة والفريسيين", "للكهنة", "لتجار المدينة"], a: 0 },
+    { q: "ما اسم الشيخ البار الذي حمل الطفل يسوع في الهيكل وسبّح الله؟", opts: ["سمعان الشيخ", "زكريا", "حنانيا", "نيقوديموس"], a: 0 }
+  ];
+
+  const SMART_TOPIC_TEMPLATES = [
+    { q: "ما المحور الروحي الأساسي في موضوع «{topic}» بحسب الكتاب المقدس؟", opts: ["إعلان محبة الله وخلاصه", "المجد الذاتي", "الخصام والمنافسة", "الكبرياء"], a: 0 },
+    { q: "كيف نطبّق درس «{topic}» في حياتنا اليومية وسط الناس؟", opts: ["بالأمانة والمحبة والخدمة", "بالانعزال والغضب", "بإهمال كلمة الله", "بالاتكال على الذات فقط"], a: 0 },
+    { q: "ما الصفة التي تعين المؤمن ليعيش في «{topic}» بثبات؟", opts: ["الصلاة وقراءة الكتاب المقدس", "القلق المستمر", "التشكيك الدائم", "الاستهانة بالنعمة"], a: 0 },
+    { q: "ما ثمرة السلوك بحسب روح درس «{topic}» في خدمة الكنيسة؟", opts: ["بنيان الجسد ووحدة المؤمنين", "الانقسام", "الفتور الروحي", "المصلحة الشخصية"], a: 0 },
+    { q: "من الذي يعطينا القوة والنعمة لنحيا في «{topic}»؟", opts: ["الرب يسوع المسيح والروح القدس", "قوتنا البشرية وحدها", "الظروف المحيطة", "الحظ"], a: 0 },
+    { q: "ما موقف المؤمن الحقيقي تجاه تعاليم «{topic}»؟", opts: ["الطاعة والفرح والعمل بالكلمة", "التأجيل الدائم", "الجدال بلا فائدة", "النسيان"], a: 0 },
+    { q: "كيف يؤثر درس «{topic}» على علاقتنا بالله وبالآخرين؟", opts: ["يقربنا من الله ويجعلنا بركة للغير", "يزيد قساوة القلب", "يبعدنا عن الشركة", "يسبب التذمر"], a: 0 }
+  ];
+
   const DAILY_VERSES = [
     "«لِأَنَّهُ حَيْثُمَا اجْتَمَعَ اثْنَانِ أَوْ ثَلَاثَةٌ بِاسْمِي، فَهُنَاكَ أَكُونُ فِي وَسَطِهِمْ» (متى 18: 20) — قراءة اليوم: مزمور 23 وإنجيل يوحنا 15",
     "«أَسْتَطِيعُ كُلَّ شَيْءٍ فِي الْمَسِيحِ الَّذِي يُقَوِّينِي» (فيلبي 4: 13) — قراءة اليوم: مزمور 27 ورسالة فيلبي 4",
@@ -582,13 +674,95 @@
     "«اِفْرَحُوا فِي الرَّبِّ كُلَّ حِينٍ، وَأَقُولُ أَيْضًا: افْرَحُوا» (فيلبي 4: 4) — قراءة اليوم: مزمور 91 وأعمال الرسل 2"
   ];
 
+  function appendAiMessage(sender, text) {
+    const box = document.getElementById("christianAiBox");
+    const div = document.createElement("div");
+    div.className = "msg";
+    div.innerHTML = `<div class="msg-meta">${sender}</div><div>${text}</div>`;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function buildLocalChristianReply(promptText) {
+    const q = promptText.toLowerCase();
+    const verseNow = document.getElementById("dailyVerseText")?.textContent || DAILY_VERSES[0];
+
+    if (q.includes("آية") || q.includes("قراءة")) {
+      return `آية اليوم وقراءته هي:\n${verseNow}\n\nتأمل سريع: كلمة الله هي نور لطريقنا اليومي ومصدر سلام وشركة حقيقية مع الرب ومع إخوتنا في الخدمة.`;
+    }
+    if (q.includes("ميلاد") || q.includes("عمانوئيل") || q.includes("بيت لحم")) {
+      return `الميلاد هو إعلان محبة الله العملية للبشرية بتجسد السيد المسيح في بيت لحم.\n• اسم «عمانوئيل» (متى 1: 23) يعني: «الله معنا» — ليس بعيداً عنا بل قريب منا في أفراحنا وضيقاتنا.\n• رسالة الميلاد الحقيقية هي السلام، الفرح، المحبة، والشركة.`;
+    }
+    if (q.includes("نقاط") || q.includes("كأس العالم") || q.includes("مسابقة")) {
+      return `نظام النقاط في المنصة:\n• الإجابة الصحيحة في المسابقة اليومية أو الدروس: +10 نقاط.\n• إتمام 100 سؤال في اليوم: مكافأة +50 نقطة.\n• أسئلة كأس العالم (عند فتحها من الخادم): +15 نقطة.\n• حضور الاجتماعات: كل يوم حضور يضيف +25 نقطة لمنتخب مرحلتك في كأس العالم.`;
+    }
+    if (q.includes("تأمل") || q.includes("صلاة") || q.includes("تشجيع")) {
+      return `تأمل روحي:\n«اِفْرَحُوا فِي الرَّبِّ كُلَّ حِينٍ» (فيلبي 4: 4).\nحتى وسط المذاكرة أو التعب أو الضغوط، فرح المؤمن الحقيقي نابع من وعد الله إنه معنا ولا يتركنا. خذ دقيقة اليوم للصلاة واشكر الرب على بركة واحدة في يومك.`;
+    }
+    return `بخصوص سؤالك عن «${promptText}»:\nفي نور الكتاب المقدس، جوهر الحياة المسيحية هو علاقة حية مع الرب يسوع المسيح، ومحبة عملية للآخرين، وثبات في الصلاة والكلمة.\n\nلو تحب أسألك سؤالاً محدداً في سفر معين أو شخصية كتابية أو موضوع درس، اكتب اسمه وهنجاوب عليه بتفصيل.`;
+  }
+
+  async function askChristianAssistant(presetText = null) {
+    const inputEl = document.getElementById("christianAiInput");
+    const question = (presetText ?? inputEl.value).trim();
+    if (!question) return;
+
+    const asker = currentUser ? currentUser.name : "ضيف الكنيسة";
+    appendAiMessage(`🙋 ${asker}`, question);
+    if (!presetText) inputEl.value = "";
+
+    const thinkingId = "ai_thinking_" + Date.now();
+    const box = document.getElementById("christianAiBox");
+    const tempDiv = document.createElement("div");
+    tempDiv.className = "msg";
+    tempDiv.id = thinkingId;
+    tempDiv.innerHTML = `<div class="msg-meta">🤖 ضيف الكنيسة الذكي</div><div>⏳ جاري إعداد الإجابة...</div>`;
+    box.appendChild(tempDiv);
+    box.scrollTop = box.scrollHeight;
+
+    let replyText = "";
+    if (churchState.geminiApiKey) {
+      try {
+        const aiPrompt = `أنت مساعد ذكي مسيحي لطيف ومحترم داخل منصة الكنيسة الرسولية الأولى بالعزية. أجب باللغة العربية بوضوح وروح مشجعة وبأمانة كتابية عن السؤال التالي:\n"${question}"`;
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(churchState.geminiApiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: aiPrompt }] }] })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
+        }
+      } catch (_) {}
+    }
+
+    if (!replyText) {
+      replyText = buildLocalChristianReply(question);
+    }
+
+    document.getElementById(thinkingId)?.remove();
+    appendAiMessage("🤖 ضيف الكنيسة الذكي", replyText);
+  }
+
+  function sendChristianAiQuestion() {
+    askChristianAssistant(null);
+  }
+
   function renderDailyVerse() {
     if (churchState.customVerse) {
       document.getElementById("dailyVerseText").textContent = churchState.customVerse;
-      return;
+    } else {
+      const daySeed = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+      document.getElementById("dailyVerseText").textContent = DAILY_VERSES[daySeed % DAILY_VERSES.length];
     }
-    const daySeed = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
-    document.getElementById("dailyVerseText").textContent = DAILY_VERSES[daySeed % DAILY_VERSES.length];
+
+    const annBar = document.getElementById("churchAnnouncementBar");
+    if (churchState.announcement) {
+      annBar.style.display = "block";
+      annBar.textContent = `📣 إعلان الخدمة: ${churchState.announcement}`;
+    } else {
+      annBar.style.display = "none";
+    }
   }
 
   async function sbFetch(table, query = "", method = "GET", body = null) {
@@ -804,6 +978,7 @@
     currentQuestionIdx = (currentQuestionIdx + 1) % pool.length;
     savedProgress.idx = currentQuestionIdx;
     localStorage.setItem("church_quiz_progress_" + todayKey, JSON.stringify(savedProgress));
+    document.getElementById("quizFeedbackBox").textContent = "";
     renderQuiz();
   }
 
@@ -813,6 +988,16 @@
     currentQuestionIdx = (currentQuestionIdx - 1 + pool.length) % pool.length;
     savedProgress.idx = currentQuestionIdx;
     localStorage.setItem("church_quiz_progress_" + todayKey, JSON.stringify(savedProgress));
+    document.getElementById("quizFeedbackBox").textContent = "";
+    renderQuiz();
+  }
+
+  function resetTodayQuizProgress() {
+    if (!confirm("إعادة ضبط تقدم المسابقة لليوم؟")) return;
+    savedProgress = { idx: 0, answered: [], correctCount: 0, bonusAwarded: false };
+    currentQuestionIdx = 0;
+    localStorage.setItem("church_quiz_progress_" + todayKey, JSON.stringify(savedProgress));
+    document.getElementById("quizFeedbackBox").textContent = "";
     renderQuiz();
   }
 
@@ -829,8 +1014,12 @@
       badge.textContent = "الوضع: 100 سؤال متغير عن أمس";
     }
 
+    const totalAns = savedProgress.answered.length;
+    const acc = totalAns > 0 ? Math.round((savedProgress.correctCount / totalAns) * 100) : 0;
+
     document.getElementById("qProgress").textContent = `السؤال ${currentQuestionIdx + 1} من ${pool.length}`;
-    document.getElementById("qCompletedToday").textContent = `مُجاب اليوم: ${savedProgress.answered.length}`;
+    document.getElementById("qCompletedToday").textContent = `مُجاب اليوم: ${totalAns}`;
+    document.getElementById("qAccuracy").textContent = `الدقة: ${acc}%`;
     const userPoints = currentUser ? (churchState.members.find(m => m.id === currentUser.id)?.points || 0) : 0;
     document.getElementById("qScore").textContent = `مجموع نقاطك: ${userPoints}`;
     document.getElementById("questionText").textContent = qObj.q;
@@ -866,13 +1055,20 @@
     }
 
     const member = churchState.members.find(m => m.id === currentUser.id);
+    const fb = document.getElementById("quizFeedbackBox");
     let addedPoints = 0;
+
     if (selectedIdx === qObj.a) {
       btn.classList.add("correct");
+      savedProgress.correctCount++;
       addedPoints += 10;
+      fb.style.color = "var(--success)";
+      fb.textContent = "✅ إجابة صحيحة (+10 نقاط)!";
     } else {
       btn.classList.add("wrong");
       document.querySelectorAll(".quiz-option")[qObj.a].classList.add("correct");
+      fb.style.color = "var(--danger)";
+      fb.textContent = `❌ إجابة غير صحيحة — الصحيح هو: ${qObj.opts[qObj.a]}`;
     }
 
     if (churchState.activeTopic === "ALL_100" && savedProgress.answered.length >= 100 && !savedProgress.bonusAwarded) {
@@ -894,8 +1090,52 @@
       currentQuestionIdx = (currentQuestionIdx + 1) % pool.length;
       savedProgress.idx = currentQuestionIdx;
       localStorage.setItem("church_quiz_progress_" + todayKey, JSON.stringify(savedProgress));
+      fb.textContent = "";
       await pullFromCloud(false);
-    }, 700);
+    }, 800);
+  }
+
+  async function submitReflectionAnswer() {
+    const txt = document.getElementById("reflectionAnswerInput").value.trim();
+    if (!txt) {
+      alert("اكتب مشاركتك أولاً.");
+      return;
+    }
+    const sender = currentUser ? currentUser.name : "عضو";
+    try {
+      await sbFetch("messages", "", "POST", [{ sender: `✍️ تأمل (${sender})`, text: txt, time: todayKey }]);
+      const localPrayers = JSON.parse(localStorage.getItem("church_local_prayers") || "[]");
+      localPrayers.unshift({ id: "ref_" + Date.now(), sender: `✍️ مشاركة: ${sender}`, text: txt, date: todayKey });
+      localStorage.setItem("church_local_prayers", JSON.stringify(localPrayers));
+
+      if (currentUser) {
+        const member = churchState.members.find(m => m.id === currentUser.id);
+        if (member) {
+          member.points = (member.points || 0) + 10;
+          await sbFetch("members", `?id=eq.${encodeURIComponent(member.id)}`, "PATCH", { points: member.points });
+        }
+      }
+      document.getElementById("reflectionAnswerInput").value = "";
+      document.getElementById("reflectionStatusMsg").textContent = "✅ تم إرسال مشاركتك وحفظها!";
+      await pullFromCloud(false);
+    } catch (err) {
+      alert("تعذر إرسال المشاركة: " + err.message);
+    }
+  }
+
+  async function saveAnnouncement() {
+    const txt = document.getElementById("announcementInput").value.trim();
+    try {
+      await sbFetch("messages", "?sender=eq.ANN_CONTROL", "DELETE");
+      if (txt) {
+        await sbFetch("messages", "", "POST", [{ sender: "ANN_CONTROL", text: txt, time: currentAdminName || "الخادم" }]);
+      }
+      churchState.announcement = txt;
+      await pullFromCloud(false);
+      alert("✅ تم تحديث الإعلان بنجاح!");
+    } catch (err) {
+      alert("تعذر تحديث الإعلان: " + err.message);
+    }
   }
 
   async function saveCustomDailyVerse() {
@@ -906,11 +1146,7 @@
     }
     try {
       await sbFetch("messages", "?sender=eq.VERSE_CONTROL", "DELETE");
-      await sbFetch("messages", "", "POST", [{
-        sender: "VERSE_CONTROL",
-        text: verseText,
-        time: currentAdminName || "الخادم"
-      }]);
+      await sbFetch("messages", "", "POST", [{ sender: "VERSE_CONTROL", text: verseText, time: currentAdminName || "الخادم" }]);
       churchState.customVerse = verseText;
       await pullFromCloud(false);
       alert("✅ تم حفظ آية اليوم وتحديثها للجميع!");
@@ -927,16 +1163,67 @@
     }
     try {
       await sbFetch("messages", "?sender=eq.GEMINI_KEY", "DELETE");
-      await sbFetch("messages", "", "POST", [{
-        sender: "GEMINI_KEY",
-        text: key,
-        time: currentAdminName || "الخادم"
-      }]);
+      await sbFetch("messages", "", "POST", [{ sender: "GEMINI_KEY", text: key, time: currentAdminName || "الخادم" }]);
       churchState.geminiApiKey = key;
       await pullFromCloud(false);
       alert("✅ تم حفظ مفتاح Gemini في قاعدة البيانات بنجاح!");
     } catch (err) {
       alert("تعذر حفظ المفتاح: " + err.message);
+    }
+  }
+
+  async function saveQuestionsBatch(questionsArr, topic, target, sourceLabel) {
+    for (let i = 0; i < questionsArr.length; i++) {
+      const item = questionsArr[i];
+      const payloadObj = {
+        id: `${sourceLabel}_${Date.now()}_${i}`,
+        topic,
+        q: item.q,
+        opts: item.opts.slice(0, 4),
+        a: Number(item.a) || 0,
+        target
+      };
+      await sbFetch("messages", "", "POST", [{
+        sender: "CUSTOM_Q",
+        text: JSON.stringify(payloadObj),
+        time: currentAdminName || sourceLabel
+      }]);
+    }
+  }
+
+  async function generateSmartLocalQuestions() {
+    const topic = document.getElementById("aiTopicInput").value.trim() || "موضوع روحي";
+    const count = Math.min(10, Math.max(1, Number(document.getElementById("aiCountInput").value) || 5));
+    const target = document.getElementById("aiTargetSelect").value;
+    const statusEl = document.getElementById("geminiStatusText");
+
+    try {
+      const generated = [];
+      for (let i = 0; i < count; i++) {
+        const tpl = SMART_TOPIC_TEMPLATES[i % SMART_TOPIC_TEMPLATES.length];
+        generated.push({
+          q: tpl.q.replace(/\{topic\}/g, topic),
+          opts: tpl.opts.map(o => o.replace(/\{topic\}/g, topic)),
+          a: tpl.a
+        });
+      }
+      await saveQuestionsBatch(generated, topic, target, "smart");
+      statusEl.textContent = `✅ تم توليد وإضافة ${generated.length} أسئلة ذكية عن "${topic}"!`;
+      await pullFromCloud(false);
+    } catch (err) {
+      statusEl.textContent = "❌ خطأ: " + err.message;
+    }
+  }
+
+  async function addPresetChristmas7Questions() {
+    const target = document.getElementById("aiTargetSelect").value;
+    const statusEl = document.getElementById("geminiStatusText");
+    try {
+      await saveQuestionsBatch(CHRISTMAS_7_QUESTIONS, "الميلاد", target, "xmas7");
+      statusEl.textContent = "✅ تم إضافة 7 أسئلة جاهزة عن «الميلاد» وحفظها في قاعدة البيانات!";
+      await pullFromCloud(false);
+    } catch (err) {
+      statusEl.textContent = "❌ خطأ: " + err.message;
     }
   }
 
@@ -948,7 +1235,7 @@
     const statusEl = document.getElementById("geminiStatusText");
 
     if (!apiKey) {
-      alert("برجاء إدخال مفتاح Gemini API أولاً.");
+      alert("برجاء إدخال مفتاح Gemini API أولاً أو استخدام زر التوليد الفوري الذكي.");
       return;
     }
     if (!topic) {
@@ -967,40 +1254,17 @@
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }]
-        })
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
       });
       const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data?.error?.message || "خطأ في الاتصال بـ Gemini");
-      }
+      if (!res.ok) throw new Error(data?.error?.message || "خطأ في الاتصال بـ Gemini");
 
       const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
       const cleanJson = rawText.replace(/```json|```/gi, "").trim();
       const parsedArray = JSON.parse(cleanJson);
-      if (!Array.isArray(parsedArray) || !parsedArray.length) {
-        throw new Error("لم يتم استلام أسئلة صالحة من Gemini");
-      }
+      if (!Array.isArray(parsedArray) || !parsedArray.length) throw new Error("لم يتم استلام أسئلة صالحة من Gemini");
 
-      for (let i = 0; i < parsedArray.length; i++) {
-        const item = parsedArray[i];
-        if (!item.q || !Array.isArray(item.opts) || item.opts.length < 4) continue;
-        const payloadObj = {
-          id: `ai_${Date.now()}_${i}`,
-          topic,
-          q: item.q,
-          opts: item.opts.slice(0, 4),
-          a: Number(item.a) || 0,
-          target
-        };
-        await sbFetch("messages", "", "POST", [{
-          sender: "CUSTOM_Q",
-          text: JSON.stringify(payloadObj),
-          time: currentAdminName || "Gemini"
-        }]);
-      }
-
+      await saveQuestionsBatch(parsedArray, topic, target, "ai");
       statusEl.textContent = `✅ تم توليد وإضافة ${parsedArray.length} أسئلة بنجاح!`;
       await pullFromCloud(false);
     } catch (err) {
@@ -1024,21 +1288,8 @@
       return;
     }
 
-    const payloadObj = {
-      id: "cq_" + Date.now(),
-      topic,
-      q,
-      opts: [o0, o1, o2, o3],
-      a,
-      target
-    };
-
     try {
-      await sbFetch("messages", "", "POST", [{
-        sender: "CUSTOM_Q",
-        text: JSON.stringify(payloadObj),
-        time: currentAdminName || "الخادم"
-      }]);
+      await saveQuestionsBatch([{ q, opts: [o0, o1, o2, o3], a }], topic, target, "cq");
       document.getElementById("newQText").value = "";
       document.getElementById("newQOpt0").value = "";
       document.getElementById("newQOpt1").value = "";
@@ -1070,11 +1321,7 @@
     currentQuestionIdx = 0;
     try {
       await sbFetch("messages", "?sender=eq.TOPIC_CONTROL", "DELETE");
-      await sbFetch("messages", "", "POST", [{
-        sender: "TOPIC_CONTROL",
-        text: topicVal,
-        time: currentAdminName || "الخادم"
-      }]);
+      await sbFetch("messages", "", "POST", [{ sender: "TOPIC_CONTROL", text: topicVal, time: currentAdminName || "الخادم" }]);
       await pullFromCloud(false);
     } catch (err) {
       alert("تعذر تحديث درس المسابقة: " + err.message);
@@ -1086,13 +1333,11 @@
     const listEl = document.getElementById("customQuestionsList");
     const verseInput = document.getElementById("customVerseInput");
     const geminiInput = document.getElementById("geminiApiKeyInput");
+    const annInput = document.getElementById("announcementInput");
 
-    if (verseInput && !verseInput.value && churchState.customVerse) {
-      verseInput.value = churchState.customVerse;
-    }
-    if (geminiInput && !geminiInput.value && churchState.geminiApiKey) {
-      geminiInput.value = churchState.geminiApiKey;
-    }
+    if (verseInput && !verseInput.value && churchState.customVerse) verseInput.value = churchState.customVerse;
+    if (geminiInput && !geminiInput.value && churchState.geminiApiKey) geminiInput.value = churchState.geminiApiKey;
+    if (annInput && !annInput.value && churchState.announcement) annInput.value = churchState.announcement;
 
     if (!selectEl || !listEl) return;
 
@@ -1127,11 +1372,7 @@
   async function setWorldCupQuestionsOpen(isOpen) {
     try {
       await sbFetch("messages", "?sender=eq.WC_CONTROL", "DELETE");
-      await sbFetch("messages", "", "POST", [{
-        sender: "WC_CONTROL",
-        text: isOpen ? "OPEN" : "CLOSED",
-        time: currentAdminName || "الخادم"
-      }]);
+      await sbFetch("messages", "", "POST", [{ sender: "WC_CONTROL", text: isOpen ? "OPEN" : "CLOSED", time: currentAdminName || "الخادم" }]);
       await pullFromCloud(false);
       alert(isOpen ? "🔓 تم فتح أسئلة كأس العالم لجميع الأعضاء!" : "🔒 تم قفل أسئلة كأس العالم الآن.");
     } catch (err) {
@@ -1306,8 +1547,10 @@
 
     const badges = [];
     if (attCount >= 1) badges.push(`<span class="badge badge-ok">🌱 مواظب (${attCount} يوم)</span>`);
+    if (attCount >= 3) badges.push(`<span class="badge badge-gold">🏅 مواظب ذهبي</span>`);
     if (streak >= 2) badges.push(`<span class="badge badge-gold">🔥 سلسلة حضور متواصلة (${streak})</span>`);
     if ((memberObj?.points || 0) >= 100) badges.push(`<span class="badge badge-gold">⭐ نجم المسابقة</span>`);
+    if ((memberObj?.points || 0) >= 250) badges.push(`<span class="badge badge-ok">💎 صديق الكنيسة</span>`);
     if (savedProgress.bonusAwarded) badges.push(`<span class="badge badge-ok">🏆 بطل الـ 100 سؤال</span>`);
     document.getElementById("memberBadgesArea").innerHTML = badges.join(" ");
 
@@ -1357,7 +1600,7 @@
           <div class="leader-rank ${i === 0 ? 'rank-1' : i === 1 ? 'rank-2' : i === 2 ? 'rank-3' : ''}">${i + 1}</div>
           <div>
             <strong>منتخب ${g.group}</strong> <span class="badge badge-gold">${g.code}</span>
-            <div style="font-size:0.78rem; color:var(--muted);">أعضاء: ${g.count} • نقاط المسابقة: ${g.quizPoints} • أيام حضور: ${g.attDays}</div>
+            <div style="font-size:0.78rem; color:var(--muted);">أعضاء: ${g.count} • نقاط المسابقة: ${g.quizPoints} • أيام حضور: ${g.attDays} (+${g.attDays * 25} ن)</div>
           </div>
         </div>
         <span class="badge badge-ok">${g.totalScore} نقطة</span>
@@ -1403,7 +1646,7 @@
 
   function renderChat() {
     const box = document.getElementById("chatBox");
-    const hiddenSenders = ["WC_CONTROL", "CUSTOM_Q", "TOPIC_CONTROL", "PASS_CONTROL", "GEMINI_KEY", "VERSE_CONTROL"];
+    const hiddenSenders = ["WC_CONTROL", "CUSTOM_Q", "TOPIC_CONTROL", "PASS_CONTROL", "GEMINI_KEY", "VERSE_CONTROL", "ANN_CONTROL"];
     const visibleMsgs = churchState.messages.filter(m => !hiddenSenders.includes(m.sender));
     box.innerHTML = visibleMsgs.slice(-60).map(m => `
       <div class="msg">
@@ -1439,7 +1682,7 @@
     if (!container) return;
     const localPrayers = JSON.parse(localStorage.getItem("church_local_prayers") || "[]");
     if (!localPrayers.length) {
-      container.innerHTML = "<p style='color:var(--muted);'>لا توجد طلبات صلاة جديدة حالياً.</p>";
+      container.innerHTML = "<p style='color:var(--muted);'>لا توجد طلبات صلاة أو مشاركات جديدة حالياً.</p>";
       return;
     }
     container.innerHTML = localPrayers.map(p => `
@@ -1522,11 +1765,7 @@
     const newHash = await sha256(newPass);
     try {
       await sbFetch("messages", "?sender=eq.PASS_CONTROL", "DELETE");
-      await sbFetch("messages", "", "POST", [{
-        sender: "PASS_CONTROL",
-        text: newHash,
-        time: currentAdminName || "الخادم"
-      }]);
+      await sbFetch("messages", "", "POST", [{ sender: "PASS_CONTROL", text: newHash, time: currentAdminName || "الخادم" }]);
       churchState.cloudPassHash = newHash;
       localStorage.setItem("church_shared_pass_hash", newHash);
       document.getElementById("newAdminPassInput").value = "";
@@ -1546,6 +1785,20 @@
       await pullFromCloud(false);
     } catch (err) {
       alert("تعذر تعديل النقاط: " + err.message);
+    }
+  }
+
+  async function setExactMemberPoints(memberId) {
+    const member = churchState.members.find(m => m.id === memberId);
+    if (!member) return;
+    const input = prompt(`أدخل مجموع النقاط الجديد للعضو (${member.name}):`, String(member.points || 0));
+    if (input === null) return;
+    const val = Math.max(0, Number(input) || 0);
+    try {
+      await sbFetch("members", `?id=eq.${encodeURIComponent(memberId)}`, "PATCH", { points: val });
+      await pullFromCloud(false);
+    } catch (err) {
+      alert("تعذر تحديث النقاط: " + err.message);
     }
   }
 
@@ -1608,9 +1861,10 @@
           <td>${m.group}</td>
           <td>
             <strong>${m.points || 0}</strong>
-            <div style="display:flex; gap:4px; margin-top:4px;">
+            <div style="display:flex; gap:4px; margin-top:4px; flex-wrap:wrap;">
               <button class="btn btn-success btn-sm" onclick="adjustMemberPoints('${m.id}', 10)">+10</button>
               <button class="btn btn-dark btn-sm" onclick="adjustMemberPoints('${m.id}', -10)">-10</button>
+              <button class="btn btn-primary btn-sm" onclick="setExactMemberPoints('${m.id}')">تحديد</button>
             </div>
           </td>
           <td>
@@ -1668,6 +1922,16 @@
     alert("✅ تم نسخ قائمة الغائبين جاهزة للصق في الواتساب!");
   }
 
+  function copyFullSummaryForWhatsApp() {
+    const selectedDate = document.getElementById("adminDateSelect").value || todayKey;
+    const presentIds = churchState.attendance[selectedDate] || [];
+    const servants = churchState.members.filter(m => m.group === "خدام");
+    const presentServants = servants.filter(s => presentIds.includes(s.id)).length;
+    const summary = `📊 تقرير الكنيسة الرسولية الأولى بالعزية (${selectedDate})\n• إجمالي الأعضاء: ${churchState.members.length}\n• الحاضرون: ${presentIds.length}\n• الغائبون: ${Math.max(0, churchState.members.length - presentIds.length)}\n• الخدام الحاضرون: ${presentServants} من ${servants.length}\n• الخادم المسؤول: ${currentAdminName || "-"}`;
+    navigator.clipboard?.writeText(summary);
+    alert("✅ تم نسخ ملخص التقرير جاهز للواتساب!");
+  }
+
   function exportCSVReport() {
     const selectedDate = document.getElementById("adminDateSelect").value || todayKey;
     const presentIds = churchState.attendance[selectedDate] || [];
@@ -1716,11 +1980,12 @@
 
   async function pullFromCloud(manual = false) {
     const statusEl = document.getElementById("syncStatus");
+    const lastSyncEl = document.getElementById("lastSyncTime");
     try {
       const [membersRows, attRows, msgRows] = await Promise.all([
         sbFetch("members", "?order=points.desc"),
         sbFetch("attendance", ""),
-        sbFetch("messages", "?order=id.asc&limit=180")
+        sbFetch("messages", "?order=id.asc&limit=220")
       ]);
 
       churchState.members = membersRows.map(r => ({
@@ -1758,6 +2023,9 @@
       const verseMsgs = msgRows.filter(m => m.sender === "VERSE_CONTROL");
       churchState.customVerse = verseMsgs.length > 0 ? verseMsgs[verseMsgs.length - 1].text : "";
 
+      const annMsgs = msgRows.filter(m => m.sender === "ANN_CONTROL");
+      churchState.announcement = annMsgs.length > 0 ? annMsgs[annMsgs.length - 1].text : "";
+
       const parsedCustom = [];
       msgRows.filter(m => m.sender === "CUSTOM_Q").forEach(m => {
         try {
@@ -1768,6 +2036,9 @@
       churchState.customQuestions = parsedCustom;
 
       statusEl.textContent = "✅ متصل بقاعدة البيانات (مزامنة حية)";
+      if (lastSyncEl) {
+        lastSyncEl.textContent = `آخر تحديث: ${new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
+      }
       renderAll();
       if (manual) alert("تم تحديث البيانات من قاعدة البيانات بنجاح!");
     } catch (err) {
