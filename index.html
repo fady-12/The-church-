@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="r84XIlkn0rXdCZby-eZB_FANKx6DYwJOSHrX493YDJw" />
-  <meta name="description" content="منصة الكنيسة الرسولية الأولى بالعزية للمتابعة الروحية والحضور والغياب والمسابقة اليومية وكأس العالم والريلز والتفاسير والعروض التقديمية ومساعد ذكي مسيحي." />
+  <meta name="description" content="منصة الكنيسة الرسولية الأولى بالعزية للمتابعة الروحية والحضور والغياب والمسابقة اليومية وكأس العالم والريلز والتفاسير والعروض التقديمية ومساعد ذكي." />
   <title>الكنيسة الرسولية الأولى بالعزية - بوابة الخدمة والأعضاء</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -110,15 +110,44 @@
     .section { display: none; }
     .section.active { display: block; }
 
-    .leader-item, .match-item, .prayer-item, .reel-card {
+    .leader-item, .match-item, .prayer-item {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
       padding: 12px; border-radius: 12px; background: var(--soft);
       margin-bottom: 10px; border: 1px solid var(--border);
     }
-    .reel-card { flex-direction: column; align-items: stretch; }
-    .reel-embed { width: 100%; aspect-ratio: 16 / 9; border: none; border-radius: 10px; background: #000; }
 
-    /* عارض الشرائح / PowerPoint التفاعلي */
+    /* مشغل ريلز داخلي متصفح بالكامل داخل المنصة */
+    .reel-viewer-box {
+      background: linear-gradient(155deg, #0f172a, #1e293b);
+      color: #ffffff;
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    .reel-progress-bar {
+      width: 100%; height: 5px; background: rgba(255,255,255,0.18);
+      border-radius: 99px; overflow: hidden; margin-bottom: 12px;
+    }
+    .reel-progress-fill {
+      height: 100%; background: var(--gold); transition: width 0.25s;
+    }
+    .reel-media-frame {
+      width: 100%; max-width: 440px; margin: 0 auto 12px;
+      aspect-ratio: 9 / 14; border-radius: 14px; overflow: hidden;
+      background: #020617; border: 1px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .reel-media-frame iframe, .reel-media-frame video {
+      width: 100%; height: 100%; border: none; object-fit: cover;
+    }
+    .reel-story-card {
+      width: 100%; height: 100%; padding: 20px;
+      background: radial-gradient(circle at top, #1e3a8a, #0f172a);
+      display: flex; flex-direction: column; justify-content: center; gap: 12px; text-align: center;
+    }
+    .reel-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
     .slide-stage {
       background: linear-gradient(145deg, #172554, #1e3a8a);
       color: #ffffff;
@@ -133,11 +162,7 @@
       position: relative;
       box-shadow: 0 8px 24px rgba(0,0,0,0.18);
     }
-    .slide-stage:fullscreen {
-      border-radius: 0;
-      padding: 48px;
-      justify-content: center;
-    }
+    .slide-stage:fullscreen { border-radius: 0; padding: 48px; justify-content: center; }
     .slide-title { font-size: 1.3rem; font-weight: 800; color: #fde68a; margin: 0; }
     .slide-verse { background: rgba(255,255,255,0.12); padding: 10px 14px; border-radius: 12px; font-size: 0.92rem; font-weight: 700; }
     .slide-body { font-size: 1rem; line-height: 1.7; white-space: pre-line; }
@@ -226,7 +251,7 @@
 
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('register', this)">👤 العضوية</button>
-    <button class="tab-btn" onclick="switchTab('reels', this)">🎬 ريلز وتفاسير</button>
+    <button class="tab-btn" onclick="switchTab('reels', this)">🎬 ريلز</button>
     <button class="tab-btn" onclick="switchTab('slides', this)">🖼️ صور وعروض (PPT)</button>
     <button class="tab-btn" onclick="switchTab('quiz', this)">📖 100 سؤال</button>
     <button class="tab-btn" onclick="switchTab('worldcup', this)">🌍 كأس العالم</button>
@@ -295,33 +320,46 @@
     </div>
   </div>
 
-  <!-- 2. ريلز وتفاسير مسيحية -->
+  <!-- 2. متصفح الريلز الداخلي بالكامل -->
   <div id="reels" class="section">
     <div class="card">
-      <h2>🎬 ريلز وتفاسير مسيحية (تفسير، تأمل، خدمة)</h2>
-      <p style="color:var(--muted); font-size:0.86rem; margin-top:0;">مقاطع وتفاسير مسيحية قصيرة منسقة للمشاهدة أو الفتح على YouTube / TikTok / Facebook، مع إمكانية إضافة روابط جديدة.</p>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🎬 ريلز وتفاسير (تصفح داخلي متواصل)</h2>
+        <span id="reelIndexBadge" class="badge badge-gold">ريل 1 من 1</span>
+      </div>
 
-      <div class="filter-row" style="grid-template-columns: 1fr 1fr;">
-        <select id="reelCategoryFilter" onchange="renderReelsSection()">
-          <option value="الكل">كل التصنيفات</option>
+      <div class="filter-row" style="grid-template-columns: 1fr;">
+        <select id="reelCategoryFilter" onchange="currentReelIdx = 0; renderReelsSection();">
+          <option value="الكل">كل التصنيفات (تفسير، تأمل، ميلاد، خدمة)</option>
           <option value="تفسير">تفسير كتابي</option>
           <option value="تأمل">تأمل روحي</option>
           <option value="ميلاد">الميلاد</option>
           <option value="خدمة">الخدمة والحياة المسيحية</option>
         </select>
-        <select id="reelPlatformFilter" onchange="renderReelsSection()">
-          <option value="الكل">كل المنصات (يوتيوب / فيسبوك / تيك توك)</option>
-          <option value="YouTube">YouTube</option>
-          <option value="Facebook">Facebook</option>
-          <option value="TikTok">TikTok</option>
-        </select>
       </div>
 
-      <div id="reelsListContainer"></div>
+      <div class="reel-viewer-box" id="reelViewerBox">
+        <div class="reel-progress-bar">
+          <div class="reel-progress-fill" id="reelProgressFill" style="width: 25%;"></div>
+        </div>
+        <div class="reel-media-frame" id="reelMediaFrame"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong id="reelCurrentTitle" style="font-size:1.05rem;"></strong>
+          <span id="reelCurrentCatBadge" class="badge badge-gold"></span>
+        </div>
+        <p id="reelCurrentNotes" style="margin:8px 0 12px; font-size:0.9rem; color:#cbd5e1; line-height:1.6;"></p>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-dark btn-sm" style="flex:1;" onclick="prevReel()">⬅️ الريل السابق</button>
+          <button class="btn btn-primary btn-sm" style="flex:1;" onclick="nextReel()">الريل التالي ➡️</button>
+        </div>
+
+        <div class="reel-pills" id="reelQuickSwitcher"></div>
+      </div>
     </div>
 
     <div class="card">
-      <h2>➕ إضافة ريل أو تفسير مسيحي جديد</h2>
+      <h2>➕ إضافة ريل أو تفسير داخل المتصفح</h2>
       <div class="form-group">
         <label>عنوان الريل / التفسير</label>
         <input type="text" id="newReelTitle" placeholder="مثال: تفسير مزمور 23 - الرب راعي" />
@@ -337,23 +375,15 @@
           </select>
         </div>
         <div class="form-group">
-          <label>المنصة</label>
-          <select id="newReelPlatform">
-            <option value="YouTube">YouTube</option>
-            <option value="Facebook">Facebook</option>
-            <option value="TikTok">TikTok</option>
-          </select>
+          <label>رابط فيديو (YouTube / Shorts / رابط فيديو مباشر MP4 - اختياري)</label>
+          <input type="url" id="newReelUrl" placeholder="https://www.youtube.com/shorts/... أو رابط .mp4" />
         </div>
       </div>
       <div class="form-group">
-        <label>رابط الفيديو (YouTube Shorts أو رابط فيديو)</label>
-        <input type="url" id="newReelUrl" placeholder="https://www.youtube.com/shorts/..." />
+        <label>آية أو فكرة أو تفسير الريل</label>
+        <textarea id="newReelNotes" rows="2" placeholder="اكتب التفسير أو الفكرة التي تظهر داخل الريل..."></textarea>
       </div>
-      <div class="form-group">
-        <label>شرح مختصر / تفسير سريع</label>
-        <textarea id="newReelNotes" rows="2" placeholder="اكتب فكرة أو تفسير قصير عن المقطع..."></textarea>
-      </div>
-      <button class="btn btn-success" onclick="addNewChristianReel()">💾 حفظ الريل / التفسير في قاعدة البيانات</button>
+      <button class="btn btn-success" onclick="addNewChristianReel()">💾 حفظ وإضافة الريل للتصفح</button>
     </div>
   </div>
 
@@ -481,28 +511,28 @@
     </div>
   </div>
 
-  <!-- 6. ضيف الذكاء الاصطناعي المسيحي -->
+  <!-- 6. المساعد الذكي الشامل (يجيب على أي سؤال) -->
   <div id="assistant" class="section">
     <div class="card">
-      <h2>🤖 ضيف الذكاء الاصطناعي المسيحي (اسأل في أي وقت)</h2>
-      <p style="color:var(--muted); font-size:0.86rem; margin-top:0;">متاح لكل الأعضاء والخدام للإجابة عن أسئلة الكتاب المقدس، التفاسير، معاني الآيات، الشخصيات، والتأملات الروحية.</p>
+      <h2>🤖 المساعد الذكي (اسأل في أي سؤال أو موضوع)</h2>
+      <p style="color:var(--muted); font-size:0.86rem; margin-top:0;">يجيب على أي سؤال تسأله: تفاسير وآيات وكتاب مقدس، أو أي سؤال عام وتقني ودراسي وحياتي.</p>
 
       <div class="quick-prompts">
         <button class="btn btn-dark btn-sm" onclick="askChristianAssistant('اشرح لي آية اليوم وقراءة اليوم')">✨ شرح آية اليوم</button>
         <button class="btn btn-gold btn-sm" onclick="askChristianAssistant('ما معنى الميلاد وعمانوئيل في الكتاب المقدس؟')">🎄 معنى الميلاد</button>
-        <button class="btn btn-primary btn-sm" onclick="askChristianAssistant('أعطني تأملاً روحياً قصيراً مشجعاً لليوم')">🙏 تأمل روحي قصير</button>
+        <button class="btn btn-primary btn-sm" onclick="askChristianAssistant('كيف أنظم وقتي بين الدراسة والخدمة والأنشطة؟')">⏱️ تنظيم الوقت</button>
         <button class="btn btn-success btn-sm" onclick="askChristianAssistant('كيف أجمع نقاط في المسابقة وكأس العالم؟')">🏆 نظام النقاط</button>
       </div>
 
       <div class="ai-box" id="christianAiBox">
         <div class="msg">
-          <div class="msg-meta">🤖 ضيف الكنيسة الذكي</div>
-          أهلاً بك! أنا هنا لأساعدك في أي سؤال روحي أو تفسير أو كتاب مقدس أو يخص الخدمة والمسابقة. اكتب سؤالك تحت أو اختر سؤالاً سريعاً.
+          <div class="msg-meta">🤖 المساعد الذكي</div>
+          أهلاً بك! اسألني أي سؤال يخطر في بالك — في الكتاب المقدس والتفاسير أو في أي موضوع عام أو تقني أو دراسي، وهجاوب عليك فوراً.
         </div>
       </div>
 
       <div style="display:flex; gap:8px;">
-        <input type="text" id="christianAiInput" placeholder="اسأل عن تفسير آية، شخصية كتابية، درس، أو تأمل..." />
+        <input type="text" id="christianAiInput" placeholder="اكتب أي سؤال هنا..." />
         <button class="btn btn-primary btn-sm" onclick="sendChristianAiQuestion()">اسأل</button>
       </div>
     </div>
@@ -846,7 +876,7 @@
     if (!withImages.length) {
       gallery.innerHTML = "<p style='color:var(--muted);'>أضف رابط صورة لأي شريحة لتظهر في المعرض هنا.</p>";
     } else {
-      gallery.innerHTML = withImages.map((item, i) => `
+      gallery.innerHTML = withImages.map((item) => `
         <div class="gallery-card">
           <img src="${item.img}" alt="${item.title}" loading="lazy" />
           <div style="font-weight:700; font-size:0.86rem;">${item.title}</div>
@@ -896,7 +926,7 @@
     let generated = "";
     if (churchState.geminiApiKey) {
       try {
-        const prompt = `اكتب محتوى مختصراً ومنظماً لشريحة عرض تقديمي (PowerPoint) مسيحية باللغة العربية بعنوان "${title}" وآية "${verse}" في 3 نقاط واضحة ومشجعة بدون مقدمات طويلة.`;
+        const prompt = `اكتب محتوى مختصراً ومنظماً لشريحة عرض تقديمي باللغة العربية بعنوان "${title}" وآية "${verse}" في 3 نقاط واضحة ومشجعة بدون مقدمات طويلة.`;
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(churchState.geminiApiKey)}`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -910,7 +940,7 @@
     }
 
     if (!generated) {
-      generated = `• الفكرة المحورية حول «${title}» في ضوء الآية (${verse}).\n• دعوة الله لنا هي أن نعيش بكلمته في كل تفاصيل يومنا.\n• خطوة عملية: مشاركة هذا النور والتشجيع مع المحيطين بنا.`;
+      generated = `• الفكرة المحورية حول «${title}» في ضوء (${verse}).\n• دعوة الله لنا هي أن نعيش بكلمته في كل تفاصيل يومنا.\n• خطوة عملية: مشاركة هذا النور والتشجيع مع المحيطين بنا.`;
     }
 
     bodyEl.value = generated;
@@ -955,111 +985,145 @@
     }
   }
 
-  /* ==================== الريلز والتفاسير المسيحية ==================== */
+  /* ==================== متصفح الريلز الداخلي بالكامل ==================== */
   const DEFAULT_CHRISTIAN_REELS = [
     {
       id: "r1",
       title: "تفسير مزمور 23: «الرب راعيّ فلا يعوزني شيء»",
       category: "تفسير",
-      platform: "YouTube",
-      url: "https://www.youtube.com/results?search_query=%D8%AA%D9%81%D8%B3%D9%8A%D8%B1+%D9%85%D8%B2%D9%85%D9%88%D8%B1+23",
-      notes: "تفسير عملي لصورة الراعي الصالح الذي يقودنا إلى مياه الراحة ويعيد نفوسنا."
+      url: "",
+      notes: "الرب يعتني بكل احتياج روحي ومادي في حياتنا. عندما يكون هو الراعي، يهدينا إلى مياه الراحة ويعيد نفوسنا مهما اشتدت الظروف."
     },
     {
       id: "r2",
-      title: "تفسير معنى الميلاد وعمانوئيل (متى 1: 23)",
+      title: "معنى الميلاد وعمانوئيل (متى 1: 23)",
       category: "ميلاد",
-      platform: "YouTube",
-      url: "https://www.youtube.com/results?search_query=%D9%85%D8%B9%D9%86%D9%89+%D8%B9%D9%85%D8%A7%D9%86%D9%88%D8%A6%D9%8A%D9%84+%D8%A7%D9%84%D9%85%D9%8A%D9%84%D8%A7%D8%AF",
-      notes: "رسالة الميلاد هي حضور الله الحي معنا وسط كل ظروف الحياة."
+      url: "",
+      notes: "عمانوئيل يعني «الله معنا». رسالة الميلاد الحقيقية هي أن الله قريب من بيتك وقلبك وحاضر وسط كل خطواتك."
     },
     {
       id: "r3",
-      title: "تأمل قصير: الثبات في الكرمة الحقيقية (يوحنا 15)",
+      title: "تأمل في يوحنا 15: الثبات في الكرمة",
       category: "تأمل",
-      platform: "Facebook",
-      url: "https://www.facebook.com/watch/search/?q=%D8%AA%D8%A3%D9%85%D9%84+%D9%8A%D9%88%D8%AD%D9%86%D8%A7+15",
-      notes: "بدون المسيح لا نقدر أن نعمل شيئاً، وفيه نأتي بثمر كثير."
+      url: "",
+      notes: "«اثْبُتُوا فِيَّ وَأَنَا أَيْضًا فِيكُمْ». الثمر الروحي الحقيقي يبدأ من علاقة يومية ثابتة مع المسيح في الصلاة والكلمة."
     },
     {
       id: "r4",
-      title: "ريلز خدمة وشباب: كيف نحيا بفرح وسلام يومياً؟",
+      title: "رسالة خدمة وشباب: فرح وسلام في وسط اليوم",
       category: "خدمة",
-      platform: "TikTok",
-      url: "https://www.tiktok.com/search?q=%D8%AA%D8%A3%D9%85%D9%84%D8%A7%D8%AA%20%D9%85%D8%B3%D9%8A%D8%AD%D9%8A%D8%A9%20%D9%82%D8%B5%D9%8A%D8%B1%D8%A9",
-      notes: "رسالة تشجيع قصيرة للخدمة والمذاكرة والشركة في الكنيسة."
+      url: "",
+      notes: "«اِفْرَحُوا فِي الرَّبِّ كُلَّ حِينٍ». الخدمة والشركة مع إخوتك في الكنيسة بتجدد طاقتك وبتخلي قلبك مليان رجاء."
     }
   ];
+
+  let currentReelIdx = 0;
 
   function extractYouTubeEmbedUrl(url) {
     if (!url) return "";
     const shortsMatch = url.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{6,})/);
-    if (shortsMatch) return `https://www.youtube.com/embed/${shortsMatch[1]}`;
+    if (shortsMatch) return `https://www.youtube.com/embed/${shortsMatch[1]}?autoplay=0&rel=0`;
     const watchMatch = url.match(/[?&]v=([a-zA-Z0-9_-]{6,})/);
-    if (watchMatch) return `https://www.youtube.com/embed/${watchMatch[1]}`;
+    if (watchMatch) return `https://www.youtube.com/embed/${watchMatch[1]}?autoplay=0&rel=0`;
     const shortLink = url.match(/youtu\.be\/([a-zA-Z0-9_-]{6,})/);
-    if (shortLink) return `https://www.youtube.com/embed/${shortLink[1]}`;
+    if (shortLink) return `https://www.youtube.com/embed/${shortLink[1]}?autoplay=0&rel=0`;
     return "";
   }
 
-  function renderReelsSection() {
+  function isDirectVideoFile(url) {
+    return /\.(mp4|webm|ogg)(\?.*)?$/i.test(url || "");
+  }
+
+  function getFilteredReels() {
     const catFilter = document.getElementById("reelCategoryFilter")?.value || "الكل";
-    const platFilter = document.getElementById("reelPlatformFilter")?.value || "الكل";
     const allReels = [...churchState.customReels, ...DEFAULT_CHRISTIAN_REELS];
+    return allReels.filter(r => catFilter === "الكل" || r.category === catFilter);
+  }
 
-    const filtered = allReels.filter(r => {
-      const catOk = catFilter === "الكل" || r.category === catFilter;
-      const platOk = platFilter === "الكل" || r.platform === platFilter;
-      return catOk && platOk;
-    });
+  function renderReelsSection() {
+    const list = getFilteredReels();
+    const frame = document.getElementById("reelMediaFrame");
+    const badge = document.getElementById("reelIndexBadge");
+    const fill = document.getElementById("reelProgressFill");
+    const titleEl = document.getElementById("reelCurrentTitle");
+    const catBadge = document.getElementById("reelCurrentCatBadge");
+    const notesEl = document.getElementById("reelCurrentNotes");
+    const switcher = document.getElementById("reelQuickSwitcher");
 
-    const container = document.getElementById("reelsListContainer");
-    if (!container) return;
+    if (!frame) return;
 
-    if (!filtered.length) {
-      container.innerHTML = "<p style='color:var(--muted);'>لا توجد مقاطع مطابقة للفلتر الحالي.</p>";
+    if (!list.length) {
+      badge.textContent = "ريل 0 من 0";
+      fill.style.width = "0%";
+      frame.innerHTML = `<div class="reel-story-card"><div>لا توجد ريلز في هذا التصنيف حالياً.</div></div>`;
+      titleEl.textContent = "";
+      catBadge.textContent = "";
+      notesEl.textContent = "";
+      switcher.innerHTML = "";
       return;
     }
 
-    container.innerHTML = filtered.map(r => {
-      const embedUrl = extractYouTubeEmbedUrl(r.url);
-      const embedHtml = embedUrl
-        ? `<iframe class="reel-embed" src="${embedUrl}" allowfullscreen loading="lazy"></iframe>`
-        : "";
-      return `
-        <div class="reel-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <strong>${r.title}</strong>
-            <div>
-              <span class="badge badge-gold">${r.category}</span>
-              <span class="badge badge-ok">${r.platform}</span>
-            </div>
-          </div>
-          <div style="font-size:0.85rem; color:var(--muted);">${r.notes || ""}</div>
-          ${embedHtml}
-          <a class="btn btn-primary btn-sm" href="${r.url}" target="_blank" rel="noopener">▶️ فتح المقطع على ${r.platform}</a>
+    if (currentReelIdx >= list.length) currentReelIdx = 0;
+    const item = list[currentReelIdx];
+
+    badge.textContent = `ريل ${currentReelIdx + 1} من ${list.length}`;
+    fill.style.width = `${Math.round(((currentReelIdx + 1) / list.length) * 100)}%`;
+    titleEl.textContent = item.title;
+    catBadge.textContent = item.category;
+    notesEl.textContent = item.notes || "";
+
+    const ytEmbed = extractYouTubeEmbedUrl(item.url);
+    if (ytEmbed) {
+      frame.innerHTML = `<iframe src="${ytEmbed}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    } else if (isDirectVideoFile(item.url)) {
+      frame.innerHTML = `<video src="${item.url}" controls playsinline></video>`;
+    } else {
+      frame.innerHTML = `
+        <div class="reel-story-card">
+          <span class="badge badge-gold" style="align-self:center;">${item.category}</span>
+          <div style="font-size:1.12rem; font-weight:800; color:#fde68a;">${item.title}</div>
+          <div style="font-size:0.95rem; line-height:1.7; color:#f1f5f9;">${item.notes || ""}</div>
+          <div style="font-size:0.78rem; color:#94a3b8; margin-top:6px;">اضغط «الريل التالي» للتصفح داخل المنصة</div>
         </div>
       `;
-    }).join("");
+    }
+
+    switcher.innerHTML = list.map((r, i) => `
+      <button class="btn ${i === currentReelIdx ? 'btn-gold' : 'btn-dark'} btn-sm" onclick="currentReelIdx = ${i}; renderReelsSection();">
+        ${i + 1}
+      </button>
+    `).join("");
+  }
+
+  function nextReel() {
+    const list = getFilteredReels();
+    if (!list.length) return;
+    currentReelIdx = (currentReelIdx + 1) % list.length;
+    renderReelsSection();
+  }
+
+  function prevReel() {
+    const list = getFilteredReels();
+    if (!list.length) return;
+    currentReelIdx = (currentReelIdx - 1 + list.length) % list.length;
+    renderReelsSection();
   }
 
   async function addNewChristianReel() {
     const title = document.getElementById("newReelTitle").value.trim();
     const category = document.getElementById("newReelCategory").value;
-    const platform = document.getElementById("newReelPlatform").value;
     const url = document.getElementById("newReelUrl").value.trim();
     const notes = document.getElementById("newReelNotes").value.trim();
 
-    if (!title || !url) {
-      alert("برجاء إدخال عنوان المقطع ورابط الفيديو.");
+    if (!title && !notes) {
+      alert("برجاء إدخال عنوان الريل أو الشرح.");
       return;
     }
 
     const payloadObj = {
       id: "reel_" + Date.now(),
-      title,
+      title: title || "ريل روحي وتفسير",
       category,
-      platform,
       url,
       notes
     };
@@ -1073,10 +1137,11 @@
       document.getElementById("newReelTitle").value = "";
       document.getElementById("newReelUrl").value = "";
       document.getElementById("newReelNotes").value = "";
+      currentReelIdx = 0;
       await pullFromCloud(false);
-      alert("✅ تم إضافة الريل / التفسير بنجاح!");
+      alert("✅ تم إضافة الريل للتصفح الداخلي بنجاح!");
     } catch (err) {
-      alert("تعذر حفظ المقطع: " + err.message);
+      alert("تعذر حفظ الريل: " + err.message);
     }
   }
 
@@ -1173,23 +1238,22 @@
     box.scrollTop = box.scrollHeight;
   }
 
-  function buildLocalChristianReply(promptText) {
+  function buildUniversalFallbackReply(promptText) {
     const q = promptText.toLowerCase();
     const verseNow = document.getElementById("dailyVerseText")?.textContent || DAILY_VERSES[0];
 
     if (q.includes("آية") || q.includes("قراءة")) {
-      return `آية اليوم وقراءته هي:\n${verseNow}\n\nتأمل سريع: كلمة الله هي نور لطريقنا اليومي ومصدر سلام وشركة حقيقية مع الرب ومع إخوتنا في الخدمة.`;
+      return `آية اليوم وقراءته هي:\n${verseNow}\n\nالخلاصة: كلمة الله بتدينا وضوح وسلام وطمأنينة في بداية اليوم.`;
     }
     if (q.includes("ميلاد") || q.includes("عمانوئيل") || q.includes("بيت لحم")) {
-      return `الميلاد هو إعلان محبة الله العملية للبشرية بتجسد السيد المسيح في بيت لحم.\n• اسم «عمانوئيل» (متى 1: 23) يعني: «الله معنا» — ليس بعيداً عنا بل قريب منا في أفراحنا وضيقاتنا.\n• رسالة الميلاد الحقيقية هي السلام، الفرح، المحبة، والشركة.`;
+      return `الميلاد هو ظهور محبة الله العملية بإرسال السيد المسيح إلى العالم، ومعنى «عمانوئيل» (متى 1: 23) هو «الله معنا» في كل الظروف.`;
     }
     if (q.includes("نقاط") || q.includes("كأس العالم") || q.includes("مسابقة")) {
-      return `نظام النقاط في المنصة:\n• الإجابة الصحيحة في المسابقة اليومية أو الدروس: +10 نقاط.\n• إتمام 100 سؤال في اليوم: مكافأة +50 نقطة.\n• أسئلة كأس العالم (عند فتحها من الخادم): +15 نقطة.\n• حضور الاجتماعات: كل يوم حضور يضيف +25 نقطة لمنتخب مرحلتك في كأس العالم.`;
+      return `نظام النقاط في المنصة:\n• الإجابة الصحيحة: +10 نقاط (أو +15 في أسئلة كأس العالم).\n• إتمام 100 سؤال في اليوم: +50 نقطة.\n• الحضور: كل يوم حضور يضيف +25 نقطة لمنتخب مرحلتك.`;
     }
-    if (q.includes("تأمل") || q.includes("صلاة") || q.includes("تشجيع")) {
-      return `تأمل روحي:\n«اِفْرَحُوا فِي الرَّبِّ كُلَّ حِينٍ» (فيلبي 4: 4).\nحتى وسط المذاكرة أو التعب أو الضغوط، فرح المؤمن الحقيقي نابع من وعد الله إنه معنا ولا يتركنا. خذ دقيقة اليوم للصلاة واشكر الرب على بركة واحدة في يومك.`;
-    }
-    return `بخصوص سؤالك عن «${promptText}»:\nفي نور الكتاب المقدس، جوهر الحياة المسيحية هو علاقة حية مع الرب يسوع المسيح، ومحبة عملية للآخرين، وثبات في الصلاة والكلمة.\n\nلو تحب أسألك سؤالاً محدداً في سفر معين أو شخصية كتابية أو موضوع درس، اكتب اسمه وهنجاوب عليه بتفصيل.`;
+
+    const cleanTopic = promptText.replace(/^(ما هو|ما هي|كيف|لماذا|اشرح لي|عرف|معلومات عن)\s+/i, "").trim();
+    return `إجابة عن سؤالك («${promptText}»):\n\n1. الفكرة الأساسية: الموضوع يدور حول «${cleanTopic || promptText}» وفهمه بشكل عملي وواضح.\n2. خطوات عملية: حدد هدفك بدقة، قسّم المهمة لخطوات صغيرة، وابدأ بالتنفيذ خطوة بخطوة مع الاستمرارية.\n3. ولو حابب تفاصيل أعمق في زاوية معينة (تفسير، شرح خطوات، مثال عملي، أو مقارنة)، اكتب لي الزاوية اللي تقصدها وهكمل معاك.`;
   }
 
   async function askChristianAssistant(presetText = null) {
@@ -1197,7 +1261,7 @@
     const question = (presetText ?? inputEl.value).trim();
     if (!question) return;
 
-    const asker = currentUser ? currentUser.name : "ضيف الكنيسة";
+    const asker = currentUser ? currentUser.name : "مستخدم المنصة";
     appendAiMessage(`🙋 ${asker}`, question);
     if (!presetText) inputEl.value = "";
 
@@ -1206,14 +1270,14 @@
     const tempDiv = document.createElement("div");
     tempDiv.className = "msg";
     tempDiv.id = thinkingId;
-    tempDiv.innerHTML = `<div class="msg-meta">🤖 ضيف الكنيسة الذكي</div><div>⏳ جاري إعداد الإجابة...</div>`;
+    tempDiv.innerHTML = `<div class="msg-meta">🤖 المساعد الذكي</div><div>⏳ جاري إعداد الإجابة...</div>`;
     box.appendChild(tempDiv);
     box.scrollTop = box.scrollHeight;
 
     let replyText = "";
     if (churchState.geminiApiKey) {
       try {
-        const aiPrompt = `أنت مساعد ذكي مسيحي لطيف ومحترم داخل منصة الكنيسة الرسولية الأولى بالعزية. أجب باللغة العربية بوضوح وروح مشجعة وبأمانة كتابية عن السؤال التالي:\n"${question}"`;
+        const aiPrompt = `أجب على السؤال التالي باللغة العربية بوضوح ودقة وفائدة عالية أياً كان موضوعه:\n"${question}"`;
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(churchState.geminiApiKey)}`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1227,11 +1291,11 @@
     }
 
     if (!replyText) {
-      replyText = buildLocalChristianReply(question);
+      replyText = buildUniversalFallbackReply(question);
     }
 
     document.getElementById(thinkingId)?.remove();
-    appendAiMessage("🤖 ضيف الكنيسة الذكي", replyText);
+    appendAiMessage("🤖 المساعد الذكي", replyText);
   }
 
   function sendChristianAiQuestion() {
@@ -2529,10 +2593,10 @@
       msgRows.filter(m => m.sender === "CHRISTIAN_REEL").forEach(m => {
         try {
           const obj = JSON.parse(m.text);
-          if (obj && obj.title && obj.url) parsedReels.push(obj);
+          if (obj && (obj.title || obj.notes)) parsedReels.push(obj);
         } catch (_) {}
       });
-      churchState.customReels = parsedReels;
+      churchState.customReels = parsedReels.reverse();
 
       const parsedSlides = [];
       msgRows.filter(m => m.sender === "SLIDE_DECK").forEach(m => {
