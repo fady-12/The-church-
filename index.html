@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="r84XIlkn0rXdCZby-eZB_FANKx6DYwJOSHrX493YDJw" />
-  <meta name="description" content="منصة الكنيسة الرسولية الأولى بالعزية للمتابعة الروحية والحضور والغياب والمسابقة اليومية وكأس العالم والريلز والتفاسير ومساعد ذكي مسيحي." />
+  <meta name="description" content="منصة الكنيسة الرسولية الأولى بالعزية للمتابعة الروحية والحضور والغياب والمسابقة اليومية وكأس العالم والريلز والتفاسير والعروض التقديمية ومساعد ذكي مسيحي." />
   <title>الكنيسة الرسولية الأولى بالعزية - بوابة الخدمة والأعضاء</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -70,11 +70,11 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px; border: 1px solid var(--border);
     }
     @media (min-width: 760px) {
-      .tabs { grid-template-columns: repeat(8, 1fr); }
+      .tabs { grid-template-columns: repeat(9, 1fr); }
     }
     .tab-btn {
       border: none; background: transparent; padding: 9px 4px; border-radius: 10px;
-      font-weight: 700; font-size: 0.75rem; color: var(--muted); cursor: pointer; transition: 0.2s;
+      font-weight: 700; font-size: 0.72rem; color: var(--muted); cursor: pointer; transition: 0.2s;
     }
     .tab-btn.active { background: var(--primary); color: #fff; }
 
@@ -117,6 +117,38 @@
     }
     .reel-card { flex-direction: column; align-items: stretch; }
     .reel-embed { width: 100%; aspect-ratio: 16 / 9; border: none; border-radius: 10px; background: #000; }
+
+    /* عارض الشرائح / PowerPoint التفاعلي */
+    .slide-stage {
+      background: linear-gradient(145deg, #172554, #1e3a8a);
+      color: #ffffff;
+      border: 3px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px 20px;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+    .slide-stage:fullscreen {
+      border-radius: 0;
+      padding: 48px;
+      justify-content: center;
+    }
+    .slide-title { font-size: 1.3rem; font-weight: 800; color: #fde68a; margin: 0; }
+    .slide-verse { background: rgba(255,255,255,0.12); padding: 10px 14px; border-radius: 12px; font-size: 0.92rem; font-weight: 700; }
+    .slide-body { font-size: 1rem; line-height: 1.7; white-space: pre-line; }
+    .slide-img { max-height: 220px; width: 100%; object-fit: contain; border-radius: 12px; background: rgba(0,0,0,0.25); }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+    .gallery-card {
+      background: var(--soft); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .gallery-card img { width: 100%; height: 150px; object-fit: cover; border-radius: 10px; }
 
     .leader-rank {
       width: 32px; height: 32px; border-radius: 50%; background: var(--primary);
@@ -181,7 +213,7 @@
 
 <header>
   <h1>✝️ الكنيسة الرسولية الأولى بالعزية</h1>
-  <p>منصة المتابعة الروحية • الحضور والغياب • 100 سؤال يومي • كأس العالم • ريلز وتفاسير • مساعد ذكي</p>
+  <p>منصة المتابعة الروحية • الحضور والغياب • 100 سؤال يومي • كأس العالم • ريلز • عروض وصور • مساعد ذكي</p>
 </header>
 
 <div class="container">
@@ -195,6 +227,7 @@
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('register', this)">👤 العضوية</button>
     <button class="tab-btn" onclick="switchTab('reels', this)">🎬 ريلز وتفاسير</button>
+    <button class="tab-btn" onclick="switchTab('slides', this)">🖼️ صور وعروض (PPT)</button>
     <button class="tab-btn" onclick="switchTab('quiz', this)">📖 100 سؤال</button>
     <button class="tab-btn" onclick="switchTab('worldcup', this)">🌍 كأس العالم</button>
     <button class="tab-btn" onclick="switchTab('assistant', this)">🤖 مساعد ذكي</button>
@@ -262,11 +295,11 @@
     </div>
   </div>
 
-  <!-- 2. ريلز وتفاسير مسيحية (تيك توك / فيسبوك / يوتيوب) -->
+  <!-- 2. ريلز وتفاسير مسيحية -->
   <div id="reels" class="section">
     <div class="card">
       <h2>🎬 ريلز وتفاسير مسيحية (تفسير، تأمل، خدمة)</h2>
-      <p style="color:var(--muted); font-size:0.86rem; margin-top:0;">مقاطع وتفاسير مسيحية قصيرة منسقة للمشاهدة أو الفتح على YouTube / TikTok / Facebook، مع إمكانية إضافة روابط جديدة من الخادم.</p>
+      <p style="color:var(--muted); font-size:0.86rem; margin-top:0;">مقاطع وتفاسير مسيحية قصيرة منسقة للمشاهدة أو الفتح على YouTube / TikTok / Facebook، مع إمكانية إضافة روابط جديدة.</p>
 
       <div class="filter-row" style="grid-template-columns: 1fr 1fr;">
         <select id="reelCategoryFilter" onchange="renderReelsSection()">
@@ -324,7 +357,72 @@
     </div>
   </div>
 
-  <!-- 3. المسابقة اليومية 100 سؤال متغير كل يوم عن اليوم السابق -->
+  <!-- 3. الصور والعروض التقديمية (PowerPoint / Slides) والذكاء الاصطناعي -->
+  <div id="slides" class="section">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">📊 عارض الشرائح والعروض التقديمية (PowerPoint)</h2>
+        <span id="slideCounterBadge" class="badge badge-gold">شريحة 1 من 1</span>
+      </div>
+
+      <div class="slide-stage" id="slideStageBox">
+        <div>
+          <h3 class="slide-title" id="slideStageTitle">جاري تحميل الشرائح...</h3>
+          <div class="slide-verse" id="slideStageVerse" style="margin-top:8px;"></div>
+          <div class="slide-body" id="slideStageBody" style="margin-top:10px;"></div>
+        </div>
+        <img id="slideStageImg" class="slide-img" style="display:none;" alt="صورة الشريحة" />
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+        <button class="btn btn-dark btn-sm" style="flex:1;" onclick="prevSlide()">⬅️ الشريحة السابقة</button>
+        <button class="btn btn-primary btn-sm" style="flex:1;" onclick="nextSlide()">الشريحة التالية ➡️</button>
+        <button class="btn btn-gold btn-sm" id="autoPlaySlidesBtn" onclick="toggleSlideshowAutoPlay()">▶️ تشغيل تلقائي كفيديو شرائح</button>
+        <button class="btn btn-success btn-sm" onclick="enterSlideFullscreen()">⛶ ملء الشاشة</button>
+        <a id="slideDownloadLink" href="#" target="_blank" class="btn btn-primary btn-sm" style="display:none;">📥 تحميل ملف العرض (PPTX/PDF)</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>➕ إنشاء شريحة / صورة عرض تقديمي (مع توليد بالذكاء الاصطناعي)</h2>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>عنوان الدرس أو موضوع الشريحة</label>
+          <input type="text" id="newSlideTitle" placeholder="مثال: نور العالم في الميلاد" />
+        </div>
+        <div class="form-group">
+          <label>آية أو شاهد كتابي (اختياري)</label>
+          <input type="text" id="newSlideVerse" placeholder="مثال: يوحنا 8: 12" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>نص الشريحة / المحتوى</label>
+        <textarea id="newSlideBody" rows="3" placeholder="اكتب نقاط الشريحة أو اضغط زر الذكاء الاصطناعي لتوليدها تلقائياً..."></textarea>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>رابط صورة للشريحة أو المعرض (اختياري)</label>
+          <input type="url" id="newSlideImg" placeholder="https://example.com/image.jpg" />
+        </div>
+        <div class="form-group">
+          <label>رابط ملف PowerPoint (.pptx) أو PDF للتحميل (اختياري)</label>
+          <input type="url" id="newSlideFileUrl" placeholder="https://example.com/lesson.pptx" />
+        </div>
+      </div>
+
+      <button class="btn btn-gold" onclick="generateSlideContentWithAI()">✨ توليد محتوى الشريحة بالذكاء الاصطناعي</button>
+      <button class="btn btn-success" onclick="addNewPresentationSlide()">💾 حفظ الشريحة / الصورة في قاعدة البيانات</button>
+    </div>
+
+    <div class="card">
+      <h2>🖼️ معرض صور وشرائح الكنيسة</h2>
+      <div class="gallery-grid" id="slidesGalleryGrid"></div>
+    </div>
+  </div>
+
+  <!-- 4. المسابقة اليومية 100 سؤال -->
   <div id="quiz" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -356,7 +454,7 @@
     </div>
   </div>
 
-  <!-- 4. كأس العالم للكنيسة -->
+  <!-- 5. كأس العالم للكنيسة -->
   <div id="worldcup" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -383,7 +481,7 @@
     </div>
   </div>
 
-  <!-- 5. ضيف الذكاء الاصطناعي المسيحي -->
+  <!-- 6. ضيف الذكاء الاصطناعي المسيحي -->
   <div id="assistant" class="section">
     <div class="card">
       <h2>🤖 ضيف الذكاء الاصطناعي المسيحي (اسأل في أي وقت)</h2>
@@ -410,7 +508,7 @@
     </div>
   </div>
 
-  <!-- 6. المتصدرين -->
+  <!-- 7. المتصدرين -->
   <div id="leaderboard" class="section">
     <div class="card">
       <h2>🏆 لوحة المتصدرين</h2>
@@ -419,7 +517,7 @@
     </div>
   </div>
 
-  <!-- 7. الدردشة وطلبات الصلاة -->
+  <!-- 8. الدردشة وطلبات الصلاة -->
   <div id="chat" class="section">
     <div class="card">
       <h2>💬 دردشة الأعضاء والخدام</h2>
@@ -445,7 +543,7 @@
     </div>
   </div>
 
-  <!-- 8. لوحة تحكم الخادم الكاملة -->
+  <!-- 9. لوحة تحكم الخادم الكاملة -->
   <div id="admin" class="section">
     <div class="card" id="adminLoginCard">
       <h2>🛡️ دخول لوحة تحكم الخادم</h2>
@@ -667,6 +765,7 @@
     wcOpen: false,
     customQuestions: [],
     customReels: [],
+    customSlides: [],
     activeTopic: "ALL_100",
     cloudPassHash: "",
     geminiApiKey: "",
@@ -688,6 +787,175 @@
     localStorage.setItem("church_dark_mode", document.body.classList.contains("dark") ? "1" : "0");
   }
 
+  /* ==================== الشرائح والعروض التقديمية (PowerPoint) ==================== */
+  const DEFAULT_SLIDES = [
+    {
+      id: "s1",
+      title: "الشريحة 1: شركة حقيقية مع المسيح",
+      verse: "«لِأَنَّهُ حَيْثُمَا اجْتَمَعَ اثْنَانِ أَوْ ثَلَاثَةٌ بِاسْمِي، فَهُنَاكَ أَكُونُ فِي وَسَطِهِمْ» (متى 18: 20)",
+      body: "• الاجتماع والخدمة ليست مجرد حضور شكلي، بل لقاء حي مع الرب.\n• ننمي معاً في كلمة الله، الصلاة، والمحبة الأخوية.",
+      img: "",
+      fileUrl: ""
+    },
+    {
+      id: "s2",
+      title: "الشريحة 2: رسالة الميلاد وعمانوئيل",
+      verse: "«هُوَذَا الْعَذْرَاءُ تَحْبَلُ وَتَلِدُ ابْنًا، وَيَدْعُونَ اسْمَهُ عِمَّانُوئِيلَ» (متى 1: 23)",
+      body: "• الله لم يتركنا وحدنا بل أتى إلينا ليقيم وسطنا.\n• فرح الميلاد الحقيقي يبدأ عندما نفتح له قلوبنا.",
+      img: "",
+      fileUrl: ""
+    }
+  ];
+
+  let currentSlideIdx = 0;
+  let slideAutoTimer = null;
+
+  function getAllSlides() {
+    return [...churchState.customSlides, ...DEFAULT_SLIDES];
+  }
+
+  function renderSlidesSection() {
+    const slides = getAllSlides();
+    if (currentSlideIdx >= slides.length) currentSlideIdx = 0;
+    const s = slides[currentSlideIdx];
+
+    document.getElementById("slideCounterBadge").textContent = `شريحة ${currentSlideIdx + 1} من ${slides.length}`;
+    document.getElementById("slideStageTitle").textContent = s.title;
+    document.getElementById("slideStageVerse").textContent = s.verse || "الكتاب المقدس";
+    document.getElementById("slideStageVerse").style.display = s.verse ? "block" : "none";
+    document.getElementById("slideStageBody").textContent = s.body || "";
+
+    const imgEl = document.getElementById("slideStageImg");
+    if (s.img) {
+      imgEl.src = s.img;
+      imgEl.style.display = "block";
+    } else {
+      imgEl.style.display = "none";
+    }
+
+    const dlLink = document.getElementById("slideDownloadLink");
+    if (s.fileUrl) {
+      dlLink.href = s.fileUrl;
+      dlLink.style.display = "inline-flex";
+    } else {
+      dlLink.style.display = "none";
+    }
+
+    const gallery = document.getElementById("slidesGalleryGrid");
+    const withImages = slides.filter(x => x.img);
+    if (!withImages.length) {
+      gallery.innerHTML = "<p style='color:var(--muted);'>أضف رابط صورة لأي شريحة لتظهر في المعرض هنا.</p>";
+    } else {
+      gallery.innerHTML = withImages.map((item, i) => `
+        <div class="gallery-card">
+          <img src="${item.img}" alt="${item.title}" loading="lazy" />
+          <div style="font-weight:700; font-size:0.86rem;">${item.title}</div>
+          <a href="${item.img}" target="_blank" class="btn btn-primary btn-sm">فتح الصورة كاملة</a>
+        </div>
+      `).join("");
+    }
+  }
+
+  function nextSlide() {
+    const slides = getAllSlides();
+    if (!slides.length) return;
+    currentSlideIdx = (currentSlideIdx + 1) % slides.length;
+    renderSlidesSection();
+  }
+
+  function prevSlide() {
+    const slides = getAllSlides();
+    if (!slides.length) return;
+    currentSlideIdx = (currentSlideIdx - 1 + slides.length) % slides.length;
+    renderSlidesSection();
+  }
+
+  function toggleSlideshowAutoPlay() {
+    const btn = document.getElementById("autoPlaySlidesBtn");
+    if (slideAutoTimer) {
+      clearInterval(slideAutoTimer);
+      slideAutoTimer = null;
+      btn.textContent = "▶️ تشغيل تلقائي كفيديو شرائح";
+    } else {
+      slideAutoTimer = setInterval(nextSlide, 4000);
+      btn.textContent = "⏸️ إيقاف التشغيل التلقائي";
+    }
+  }
+
+  function enterSlideFullscreen() {
+    const el = document.getElementById("slideStageBox");
+    if (el.requestFullscreen) el.requestFullscreen();
+  }
+
+  async function generateSlideContentWithAI() {
+    const title = document.getElementById("newSlideTitle").value.trim() || "تأمل روحي في الكلمة";
+    const verse = document.getElementById("newSlideVerse").value.trim() || "مزمور 119: 105";
+    const bodyEl = document.getElementById("newSlideBody");
+    bodyEl.value = "⏳ جاري توليد محتوى الشريحة بالذكاء الاصطناعي...";
+
+    let generated = "";
+    if (churchState.geminiApiKey) {
+      try {
+        const prompt = `اكتب محتوى مختصراً ومنظماً لشريحة عرض تقديمي (PowerPoint) مسيحية باللغة العربية بعنوان "${title}" وآية "${verse}" في 3 نقاط واضحة ومشجعة بدون مقدمات طويلة.`;
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(churchState.geminiApiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          generated = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
+        }
+      } catch (_) {}
+    }
+
+    if (!generated) {
+      generated = `• الفكرة المحورية حول «${title}» في ضوء الآية (${verse}).\n• دعوة الله لنا هي أن نعيش بكلمته في كل تفاصيل يومنا.\n• خطوة عملية: مشاركة هذا النور والتشجيع مع المحيطين بنا.`;
+    }
+
+    bodyEl.value = generated;
+  }
+
+  async function addNewPresentationSlide() {
+    const title = document.getElementById("newSlideTitle").value.trim();
+    const verse = document.getElementById("newSlideVerse").value.trim();
+    const body = document.getElementById("newSlideBody").value.trim();
+    const img = document.getElementById("newSlideImg").value.trim();
+    const fileUrl = document.getElementById("newSlideFileUrl").value.trim();
+
+    if (!title && !body && !img && !fileUrl) {
+      alert("برجاء إدخال عنوان أو نص أو رابط صورة أو ملف عرض تقديمي.");
+      return;
+    }
+
+    const slideObj = {
+      id: "sl_" + Date.now(),
+      title: title || "شريحة عرض تقديمي",
+      verse,
+      body,
+      img,
+      fileUrl
+    };
+
+    try {
+      await sbFetch("messages", "", "POST", [{
+        sender: "SLIDE_DECK",
+        text: JSON.stringify(slideObj),
+        time: currentUser?.name || currentAdminName || "خادم"
+      }]);
+      document.getElementById("newSlideTitle").value = "";
+      document.getElementById("newSlideVerse").value = "";
+      document.getElementById("newSlideBody").value = "";
+      document.getElementById("newSlideImg").value = "";
+      document.getElementById("newSlideFileUrl").value = "";
+      await pullFromCloud(false);
+      alert("✅ تم حفظ الشريحة / العرض التقديمي بنجاح!");
+    } catch (err) {
+      alert("تعذر حفظ الشريحة: " + err.message);
+    }
+  }
+
+  /* ==================== الريلز والتفاسير المسيحية ==================== */
   const DEFAULT_CHRISTIAN_REELS = [
     {
       id: "r1",
@@ -1868,7 +2136,7 @@
 
   function renderChat() {
     const box = document.getElementById("chatBox");
-    const hiddenSenders = ["WC_CONTROL", "CUSTOM_Q", "TOPIC_CONTROL", "PASS_CONTROL", "GEMINI_KEY", "VERSE_CONTROL", "ANN_CONTROL", "CHRISTIAN_REEL"];
+    const hiddenSenders = ["WC_CONTROL", "CUSTOM_Q", "TOPIC_CONTROL", "PASS_CONTROL", "GEMINI_KEY", "VERSE_CONTROL", "ANN_CONTROL", "CHRISTIAN_REEL", "SLIDE_DECK"];
     const visibleMsgs = churchState.messages.filter(m => !hiddenSenders.includes(m.sender));
     box.innerHTML = visibleMsgs.slice(-60).map(m => `
       <div class="msg">
@@ -2207,7 +2475,7 @@
       const [membersRows, attRows, msgRows] = await Promise.all([
         sbFetch("members", "?order=points.desc"),
         sbFetch("attendance", ""),
-        sbFetch("messages", "?order=id.asc&limit=240")
+        sbFetch("messages", "?order=id.asc&limit=260")
       ]);
 
       churchState.members = membersRows.map(r => ({
@@ -2266,6 +2534,15 @@
       });
       churchState.customReels = parsedReels;
 
+      const parsedSlides = [];
+      msgRows.filter(m => m.sender === "SLIDE_DECK").forEach(m => {
+        try {
+          const obj = JSON.parse(m.text);
+          if (obj && (obj.title || obj.body || obj.img || obj.fileUrl)) parsedSlides.push(obj);
+        } catch (_) {}
+      });
+      churchState.customSlides = parsedSlides.reverse();
+
       statusEl.textContent = "✅ متصل بقاعدة البيانات (مزامنة حية)";
       if (lastSyncEl) {
         lastSyncEl.textContent = `آخر تحديث: ${new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
@@ -2282,6 +2559,7 @@
     renderDailyVerse();
     renderMemberProfileExtras();
     renderReelsSection();
+    renderSlidesSection();
     renderQuiz();
     renderWorldCup();
     renderLeaderboard();
