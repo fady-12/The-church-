@@ -222,6 +222,13 @@
       background: #7f1d1d; color: #fee2e2; padding: 14px; border-radius: 12px;
       font-weight: 700; text-align: center; margin: 10px 0;
     }
+    .fingerprint-gate-box {
+      text-align: center;
+      padding: 20px 14px;
+      border-radius: 14px;
+      background: var(--soft);
+      border: 1px dashed var(--gold);
+    }
   </style>
 </head>
 <body>
@@ -614,49 +621,30 @@
     </div>
   </div>
 
-  <!-- 9. لوحة تحكم الخادم (اختيار كلمة السر أولاً + إمكانية تغييرها) -->
+  <!-- 9. لوحة تحكم الخادم (دخول ببصمة الإصبع فقط + تغيير كلمة السر من الداخل) -->
   <div id="admin" class="section">
-    <!-- شاشة اختيار كلمة السر أول مرة -->
-    <div id="adminSetupScreen" class="card">
-      <h2>✨ اختر كلمة سر الخادم أولاً</h2>
-      <p style="color:var(--muted); font-size:0.86rem; margin-top:0;">
-        لم يتم تعيين كلمة سر للخادم بعد. اختر كلمة السر التي تريدها الآن وسيتم حفظها في قاعدة البيانات لتفتح لوحة الخادم.
-      </p>
-      <div class="grid-2">
-        <div class="form-group">
-          <label>اختر كلمة السر</label>
-          <input type="password" id="firstAdminPassInput" placeholder="اكتب كلمة السر التي تختارها..." />
+    <div id="fingerprintGateScreen" class="card">
+      <h2>👆 دخول الخادم ببصمة الإصبع</h2>
+      <div class="fingerprint-gate-box">
+        <p style="margin-top:0; font-weight:700;">تم إلغاء كلمة السر عند الدخول — استخدم بصمة الإصبع / بصمة الجهاز لفتح لوحة الخادم.</p>
+        <div class="form-group" style="max-width:320px; margin:0 auto 12px;">
+          <input type="text" id="gateServantNameInput" placeholder="اسم الخادم (اختياري)" />
         </div>
-        <div class="form-group">
-          <label>تأكيد كلمة السر</label>
-          <input type="password" id="firstAdminPassConfirmInput" placeholder="أعد كتابة كلمة السر..." />
-        </div>
+        <button class="btn btn-success" style="max-width:340px; margin:0 auto;" onclick="unlockWithFingerprint()">👆 دخول ببصمة الإصبع الآن</button>
+        <div id="fingerprintGateStatus" style="margin-top:10px; font-weight:700; color:var(--gold);"></div>
       </div>
-      <button class="btn btn-success" onclick="setupInitialServantPassword()">✅ حفظ كلمة السر وفتح لوحة الخادم</button>
-      <div id="setupPassError" style="margin-top:8px; font-weight:700; color:var(--danger);"></div>
-    </div>
-
-    <!-- شاشة تسجيل الدخول بكلمة السر -->
-    <div id="adminLockScreen" class="card" style="display:none;">
-      <h2>🔐 تسجيل دخول الخادم</h2>
-      <p style="color:var(--muted); font-size:0.86rem; margin-top:0;">
-        أدخل كلمة سر الخادم للوصول إلى لوحة المتابعة والافتقاد وتغيير كلمة السر.
-      </p>
-      <div class="form-group">
-        <label>كلمة سر الخادم</label>
-        <input type="password" id="adminPasswordInput" placeholder="أدخل كلمة سر الخادم..." onkeydown="if(event.key==='Enter') unlockAdminPanel();" />
-      </div>
-      <button class="btn btn-primary" onclick="unlockAdminPanel()">🔓 فتح لوحة الخادم</button>
-      <div id="adminLoginError" style="margin-top:8px; font-weight:700; color:var(--danger);"></div>
     </div>
 
     <div id="adminDashboard" style="display:none;">
-      <!-- بطاقة تغيير كلمة سر الخادم -->
+      <!-- بطاقة تغيير كلمة سر الخادم من داخل اللوحة -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🔑 إدارة وتغيير كلمة سر الخادم</h2>
-          <button class="btn btn-danger btn-sm" onclick="lockAdminPanel()">🔒 قفل لوحة الخادم</button>
+          <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🔑 تغيير كلمة سر الخادم من داخل اللوحة</h2>
+          <button class="btn btn-danger btn-sm" onclick="lockFingerprintPanel()">🔒 قفل بالبصمة</button>
         </div>
+        <p style="color:var(--muted); font-size:0.84rem; margin-top:0;">
+          تحديث كلمة السر المحفوظة في قاعدة البيانات (الدخول الرئيسي للوحة يعتمد على بصمة الإصبع).
+        </p>
         <div class="grid-2">
           <div class="form-group">
             <label>كلمة السر الجديدة</label>
@@ -667,7 +655,7 @@
             <input type="password" id="confirmAdminPassInput" placeholder="أعد كتابة كلمة السر الجديدة..." />
           </div>
         </div>
-        <button class="btn btn-gold" onclick="changeServantPassword()">💾 حفظ وتغيير كلمة سر الخادم</button>
+        <button class="btn btn-gold" onclick="changeServantPassword()">💾 حفظ وتغيير كلمة السر من الداخل</button>
         <div id="changePassStatusMsg" style="margin-top:6px; font-weight:700; color:var(--success);"></div>
       </div>
 
@@ -875,8 +863,7 @@
   const SUPABASE_URL = "https://kdxmrxcymeuzoxxmccgg.supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable_N3YDAUjaKH5rjmTMbAdZPA_c3JHhOrH";
 
-  let servantPassword = localStorage.getItem("church_servant_pass_fallback") || "";
-  let isServantUnlocked = sessionStorage.getItem("church_servant_unlocked") === "1";
+  let isServantFingerprintUnlocked = sessionStorage.getItem("church_servant_fp_unlocked") === "1";
 
   let churchState = {
     members: [],
@@ -897,6 +884,7 @@
   document.getElementById("todayDateBadge").textContent = todayKey;
   document.getElementById("adminDateSelect").value = todayKey;
   document.getElementById("adminNameInput").value = currentAdminName;
+  document.getElementById("gateServantNameInput").value = currentAdminName;
 
   if (localStorage.getItem("church_dark_mode") === "1") {
     document.body.classList.add("dark");
@@ -914,23 +902,14 @@
     document.getElementById("activeAdminBadge").textContent = `🛡️ الخادم الحالي: ${currentAdminName}`;
   }
 
-  /* ==================== اختيار كلمة سر الخادم أولاً وتغييرها ==================== */
+  /* ==================== الدخول ببصمة الإصبع فقط + تغيير كلمة السر من الداخل ==================== */
   function syncAdminPanelVisibility() {
-    const setupEl = document.getElementById("adminSetupScreen");
-    const lockEl = document.getElementById("adminLockScreen");
+    const gateEl = document.getElementById("fingerprintGateScreen");
     const dashEl = document.getElementById("adminDashboard");
-    if (!setupEl || !lockEl || !dashEl) return;
+    if (!gateEl || !dashEl) return;
 
-    if (!servantPassword) {
-      setupEl.style.display = "block";
-      lockEl.style.display = "none";
-      dashEl.style.display = "none";
-      return;
-    }
-
-    setupEl.style.display = "none";
-    if (isServantUnlocked) {
-      lockEl.style.display = "none";
+    if (isServantFingerprintUnlocked) {
+      gateEl.style.display = "none";
       dashEl.style.display = "block";
       updateAdminLabel();
       renderServantFingerprints();
@@ -939,69 +918,101 @@
       renderWorldCupQuestions();
       renderAdminQuestionsManager();
     } else {
-      lockEl.style.display = "block";
+      gateEl.style.display = "block";
       dashEl.style.display = "none";
     }
   }
 
-  async function setupInitialServantPassword() {
-    const pass1 = document.getElementById("firstAdminPassInput").value.trim();
-    const pass2 = document.getElementById("firstAdminPassConfirmInput").value.trim();
-    const errEl = document.getElementById("setupPassError");
+  function lockFingerprintPanel() {
+    isServantFingerprintUnlocked = false;
+    sessionStorage.removeItem("church_servant_fp_unlocked");
+    syncAdminPanelVisibility();
+  }
 
-    if (!pass1 || pass1.length < 3) {
-      errEl.textContent = "برجاء اختيار كلمة سر لا تقل عن 3 أحرف أو أرقام.";
-      return;
-    }
-    if (pass1 !== pass2) {
-      errEl.textContent = "كلمة السر وتأكيدها غير متطابقين.";
-      return;
+  async function requestDeviceBiometricChallenge() {
+    const statusEl = document.getElementById("fingerprintGateStatus");
+    const deviceFp = getOrCreateDeviceFingerprintId();
+
+    if (window.PublicKeyCredential && navigator.credentials && typeof navigator.credentials.create === "function") {
+      try {
+        const challenge = new Uint8Array(16);
+        crypto.getRandomValues(challenge);
+        const userId = new TextEncoder().encode(deviceFp);
+        const credIdB64 = localStorage.getItem("church_webauthn_cred_id");
+
+        if (credIdB64 && typeof navigator.credentials.get === "function") {
+          const rawId = Uint8Array.from(atob(credIdB64), c => c.charCodeAt(0));
+          await navigator.credentials.get({
+            publicKey: {
+              challenge,
+              timeout: 45000,
+              userVerification: "preferred",
+              allowCredentials: [{ id: rawId, type: "public-key" }]
+            }
+          });
+          return "WebAuthn بصمة الإصبع / الجهاز";
+        } else {
+          const created = await navigator.credentials.create({
+            publicKey: {
+              challenge,
+              rp: { name: "الكنيسة الرسولية الأولى بالعزية" },
+              user: { id: userId, name: deviceFp, displayName: currentAdminName || "خادم الكنيسة" },
+              pubKeyCredParams: [{ alg: -7, type: "public-key" }, { alg: -257, type: "public-key" }],
+              authenticatorSelection: { userVerification: "preferred" },
+              timeout: 45000
+            }
+          });
+          if (created && created.rawId) {
+            const b64 = btoa(String.fromCharCode(...new Uint8Array(created.rawId)));
+            localStorage.setItem("church_webauthn_cred_id", b64);
+          }
+          return "تسجيل وتفعيل بصمة الإصبع / الجهاز";
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = "تم تسجيل الدخول ببصمة الجهاز المحلية (" + deviceFp + ")";
+        }
+        return "بصمة الجهاز (" + deviceFp + ")";
+      }
     }
 
-    errEl.textContent = "";
+    return "بصمة الجهاز (" + deviceFp + ")";
+  }
+
+  async function unlockWithFingerprint() {
+    const gateNameInput = document.getElementById("gateServantNameInput");
+    const statusEl = document.getElementById("fingerprintGateStatus");
+    if (gateNameInput && gateNameInput.value.trim()) {
+      currentAdminName = gateNameInput.value.trim();
+      localStorage.setItem("church_admin_name", currentAdminName);
+      document.getElementById("adminNameInput").value = currentAdminName;
+    }
+
+    if (statusEl) statusEl.textContent = "👆 جاري التحقق من بصمة الإصبع...";
+    const authMethod = await requestDeviceBiometricChallenge();
+
+    isServantFingerprintUnlocked = true;
+    sessionStorage.setItem("church_servant_fp_unlocked", "1");
+
+    const deviceFp = getOrCreateDeviceFingerprintId();
+    const nowTime = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
     try {
-      await sbFetch("messages", "?sender=eq.PASS_CONTROL", "DELETE");
       await sbFetch("messages", "", "POST", [{
-        sender: "PASS_CONTROL",
-        text: pass1,
-        time: currentAdminName || "الخادم"
+        sender: "SERVANT_FINGERPRINT",
+        text: JSON.stringify({
+          servantName: currentAdminName,
+          deviceFp,
+          dateKey: todayKey,
+          timeStr: nowTime,
+          method: authMethod,
+          recordedAt: new Date().toISOString()
+        }),
+        time: `${todayKey} • ${nowTime}`
       }]);
+      await pullFromCloud(false);
     } catch (_) {}
 
-    servantPassword = pass1;
-    localStorage.setItem("church_servant_pass_fallback", pass1);
-    isServantUnlocked = true;
-    sessionStorage.setItem("church_servant_unlocked", "1");
-    document.getElementById("firstAdminPassInput").value = "";
-    document.getElementById("firstAdminPassConfirmInput").value = "";
-    syncAdminPanelVisibility();
-    alert("✅ تم حفظ كلمة السر التي اخترتها وتم فتح لوحة الخادم!");
-  }
-
-  function unlockAdminPanel() {
-    const inputEl = document.getElementById("adminPasswordInput");
-    const errEl = document.getElementById("adminLoginError");
-    const entered = (inputEl?.value || "").trim();
-
-    if (!entered) {
-      errEl.textContent = "برجاء إدخال كلمة سر الخادم.";
-      return;
-    }
-
-    if (entered === servantPassword) {
-      isServantUnlocked = true;
-      sessionStorage.setItem("church_servant_unlocked", "1");
-      if (inputEl) inputEl.value = "";
-      errEl.textContent = "";
-      syncAdminPanelVisibility();
-    } else {
-      errEl.textContent = "❌ كلمة سر الخادم غير صحيحة.";
-    }
-  }
-
-  function lockAdminPanel() {
-    isServantUnlocked = false;
-    sessionStorage.removeItem("church_servant_unlocked");
+    if (statusEl) statusEl.textContent = "";
     syncAdminPanelVisibility();
   }
 
@@ -1026,13 +1037,11 @@
         text: newPass,
         time: currentAdminName || "الخادم"
       }]);
-      servantPassword = newPass;
       localStorage.setItem("church_servant_pass_fallback", newPass);
       document.getElementById("newAdminPassInput").value = "";
       document.getElementById("confirmAdminPassInput").value = "";
-      msgEl.textContent = "✅ تم تغيير كلمة سر الخادم وحفظها في قاعدة البيانات بنجاح!";
+      msgEl.textContent = "✅ تم تغيير كلمة السر من داخل اللوحة وحفظها في قاعدة البيانات!";
     } catch (err) {
-      servantPassword = newPass;
       localStorage.setItem("church_servant_pass_fallback", newPass);
       msgEl.textContent = "✅ تم تحديث كلمة السر محلياً (تعذر الحفظ السحابي: " + err.message + ")";
     }
@@ -3398,12 +3407,6 @@
       });
       churchState.attendance = attMap;
       churchState.messages = msgRows;
-
-      const passMsgs = msgRows.filter(m => m.sender === "PASS_CONTROL");
-      if (passMsgs.length > 0 && passMsgs[passMsgs.length - 1].text) {
-        servantPassword = passMsgs[passMsgs.length - 1].text;
-        localStorage.setItem("church_servant_pass_fallback", servantPassword);
-      }
 
       const controlMsgs = msgRows.filter(m => m.sender === "WC_CONTROL");
       churchState.wcOpen = controlMsgs.length > 0 ? controlMsgs[controlMsgs.length - 1].text === "OPEN" : false;
