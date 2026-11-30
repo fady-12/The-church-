@@ -614,9 +614,30 @@
     </div>
   </div>
 
-  <!-- 9. لوحة تحكم الخادم (بكلمة سر قابلة للتغيير) -->
+  <!-- 9. لوحة تحكم الخادم (اختيار كلمة السر أولاً + إمكانية تغييرها) -->
   <div id="admin" class="section">
-    <div id="adminLockScreen" class="card">
+    <!-- شاشة اختيار كلمة السر أول مرة -->
+    <div id="adminSetupScreen" class="card">
+      <h2>✨ اختر كلمة سر الخادم أولاً</h2>
+      <p style="color:var(--muted); font-size:0.86rem; margin-top:0;">
+        لم يتم تعيين كلمة سر للخادم بعد. اختر كلمة السر التي تريدها الآن وسيتم حفظها في قاعدة البيانات لتفتح لوحة الخادم.
+      </p>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>اختر كلمة السر</label>
+          <input type="password" id="firstAdminPassInput" placeholder="اكتب كلمة السر التي تختارها..." />
+        </div>
+        <div class="form-group">
+          <label>تأكيد كلمة السر</label>
+          <input type="password" id="firstAdminPassConfirmInput" placeholder="أعد كتابة كلمة السر..." />
+        </div>
+      </div>
+      <button class="btn btn-success" onclick="setupInitialServantPassword()">✅ حفظ كلمة السر وفتح لوحة الخادم</button>
+      <div id="setupPassError" style="margin-top:8px; font-weight:700; color:var(--danger);"></div>
+    </div>
+
+    <!-- شاشة تسجيل الدخول بكلمة السر -->
+    <div id="adminLockScreen" class="card" style="display:none;">
       <h2>🔐 تسجيل دخول الخادم</h2>
       <p style="color:var(--muted); font-size:0.86rem; margin-top:0;">
         أدخل كلمة سر الخادم للوصول إلى لوحة المتابعة والافتقاد وتغيير كلمة السر.
@@ -854,8 +875,7 @@
   const SUPABASE_URL = "https://kdxmrxcymeuzoxxmccgg.supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable_N3YDAUjaKH5rjmTMbAdZPA_c3JHhOrH";
 
-  const DEFAULT_SERVANT_PASSWORD = localStorage.getItem("church_servant_pass_fallback") || "2026";
-  let servantPassword = DEFAULT_SERVANT_PASSWORD;
+  let servantPassword = localStorage.getItem("church_servant_pass_fallback") || "";
   let isServantUnlocked = sessionStorage.getItem("church_servant_unlocked") === "1";
 
   let churchState = {
@@ -894,12 +914,21 @@
     document.getElementById("activeAdminBadge").textContent = `🛡️ الخادم الحالي: ${currentAdminName}`;
   }
 
-  /* ==================== كلمة سر الخادم وتغييرها ==================== */
+  /* ==================== اختيار كلمة سر الخادم أولاً وتغييرها ==================== */
   function syncAdminPanelVisibility() {
+    const setupEl = document.getElementById("adminSetupScreen");
     const lockEl = document.getElementById("adminLockScreen");
     const dashEl = document.getElementById("adminDashboard");
-    if (!lockEl || !dashEl) return;
+    if (!setupEl || !lockEl || !dashEl) return;
 
+    if (!servantPassword) {
+      setupEl.style.display = "block";
+      lockEl.style.display = "none";
+      dashEl.style.display = "none";
+      return;
+    }
+
+    setupEl.style.display = "none";
     if (isServantUnlocked) {
       lockEl.style.display = "none";
       dashEl.style.display = "block";
@@ -913,6 +942,40 @@
       lockEl.style.display = "block";
       dashEl.style.display = "none";
     }
+  }
+
+  async function setupInitialServantPassword() {
+    const pass1 = document.getElementById("firstAdminPassInput").value.trim();
+    const pass2 = document.getElementById("firstAdminPassConfirmInput").value.trim();
+    const errEl = document.getElementById("setupPassError");
+
+    if (!pass1 || pass1.length < 3) {
+      errEl.textContent = "برجاء اختيار كلمة سر لا تقل عن 3 أحرف أو أرقام.";
+      return;
+    }
+    if (pass1 !== pass2) {
+      errEl.textContent = "كلمة السر وتأكيدها غير متطابقين.";
+      return;
+    }
+
+    errEl.textContent = "";
+    try {
+      await sbFetch("messages", "?sender=eq.PASS_CONTROL", "DELETE");
+      await sbFetch("messages", "", "POST", [{
+        sender: "PASS_CONTROL",
+        text: pass1,
+        time: currentAdminName || "الخادم"
+      }]);
+    } catch (_) {}
+
+    servantPassword = pass1;
+    localStorage.setItem("church_servant_pass_fallback", pass1);
+    isServantUnlocked = true;
+    sessionStorage.setItem("church_servant_unlocked", "1");
+    document.getElementById("firstAdminPassInput").value = "";
+    document.getElementById("firstAdminPassConfirmInput").value = "";
+    syncAdminPanelVisibility();
+    alert("✅ تم حفظ كلمة السر التي اخترتها وتم فتح لوحة الخادم!");
   }
 
   function unlockAdminPanel() {
