@@ -294,26 +294,6 @@
       <div id="memberActivityLog" style="font-size:0.84rem; color:var(--muted); margin-bottom:8px;"></div>
       <div class="att-history-list" id="memberAttDates"></div>
     </div>
-
-    <div class="card">
-      <h2>🗓️ مواعيد الاجتماعات والخدمات الأسبوعية</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>الخدمة / الاجتماع</th>
-            <th>الموعد</th>
-            <th>المكان</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>مرحلة إعدادي</td><td>الجمعة 5:00 م</td><td>قاعة الكنيسة</td></tr>
-          <tr><td>مرحلة ثانوي</td><td>الجمعة 6:30 م</td><td>قاعة الكنيسة</td></tr>
-          <tr><td>شباب وجامعة</td><td>السبت 7:30 م</td><td>قاعة الشباب</td></tr>
-          <tr><td>الاجتماع العام والصلاة</td><td>الأحد 6:00 م</td><td>القاعة الرئيسية</td></tr>
-          <tr><td>اجتماع الخدام</td><td>الثلاثاء 7:00 م</td><td>مكتب الخدمة</td></tr>
-        </tbody>
-      </table>
-    </div>
   </div>
 
   <!-- 2. الريلز -->
@@ -663,7 +643,7 @@
         <h2>📢 إعلان عاجل وآية اليوم</h2>
         <div class="form-group">
           <label>إعلان عاجل للأعضاء (اتركه فارغاً لإخفائه)</label>
-          <input type="text" id="announcementInput" placeholder="مثال: موعد الاجتماع القادم يوم الجمعة الساعة 5:00 مساءً" />
+          <input type="text" id="announcementInput" placeholder="مثال: إعلان هام للخدمة والأعضاء" />
         </div>
         <button class="btn btn-primary" onclick="saveAnnouncement()">📣 حفظ ونشر الإعلان</button>
 
@@ -764,7 +744,7 @@
       <div class="card">
         <h2>📊 الإحصائيات والتقارير والنسخ الاحتياطي</h2>
         <div class="form-group">
-          <label>📅 اختر تاريخ الاجتماع لمتابعة الحضور والغياب:</label>
+          <label>📅 اختر التاريخ لمتابعة الحضور والغياب:</label>
           <input type="date" id="adminDateSelect" onchange="renderAdminTable()" />
         </div>
         <div class="stats-grid">
@@ -973,7 +953,7 @@
       id: "s1",
       title: "الشريحة 1: شركة حقيقية مع المسيح",
       verse: "«لِأَنَّهُ حَيْثُمَا اجْتَمَعَ اثْنَانِ أَوْ ثَلَاثَةٌ بِاسْمِي، فَهُنَاكَ أَكُونُ فِي وَسَطِهِمْ» (متى 18: 20)",
-      body: "• الاجتماع والخدمة ليست مجرد حضور شكلي، بل لقاء حي مع الرب.\n• ننمي معاً في كلمة الله، الصلاة، والمحبة الأخوية.",
+      body: "• اللقاء الروحي والخدمة ليست مجرد حضور شكلي، بل شركة حية مع الرب.\n• ننمي معاً في كلمة الله، الصلاة، والمحبة الأخوية.",
       img: "",
       fileUrl: ""
     },
