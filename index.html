@@ -222,13 +222,6 @@
       background: #7f1d1d; color: #fee2e2; padding: 14px; border-radius: 12px;
       font-weight: 700; text-align: center; margin: 10px 0;
     }
-    .fingerprint-gate-box {
-      text-align: center;
-      padding: 20px 14px;
-      border-radius: 14px;
-      background: var(--soft);
-      border: 1px dashed var(--gold);
-    }
   </style>
 </head>
 <body>
@@ -244,7 +237,7 @@
 
 <header>
   <h1>✝️ الكنيسة الرسولية الأولى بالعزية</h1>
-  <p>منصة المتابعة الروحية • الحضور والغياب • 100 سؤال بمراحل صعوبة • كأس العالم • ريلز • بصمة الخادم</p>
+  <p>منصة المتابعة الروحية • الحضور والغياب • 100 سؤال بمراحل صعوبة • كأس العالم • ريلز • لوحة الخادم</p>
 </header>
 
 <div class="container">
@@ -621,29 +614,14 @@
     </div>
   </div>
 
-  <!-- 9. لوحة تحكم الخادم (دخول ببصمة الإصبع فقط + تغيير كلمة السر من الداخل) -->
+  <!-- 9. لوحة تحكم الخادم (بدون بصمة + تغيير كلمة السر من الداخل) -->
   <div id="admin" class="section">
-    <div id="fingerprintGateScreen" class="card">
-      <h2>👆 دخول الخادم ببصمة الإصبع</h2>
-      <div class="fingerprint-gate-box">
-        <p style="margin-top:0; font-weight:700;">تم إلغاء كلمة السر عند الدخول — استخدم بصمة الإصبع / بصمة الجهاز لفتح لوحة الخادم.</p>
-        <div class="form-group" style="max-width:320px; margin:0 auto 12px;">
-          <input type="text" id="gateServantNameInput" placeholder="اسم الخادم (اختياري)" />
-        </div>
-        <button class="btn btn-success" style="max-width:340px; margin:0 auto;" onclick="unlockWithFingerprint()">👆 دخول ببصمة الإصبع الآن</button>
-        <div id="fingerprintGateStatus" style="margin-top:10px; font-weight:700; color:var(--gold);"></div>
-      </div>
-    </div>
-
-    <div id="adminDashboard" style="display:none;">
+    <div id="adminDashboard">
       <!-- بطاقة تغيير كلمة سر الخادم من داخل اللوحة -->
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🔑 تغيير كلمة سر الخادم من داخل اللوحة</h2>
-          <button class="btn btn-danger btn-sm" onclick="lockFingerprintPanel()">🔒 قفل بالبصمة</button>
-        </div>
+        <h2>🔑 تغيير كلمة سر الخادم من داخل اللوحة</h2>
         <p style="color:var(--muted); font-size:0.84rem; margin-top:0;">
-          تحديث كلمة السر المحفوظة في قاعدة البيانات (الدخول الرئيسي للوحة يعتمد على بصمة الإصبع).
+          تحديث كلمة السر المحفوظة في قاعدة البيانات وفي المتصفح.
         </p>
         <div class="grid-2">
           <div class="form-group">
@@ -657,18 +635,6 @@
         </div>
         <button class="btn btn-gold" onclick="changeServantPassword()">💾 حفظ وتغيير كلمة السر من الداخل</button>
         <div id="changePassStatusMsg" style="margin-top:6px; font-weight:700; color:var(--success);"></div>
-      </div>
-
-      <div class="card" id="servantFingerprintCard">
-        <h2>👆 بصمة الخادم وتسجيل حضور الخدمة</h2>
-        <p style="color:var(--muted); font-size:0.86rem; margin-top:0;">
-          سجّل بصمتك كخادم في الاجتماع أو الخدمة الحالية لتوثيق حضورك وبصمة جهازك في قاعدة البيانات.
-        </p>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; align-items:center;">
-          <button class="btn btn-success btn-sm" onclick="recordServantFingerprint()">👆 تسجيل بصمة الخادم الآن</button>
-          <span id="servantFingerprintStatus" class="badge badge-warn">لم تُسجّل بصمة اليوم بعد</span>
-        </div>
-        <div id="servantFingerprintsList"></div>
       </div>
 
       <div class="card">
@@ -863,8 +829,6 @@
   const SUPABASE_URL = "https://kdxmrxcymeuzoxxmccgg.supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable_N3YDAUjaKH5rjmTMbAdZPA_c3JHhOrH";
 
-  let isServantFingerprintUnlocked = sessionStorage.getItem("church_servant_fp_unlocked") === "1";
-
   let churchState = {
     members: [],
     attendance: {},
@@ -884,7 +848,6 @@
   document.getElementById("todayDateBadge").textContent = todayKey;
   document.getElementById("adminDateSelect").value = todayKey;
   document.getElementById("adminNameInput").value = currentAdminName;
-  document.getElementById("gateServantNameInput").value = currentAdminName;
 
   if (localStorage.getItem("church_dark_mode") === "1") {
     document.body.classList.add("dark");
@@ -900,120 +863,6 @@
     currentAdminName = val;
     localStorage.setItem("church_admin_name", currentAdminName);
     document.getElementById("activeAdminBadge").textContent = `🛡️ الخادم الحالي: ${currentAdminName}`;
-  }
-
-  /* ==================== الدخول ببصمة الإصبع فقط + تغيير كلمة السر من الداخل ==================== */
-  function syncAdminPanelVisibility() {
-    const gateEl = document.getElementById("fingerprintGateScreen");
-    const dashEl = document.getElementById("adminDashboard");
-    if (!gateEl || !dashEl) return;
-
-    if (isServantFingerprintUnlocked) {
-      gateEl.style.display = "none";
-      dashEl.style.display = "block";
-      updateAdminLabel();
-      renderServantFingerprints();
-      renderAdminTable();
-      renderAdminPrayers();
-      renderWorldCupQuestions();
-      renderAdminQuestionsManager();
-    } else {
-      gateEl.style.display = "block";
-      dashEl.style.display = "none";
-    }
-  }
-
-  function lockFingerprintPanel() {
-    isServantFingerprintUnlocked = false;
-    sessionStorage.removeItem("church_servant_fp_unlocked");
-    syncAdminPanelVisibility();
-  }
-
-  async function requestDeviceBiometricChallenge() {
-    const statusEl = document.getElementById("fingerprintGateStatus");
-    const deviceFp = getOrCreateDeviceFingerprintId();
-
-    if (window.PublicKeyCredential && navigator.credentials && typeof navigator.credentials.create === "function") {
-      try {
-        const challenge = new Uint8Array(16);
-        crypto.getRandomValues(challenge);
-        const userId = new TextEncoder().encode(deviceFp);
-        const credIdB64 = localStorage.getItem("church_webauthn_cred_id");
-
-        if (credIdB64 && typeof navigator.credentials.get === "function") {
-          const rawId = Uint8Array.from(atob(credIdB64), c => c.charCodeAt(0));
-          await navigator.credentials.get({
-            publicKey: {
-              challenge,
-              timeout: 45000,
-              userVerification: "preferred",
-              allowCredentials: [{ id: rawId, type: "public-key" }]
-            }
-          });
-          return "WebAuthn بصمة الإصبع / الجهاز";
-        } else {
-          const created = await navigator.credentials.create({
-            publicKey: {
-              challenge,
-              rp: { name: "الكنيسة الرسولية الأولى بالعزية" },
-              user: { id: userId, name: deviceFp, displayName: currentAdminName || "خادم الكنيسة" },
-              pubKeyCredParams: [{ alg: -7, type: "public-key" }, { alg: -257, type: "public-key" }],
-              authenticatorSelection: { userVerification: "preferred" },
-              timeout: 45000
-            }
-          });
-          if (created && created.rawId) {
-            const b64 = btoa(String.fromCharCode(...new Uint8Array(created.rawId)));
-            localStorage.setItem("church_webauthn_cred_id", b64);
-          }
-          return "تسجيل وتفعيل بصمة الإصبع / الجهاز";
-        }
-      } catch (err) {
-        if (statusEl) {
-          statusEl.textContent = "تم تسجيل الدخول ببصمة الجهاز المحلية (" + deviceFp + ")";
-        }
-        return "بصمة الجهاز (" + deviceFp + ")";
-      }
-    }
-
-    return "بصمة الجهاز (" + deviceFp + ")";
-  }
-
-  async function unlockWithFingerprint() {
-    const gateNameInput = document.getElementById("gateServantNameInput");
-    const statusEl = document.getElementById("fingerprintGateStatus");
-    if (gateNameInput && gateNameInput.value.trim()) {
-      currentAdminName = gateNameInput.value.trim();
-      localStorage.setItem("church_admin_name", currentAdminName);
-      document.getElementById("adminNameInput").value = currentAdminName;
-    }
-
-    if (statusEl) statusEl.textContent = "👆 جاري التحقق من بصمة الإصبع...";
-    const authMethod = await requestDeviceBiometricChallenge();
-
-    isServantFingerprintUnlocked = true;
-    sessionStorage.setItem("church_servant_fp_unlocked", "1");
-
-    const deviceFp = getOrCreateDeviceFingerprintId();
-    const nowTime = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
-    try {
-      await sbFetch("messages", "", "POST", [{
-        sender: "SERVANT_FINGERPRINT",
-        text: JSON.stringify({
-          servantName: currentAdminName,
-          deviceFp,
-          dateKey: todayKey,
-          timeStr: nowTime,
-          method: authMethod,
-          recordedAt: new Date().toISOString()
-        }),
-        time: `${todayKey} • ${nowTime}`
-      }]);
-      await pullFromCloud(false);
-    } catch (_) {}
-
-    if (statusEl) statusEl.textContent = "";
-    syncAdminPanelVisibility();
   }
 
   async function changeServantPassword() {
@@ -1053,98 +902,6 @@
       s = (s * 1664525 + 1013904223) >>> 0;
       return s / 4294967296;
     };
-  }
-
-  /* ==================== نظام بصمة الخادم ==================== */
-  function getOrCreateDeviceFingerprintId() {
-    let fp = localStorage.getItem("church_servant_device_fp");
-    if (!fp) {
-      const raw = [
-        navigator.userAgent || "",
-        screen.width || 0,
-        screen.height || 0,
-        navigator.language || "",
-        Date.now(),
-        Math.random().toString(36).slice(2, 8)
-      ].join("|");
-      let hash = 2166136261;
-      for (let i = 0; i < raw.length; i++) {
-        hash ^= raw.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
-      }
-      fp = "FP-" + (hash >>> 0).toString(16).toUpperCase();
-      localStorage.setItem("church_servant_device_fp", fp);
-    }
-    return fp;
-  }
-
-  async function recordServantFingerprint() {
-    updateAdminLabel();
-    const servantName = currentAdminName || "خادم الكنيسة";
-    const deviceFp = getOrCreateDeviceFingerprintId();
-    const nowTime = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
-
-    const payload = {
-      servantName,
-      deviceFp,
-      dateKey: todayKey,
-      timeStr: nowTime,
-      recordedAt: new Date().toISOString()
-    };
-
-    try {
-      await sbFetch("messages", "", "POST", [{
-        sender: "SERVANT_FINGERPRINT",
-        text: JSON.stringify(payload),
-        time: `${todayKey} • ${nowTime}`
-      }]);
-      await pullFromCloud(false);
-      alert(`✅ تم تسجيل بصمة الخادم (${servantName}) بنجاح!`);
-    } catch (err) {
-      alert("❌ تعذر تسجيل بصمة الخادم: " + err.message);
-    }
-  }
-
-  function renderServantFingerprints() {
-    const listEl = document.getElementById("servantFingerprintsList");
-    const statusBadge = document.getElementById("servantFingerprintStatus");
-    if (!listEl || !statusBadge) return;
-
-    const fingerprints = [];
-    churchState.messages
-      .filter(m => m.sender === "SERVANT_FINGERPRINT")
-      .forEach(m => {
-        try {
-          const obj = JSON.parse(m.text);
-          if (obj && obj.servantName) fingerprints.push(obj);
-        } catch (_) {}
-      });
-
-    const todayList = fingerprints.filter(f => f.dateKey === todayKey);
-    if (todayList.length > 0) {
-      statusBadge.className = "badge badge-ok";
-      statusBadge.textContent = `✅ تم تسجيل ${todayList.length} بصمة اليوم (${todayKey})`;
-    } else {
-      statusBadge.className = "badge badge-warn";
-      statusBadge.textContent = "لم تُسجّل بصمة اليوم بعد";
-    }
-
-    if (!fingerprints.length) {
-      listEl.innerHTML = "<p style='color:var(--muted); font-size:0.85rem;'>لا توجد بصمات مسجلة حتى الآن.</p>";
-      return;
-    }
-
-    const recent = [...fingerprints].reverse().slice(0, 15);
-    listEl.innerHTML = recent.map(f => `
-      <div class="prayer-item">
-        <div>
-          <strong>👆 ${f.servantName}</strong>
-          <span class="badge badge-gold">${f.deviceFp || "FP"}</span>
-          <div style="font-size:0.8rem; color:var(--muted);">التاريخ: ${f.dateKey} • الوقت: ${f.timeStr}</div>
-        </div>
-        <span class="badge badge-ok">موثّق</span>
-      </div>
-    `).join("");
   }
 
   /* ==================== الشرائح والعروض التقديمية ==================== */
@@ -2159,7 +1916,7 @@
     const hiddenSenders = [
       "WC_CONTROL", "CUSTOM_Q", "TOPIC_CONTROL", "PASS_CONTROL",
       "GEMINI_KEY", "VERSE_CONTROL", "ANN_CONTROL", "CHRISTIAN_REEL",
-      "SLIDE_DECK", "SERVANT_FINGERPRINT"
+      "SLIDE_DECK"
     ];
     const visibleMsgs = churchState.messages.filter(m => !hiddenSenders.includes(m.sender));
     if (countBadge) {
@@ -3474,10 +3231,12 @@
     renderWorldCup();
     renderLeaderboard();
     renderChat();
-    syncAdminPanelVisibility();
+    updateAdminLabel();
+    renderAdminTable();
+    renderAdminPrayers();
+    renderAdminQuestionsManager();
   }
 
-  syncAdminPanelVisibility();
   generateDaily100QuestionsWithAI(false);
   pullFromCloud(false);
   setInterval(() => pullFromCloud(false), 6000);
