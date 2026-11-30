@@ -493,7 +493,10 @@
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🌍 بطولة كأس العالم الروحية للكنيسة</h2>
-        <span id="wcStatusBadge" class="badge badge-locked">🔒 الأسئلة مغلقة</span>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <span id="wcTotalQuestionsBadge" class="badge badge-gold">أسئلة الكأس: 50+</span>
+          <span id="wcStatusBadge" class="badge badge-locked">🔒 الأسئلة مغلقة</span>
+        </div>
       </div>
       <p style="color:var(--muted); font-size:0.86rem; margin-top:8px;">تُحسب نقاط المنتخبات من مجموع نقاط الأعضاء + نقاط الحضور المسجلة في قاعدة البيانات (كل يوم حضور = +25 نقطة للمنتخب).</p>
       <div class="awards-grid">
@@ -504,6 +507,33 @@
       <div id="worldCupStandings"></div>
     </div>
 
+    <!-- كشف تفصيلي لمن يحل في كأس العالم: حل كام، صح كام، غلط كام -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">📊 متابعة من يحل في كأس العالم (حل كام • صح كام • غلط كام)</h2>
+        <span id="wcSolverCountBadge" class="badge badge-ok">المشاركون: 0</span>
+      </div>
+      <div id="myWcPersonalStatsBox" style="margin-bottom:12px; padding:10px 12px; border-radius:12px; background:var(--soft); border:1px solid var(--border); font-weight:700;">
+        سجّل دخولك في «العضوية» وابدأ حل أسئلة كأس العالم لتظهر إحصائياتك هنا.
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>العضو</th>
+              <th>المنتخب</th>
+              <th>حل كام</th>
+              <th>إجابات صح ✅</th>
+              <th>إجابات غلط ❌</th>
+              <th>الدقة</th>
+              <th>النقاط</th>
+            </tr>
+          </thead>
+          <tbody id="wcSolversStatsTable"></tbody>
+        </table>
+      </div>
+    </div>
+
     <div class="card">
       <h2>⚡ تحدي ركلات الترجيح الأسبوعي للمنتخبات</h2>
       <p style="font-size:0.85rem; color:var(--muted); margin-top:0;">سؤال حاسم سريع يضيف +20 نقطة لمنتخبك اليوم!</p>
@@ -511,7 +541,10 @@
     </div>
 
     <div class="card">
-      <h2>🎯 أسئلة كأس العالم (تحكم الخادم: فتح / قفل)</h2>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🎯 أسئلة كأس العالم (50 سؤال أساسي + الأسئلة الإضافية)</h2>
+        <span id="wcQuestionProgressBadge" class="badge badge-gold">السؤال 1 من 50</span>
+      </div>
       <div id="wcQuestionsArea"></div>
     </div>
 
@@ -610,7 +643,6 @@
     </div>
 
     <div id="adminDashboard" style="display:none;">
-      <!-- بطاقة تغيير كلمة سر الخادم من داخل اللوحة -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🔑 تغيير كلمة سر الخادم من داخل اللوحة</h2>
@@ -688,7 +720,7 @@
       </div>
 
       <div class="card">
-        <h2>📚 تحديد وإضافة أسئلة يدوياً على درس أو موضوع</h2>
+        <h2>📚 تحديد وإضافة أسئلة يدوياً على درس أو موضوع أو كأس العالم</h2>
         <div class="form-group">
           <label>تحديد درس / موضوع للمسابقة الحالية:</label>
           <select id="selectedLessonFilter" onchange="applyLessonFilter(this.value)">
@@ -700,7 +732,7 @@
 
         <div class="form-group">
           <label>اسم الدرس أو الموضوع</label>
-          <input type="text" id="newQTopic" placeholder="مثال: الميلاد أو درس الإيمان" />
+          <input type="text" id="newQTopic" placeholder="مثال: الميلاد أو كأس العالم" />
         </div>
         <div class="form-group">
           <label>نص السؤال</label>
@@ -734,11 +766,39 @@
         <div id="customQuestionsList" style="margin-top:12px;"></div>
       </div>
 
+      <!-- إدارة كأس العالم: فتح/قفل + إضافة أكثر من 50 سؤال دفعة واحدة + كشف المتسابقين -->
       <div class="card">
-        <h2>🌍 إدارة أسئلة كأس العالم (فتح / قفل)</h2>
+        <h2>🌍 إدارة أسئلة كأس العالم (فتح / قفل + إضافة أكثر من 50 سؤال)</h2>
         <div id="adminWcStatusText" style="font-weight:700; margin-bottom:10px;"></div>
+        <div id="adminWcBankCountText" style="font-weight:700; color:var(--gold); margin-bottom:10px;"></div>
         <button class="btn btn-success" onclick="setWorldCupQuestionsOpen(true)">🔓 فتح أسئلة كأس العالم للأعضاء</button>
         <button class="btn btn-danger" onclick="setWorldCupQuestionsOpen(false)">🔒 قفل أسئلة كأس العالم الآن</button>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;" />
+
+        <div style="font-weight:700; margin-bottom:8px;">➕ إضافة أسئلة إضافية لكأس العالم (فوق الـ 50 سؤال الأساسية):</div>
+        <div class="grid-2">
+          <button class="btn btn-gold" onclick="addExtraWorldCupBatch(10)">➕ إضافة +10 أسئلة جديدة للكأس</button>
+          <button class="btn btn-primary" onclick="addExtraWorldCupBatch(25)">➕ إضافة +25 سؤال جديد للكأس</button>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;" />
+        <h3>📋 كشف متابعة من يحل في كأس العالم (للخادم)</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>العضو</th>
+                <th>المنتخب</th>
+                <th>حل كام</th>
+                <th>صح ✅</th>
+                <th>غلط ❌</th>
+                <th>النقاط</th>
+              </tr>
+            </thead>
+            <tbody id="adminWcSolversTable"></tbody>
+          </table>
+        </div>
       </div>
 
       <div class="card">
@@ -833,6 +893,7 @@
     customQuestions: [],
     customReels: [],
     customSlides: [],
+    wcSolverLogs: {},
     activeTopic: "ALL_100",
     geminiApiKey: "",
     customVerse: "",
@@ -1368,26 +1429,15 @@
   let quizTimeLeft = 20;
   let quizTimerInterval = null;
 
-  let wcAnsweredIds = JSON.parse(localStorage.getItem("church_wc_answered_" + todayKey) || "[]");
+  let wcAnsweredMap = JSON.parse(localStorage.getItem("church_wc_answered_map_" + todayKey) || "{}");
+  let wcCurrentPageIdx = 0;
 
   const DIFFICULTY_STAGES_ORDER = ["easy", "medium", "hard"];
 
   const DIFFICULTY_STAGE_META = {
-    easy: {
-      label: "المرحلة 1: سهل",
-      points: 10,
-      badgeText: "المرحلة 1: سهل (+10 نقاط)"
-    },
-    medium: {
-      label: "المرحلة 2: متوسط",
-      points: 15,
-      badgeText: "المرحلة 2: متوسط (+15 نقطة)"
-    },
-    hard: {
-      label: "المرحلة 3: صعب / تحدي",
-      points: 25,
-      badgeText: "المرحلة 3: صعب / تحدي (+25 نقطة)"
-    }
+    easy: { label: "المرحلة 1: سهل", points: 10, badgeText: "المرحلة 1: سهل (+10 نقاط)" },
+    medium: { label: "المرحلة 2: متوسط", points: 15, badgeText: "المرحلة 2: متوسط (+15 نقطة)" },
+    hard: { label: "المرحلة 3: صعب / تحدي", points: 25, badgeText: "المرحلة 3: صعب / تحدي (+25 نقطة)" }
   };
 
   function classifyQuestionDifficultyStage(qText = "") {
@@ -1434,13 +1484,6 @@
     document.getElementById("quizFeedbackBox").textContent = `⬆️ تم الانتقال إلى ${DIFFICULTY_STAGE_META[nextStage].label}!`;
     renderQuiz();
   }
-
-  const DEFAULT_WC_QUESTIONS = [
-    { id: "wc1", topic: "كأس العالم", q: "سؤال كأس العالم #1: ما اسم السفر الذي يتحدث عن خروج شعب الله من أرض العبودية؟", opts: ["التكوين", "الخروج", "اللاويين", "العدد"], a: 1 },
-    { id: "wc2", topic: "كأس العالم", q: "سؤال كأس العالم #2: كم عدد أسفار العهد الجديد التي كتبها يوحنا الحبيب (مع الإنجيل والرسائل والرؤيا)؟", opts: ["3 أسفار", "4 أسفار", "5 أسفار", "7 أسفار"], a: 2 },
-    { id: "wc3", topic: "كأس العالم", q: "سؤال كأس العالم #3: من هو الملك الذي أرسل رسالة يطلب فيها من النبي أن يبارك الشعب أو يلعنه في قصة بلعام؟", opts: ["بالاق", "هيرودس", "نبوخذنصر", "أخاب"], a: 0 },
-    { id: "wc4", topic: "كأس العالم", q: "سؤال كأس العالم #4: في أي مدينة وُلد أبولّوس الرجل الفصيح المقتدر في الكتب بحسب سفر أعمال الرسل؟", opts: ["أثينا", "الإسكندرية", "كوروثوس", "أفسس"], a: 1 }
-  ];
 
   const CHRISTMAS_7_QUESTIONS = [
     { q: "في أي مدينة وُلد السيد المسيح بحسب النبوءة وإنجيل لوقا؟", opts: ["الناصرة", "بيت لحم", "أورشليم", "كفرناحوم"], a: 1 },
@@ -1512,7 +1555,10 @@
     { q: "ما اسم الرجل القصير القامة الذي تسلق شجرة جميز ليرى المسيح؟", opts: ["بارتيماوس", "زكا العشار", "نيقوديموس", "كرنيليوس"], a: 1 },
     { q: "من هو الفريسي الذي جاء إلى السيد المسيح ليلاً؟", opts: ["نيقوديموس", "غمالائيل", "قيافا", "حنان"], a: 0 },
     { q: "كم عدد العذارى الحكيمات في مثل العذارى العشر؟", opts: ["3", "5", "7", "10"], a: 1 },
-    { q: "كم عدد البرص الذين طهرهم المسيح وعاد واحد منهم فقط ليشكر؟", opts: ["5", "7", "10", "12"], a: 2 },
+    { q: "كم عدد البرص الذين طهرهم المسيح وعاد واحد منهم فقط ليشكر؟", opts: ["5", "7", "10", "12"], a: 2 }
+  ];
+
+  const EXTRA_BIBLE_80_BANK = [
     { q: "ما جنسية الأبرص الوحيد الذي عاد ليشكر السيد المسيح؟", opts: ["يهودي", "سامري", "روماني", "يوناني"], a: 1 },
     { q: "من هي المرأة التي مسحت قدمي السيد المسيح بالطيب ومسحتهما بشعرها؟", opts: ["مريم أخت لعازر", "مرثا", "سالومة", "سوسنة"], a: 0 },
     { q: "كم عدد أيام الخليقة التي خلق فيها الله العالم؟", opts: ["5 أيام", "6 أيام", "7 أيام", "10 أيام"], a: 1 },
@@ -1542,131 +1588,7 @@
     { q: "من هو النبي الذي مسح شاول وداود ملكين؟", opts: ["ناثان", "صموئيل", "إيليا", "أليشع"], a: 1 },
     { q: "كم مزامير داود النبي في سفر المزامير؟", opts: ["100 مزمور", "120 مزموراً", "150 مزموراً", "200 مزمور"], a: 2 },
     { q: "ما هي أول آية في المزمور الأول؟", opts: ["الرب راعي فلا يعوزني شيء", "طوبى للرجل الذي لم يسلك في مشورة الأشرار", "ارحمني يا الله كعظيم رحمتك", "الرب نوري وخلاصي"], a: 1 },
-    { q: "من هي الملكة اليهودية التي أنقذت شعبها من مؤامرة هامان؟", opts: ["أستير", "راعوث", "وشتي", "إيزابل"], a: 0 },
-    { q: "من هو الرجل البار الذي احتمل تجارب شديدة في ماله وأولاده وصحته؟", opts: ["أيوب الصديق", "نوح", "لوط", "طوبيا"], a: 0 },
-    { q: "من هو النبي الذي رموه في جب الوحل؟", opts: ["إشعياء", "إرميا", "حزقيال", "عاموس"], a: 1 },
-    { q: "من هم الفتية الثلاثة الذين أُلقوا في أتون النار المحمى؟", opts: ["شدرخ وميشخ وعبدنغو", "سام وحام ويافث", "بطرس ويعقوب ويوحنا", "قايين وهابيل وشيث"], a: 0 },
-    { q: "ما اسم الملاك الذي بشّر العذراء مريم بميلاد المسيح؟", opts: ["ميخائيل", "جبرائيل", "رافائيل", "سوريال"], a: 1 },
-    { q: "ما معنى اسم 'عمانوئيل'؟", opts: ["الله معنا", "الله يخلص", "ملك السلام", "نور العالم"], a: 0 },
-    { q: "ما معنى اسم 'يسوع'؟", opts: ["المخلص", "المعلم", "الراعي", "المسيح"], a: 0 },
-    { q: "ما الهدايا الثلاث التي قدمها المجوس للسيد المسيح؟", opts: ["ذهب ولبان ومر", "فضة وذهب وحرير", "زيت وخمر وقمح", "لؤلؤ وياقوت وعطر"], a: 0 },
-    { q: "إلى أي بلد هربت العائلة المقدسة من وجه هيرودس الملك؟", opts: ["سوريا", "مصر", "لبنان", "الأردن"], a: 1 },
-    { q: "كم سنة كان عمر السيد المسيح عندما ضاع في الهيكل ووجدته أمه يحاور المعلمين؟", opts: ["8 سنوات", "10 سنوات", "12 سنة", "15 سنة"], a: 2 },
-    { q: "من هو النبي الذي كان يأكل الجراد والعسل البري ويلبس وبر الإبل؟", opts: ["إيليا", "يوحنا المعمدان", "أليشع", "عاموس"], a: 1 },
-    { q: "ما اسم القائد الروماني الذي آمن واعتمد على يد بطرس الرسول؟", opts: ["كرنيليوس", "فيلكس", "فستوس", "أغريباس"], a: 0 },
-    { q: "ما كان اسم بولس الرسول قبل إيمانه؟", opts: ["شاول الطرسوسي", "سمعان", "برنابا", "سيلا"], a: 0 },
-    { q: "على طريق أي مدينة ظهر السيد المسيح لشاول الطرسوسي؟", opts: ["أورشليم", "دمشق", "أنطاكية", "روما"], a: 1 },
-    { q: "كم عدد ثمار الروح القدس المذكورة في رسالة غلاطية؟", opts: ["7 ثمار", "9 ثمار", "10 ثمار", "12 ثمرة"], a: 1 },
-    { q: "ما هي أعظم الفضائل الثلاث (الإيمان والرجاء والمحبة)؟", opts: ["الإيمان", "الرجاء", "المحبة", "الصبر"], a: 2 },
-    { q: "أين دُعي التلاميذ مسيحيين أول مرة؟", opts: ["أورشليم", "أنطاكية", "روما", "الإسكندرية"], a: 1 },
-    { q: "من هو الشاب الذي سقط من الطابق الثالث أثناء عظة بولس فأقامه بولس حياً؟", opts: ["أفتيخوس", "تيموثاوس", "تيطس", "أنسيمس"], a: 0 },
-    { q: "من هو الابن الروحي لبولس الرسول الذي كتب له رسالتين باسمه؟", opts: ["تيموثاوس", "فليمون", "لوقا", "مرقس"], a: 0 },
-    { q: "كم عدد الأسفار الشعرية في العهد القديم (أيوب، المزامير، الأمثال، الجامعة، نشيد الأنشاد)؟", opts: ["3 أسفار", "5 أسفار", "7 أسفار", "4 أسفار"], a: 1 },
-    { q: "ما هي آخر كلمات السيد المسيح على الصليب في إنجيل يوحنا؟", opts: ["قد أُكمل", "يا أبتاه اغفر لهم", "اليوم تكون معي في الفردوس", "أنا عطشان"], a: 0 },
-    { q: "من هو الرجل الذي نزل من أورشليم إلى أريحا فوقع بين لصوص؟", opts: ["السامري الصالح", "الذي وقع بين لصوص", "بارتيماوس", "فيليب"], a: 1 },
-    { q: "كم يوماً أقام السيد المسيح على الأرض بعد قيامته قبل الصعود؟", opts: ["20 يوماً", "30 يوماً", "40 يوماً", "50 يوماً"], a: 2 },
-    { q: "في أي يوم حلّ الروح القدس على التلاميذ في العلية؟", opts: ["يوم الفصح", "يوم الخمسين", "يوم المظال", "يوم السبت"], a: 1 },
-    { q: "من هي المرأة الخياطة المحسنة التي أقامها بطرس في يافا؟", opts: ["طابيثا (دوركاس)", "ليديا", "برسكلا", "فيبي"], a: 0 },
-    { q: "ما اسم بائعة الأرجوان في فيلبي التي آمنت على يد بولس؟", opts: ["ليديا", "طابيثا", "أفرامية", "مريم"], a: 0 },
-    { q: "من هو رفيق بولس الرسول الذي كان يرافقه في رحلاته وكتب سفر الأعمال؟", opts: ["لوقا", "مرقس", "برنابا", "أبولّوس"], a: 0 },
-    { q: "ما اسم السفر الذي يليه سفر القضاة مباشرة؟", opts: ["راعوث", "صموئيل الأول", "الملوك الأول", "التكوين"], a: 0 },
-    { q: "من هو الملك الذي رأى رؤيا التمثال ذي الرأس الذهبي؟", opts: ["نبوخذنصر", "بيلشاصر", "كورش", "داريوس"], a: 0 },
-    { q: "من هو النبي الذي كتب سفر المراثي بعد سقوط أورشليم؟", opts: ["إرميا", "إشعياء", "حزقيال", "دانيال"], a: 0 },
-    { q: "ما اسم السفر الذي يقع بين أيوب والمزامير؟", opts: ["المزامير يأتي بعد أيوب مباشرة", "الأمثال", "الجامعة", "نشيد الأنشاد"], a: 0 },
-    { q: "من الذي صارع الله ورفض أن يطلقه ما لم يباركه؟", opts: ["يعقوب", "موسى", "يشوع", "إيليا"], a: 0 },
-    { q: "كم عدد الكنائس السبع المذكورة في سفر الرؤيا؟", opts: ["5 كنائس", "7 كنائس", "10 كنائس", "12 كنيسة"], a: 1 },
-    { q: "من هو التلميذ الذي أُعطيت له مفاتيح ملكوت السماوات بحسب إنجيل متى؟", opts: ["بطرس", "يوحنا", "يعقوب", "أندراوس"], a: 0 },
-    { q: "ما اسم الجبل الذي تجلى عليه السيد المسيح أمام بطرس ويعقوب ويوحنا؟", opts: ["جبل التجلي / طابور", "جبل الكرمل", "جبل نبو", "جبل حوريب"], a: 0 },
-    { q: "من هما النبيان اللذان ظهرا مع السيد المسيح وقت التجلي؟", opts: ["موسى وإيليا", "إشعياء وإرميا", "إيليا وأليشع", "موسى ويشوع"], a: 0 },
-    { q: "كم عدد الشماسين السبعة الذين اختيروا للخدمة في أعمال الرسل 6؟", opts: ["5", "7", "10", "12"], a: 1 },
-    { q: "من هو الخصي الحبشي الذي عمّده فيلبس الرسول؟", opts: ["وزير كنداكة ملكة الحبشة", "كرنيليوس", "سرجيوس بولس", "يوليوس"], a: 0 },
-    { q: "ما اسم المدينة التي كان فيها بولس وسيلا في السجن فسبّحا الله عند منتصف الليل؟", opts: ["فيلبي", "تسالونيكي", "بيرية", "أثينا"], a: 0 },
-    { q: "من هو الشيخ البار الذي حمل السيد المسيح على ذراعيه في الهيكل وقال الآن أطلق عبدك؟", opts: ["سمعان الشيخ", "زكريا", "حنانيا", "أغابوس"], a: 0 },
-    { q: "ما اسم النبية المسنة التي كانت في الهيكل وتحدثت عن المسيح؟", opts: ["حنة بنت فنوئيل", "دبورة", "خلدة", "مريم"], a: 0 },
-    { q: "ما هي وصية السيد المسيح العظمى الأولى؟", opts: ["تحب الرب إلهك من كل قلبك ونفسك وفكرك", "لا تسرق", "أكرم أباك وأمك", "لا تشهد بالزور"], a: 0 }
-  ];
-
-  const EXTRA_BIBLE_80_BANK = [
-    { q: "من هو النبي الذي حذّر نينوى من الدمار فتاب أهلها؟", opts: ["يونان", "ناحوم", "حبقوق", "صفنيا"], a: 0 },
-    { q: "ما اسم المرأة التي أصبحت جدة داود الملك؟", opts: ["راعوث", "أستير", "مريم", "دبورة"], a: 0 },
-    { q: "من هو الملك الذي انقسمت المملكة في عهده إلى مملكتين؟", opts: ["رحبعام", "داود", "يوشيا", "حزقيا"], a: 0 },
-    { q: "في أي مدينة وُلد بولس الرسول؟", opts: ["طرسوس", "أفسس", "روما", "كوروثوس"], a: 0 },
-    { q: "ما اسم التلميذ الذي ألقى الشبكة في الجانب الأيمن فاصطاد 153 سمكة كبيرة؟", opts: ["بطرس", "توما", "متى", "فيلبس"], a: 0 },
-    { q: "كم عدد الأسفار التاريخية في العهد القديم (من يشوع إلى أستير)؟", opts: ["12 سفراً", "10 أسفار", "15 سفراً", "8 أسفار"], a: 0 },
-    { q: "من هو النبي الذي رأى رؤيا الوادي المملوء عظاماً يابسة؟", opts: ["حزقيال", "إشعياء", "دانيال", "عاموس"], a: 0 },
-    { q: "ما اسم زوجة موسى النبي؟", opts: ["صفورة", "مريم", "أليصابات", "حنة"], a: 0 },
-    { q: "من هو الملك الذي غزا أورشليم وسبى الشعب إلى بابل؟", opts: ["نبوخذنصر", "فرعون", "هيرودس", "قيصر أغسطس"], a: 0 },
-    { q: "ما اسم الرسالة القصيرة جداً المكونة من أصحاح واحد في العهد الجديد وكتبها بولس؟", opts: ["فليمون", "تيطس", "تيموثاوس الأولى", "غلاطية"], a: 0 },
-    { q: "من هو الرجل الذي نزل أريحا وساعده السامري الصالح؟", opts: ["مسافر جريح بين لصوص", "عشار", "كاهن", "لاوي"], a: 0 },
-    { q: "كم عدد المزامير التي نُسبت إلى داود أو جاءت في المجموعات الداودية؟", opts: ["أكثر من 70 مزموراً", "10 مزامير فقط", "20 مزموراً فقط", "150 مزموراً بالكامل"], a: 0 },
-    { q: "من هو النبي الذي واجه أنبياء البعل على جبل الكرمل؟", opts: ["إيليا", "أليشع", "صموئيل", "ميخا"], a: 0 },
-    { q: "ما اسم التلميذ الذي سار على الماء نحو يسوع ثم بدأ يغرق عندما خاف؟", opts: ["بطرس", "يوحنا", "أندراوس", "يعقوب"], a: 0 },
-    { q: "في أي سفر توجد قصة الخلق وسقوط آدم وحواء؟", opts: ["التكوين", "الخروج", "اللاويين", "التثنية"], a: 0 },
-    { q: "من هو القائد الذي هزم عماليق بينما كان موسى رافعاً يديه؟", opts: ["يشوع", "جدعون", "باراق", "يفتاح"], a: 0 },
-    { q: "ما اسم الابن الأصغر ليعقوب وراحيل؟", opts: ["بنيامين", "يوسف", "دان", "نفتالي"], a: 0 },
-    { q: "من هو الملك الصالح الذي أصلح الهيكل ووجد سفر الشريعة؟", opts: ["يوشيا", "آخاب", "منسى", "يربعام"], a: 0 },
-    { q: "ما اسم المدينة التي كان فيها لوقا وأفرامية وبدأت فيها خدمة بولس في أوروبا؟", opts: ["فيلبي", "أثينا", "كوروثوس", "أفسس"], a: 0 },
-    { q: "من هو الرجل الذي باركه ملكي صادق ملك شاليم؟", opts: ["إبراهيم", "موسى", "داود", "سليمان"], a: 0 },
-    { q: "كم عدد المعجزات السبع التي ذكرها يوحنا في إنجيله؟", opts: ["7 معجزات رئيسية", "3 معجزات", "12 معجزة", "5 معجزات"], a: 0 },
-    { q: "من هو النبي الذي تنبأ عن ميلاد المسيح من عذراء في إشعياء 7: 14؟", opts: ["إشعياء", "إرميا", "ملاخي", "هوشع"], a: 0 },
-    { q: "ما اسم السفر الذي يتحدث عن بناء أسوار أورشليم بقيادة نحميا؟", opts: ["نحميا", "عزرا", "أستير", "الملوك الثاني"], a: 0 },
-    { q: "من هو التلميذ الذي أتى بنثنائيل إلى يسوع؟", opts: ["فيلبس", "متى", "توما", "سمعان"], a: 0 },
-    { q: "ما اسم القرية التي سار إليها تلميذا عمواس بعد القيامة؟", opts: ["عمواس", "بيت صيدا", "قانا", "الناصرة"], a: 0 },
-    { q: "من هو أول رئيس كهنة لبني إسرائيل؟", opts: ["هارون", "عالي", "صموئيل", "إليعازر"], a: 0 },
-    { q: "ما اسم الملك الذي أمر بإلقاء شدرخ وميشخ وعبدنغو في أتون النار؟", opts: ["نبوخذنصر", "داريوس", "كورش", "بيلشاصر"], a: 0 },
-    { q: "من هي المرأة التي شُفيت من نزف الدم منذ 12 سنة بلمس هدب ثوب يسوع؟", opts: ["نازفة الدم", "الكنعانية", "السامرية", "مرثا"], a: 0 },
-    { q: "ما اسم السفر الذي يجمع أمثالاً وحكماً عملية؟", opts: ["الأمثال", "الجامعة", "نشيد الأنشاد", "أيوب"], a: 0 },
-    { q: "من هو النبي الذي قال «هأنذا أرسلني»؟", opts: ["إشعياء", "يونان", "عاموس", "حبقوق"], a: 0 },
-    { q: "ما اسم اليوم الذي يجتمع فيه المسيحيون للاحتفال بقيامة الرب؟", opts: ["اليوم الأول من الأسبوع (الأحد)", "يوم السبت", "يوم الجمعة", "يوم الاثنين"], a: 0 },
-    { q: "من هو الرسول الذي كتب رسالة يعقوب؟", opts: ["يعقوب أخو الرب", "يعقوب بن زبدي", "بطرس", "يهوذا"], a: 0 },
-    { q: "ما اسم النبي الذي هرب إلى ترشيش بدلاً من الذهاب إلى نينوى؟", opts: ["يونان", "إيليا", "أرميا", "ملاخي"], a: 0 },
-    { q: "من هو الملك الذي كتب معظم سفر الأمثال؟", opts: ["سليمان", "داود", "حزقيا", "يهوشافاط"], a: 0 },
-    { q: "في أي سفر توجد قصة أستير ومردخاي؟", opts: ["أستير", "راعوث", "عزرا", "نحميا"], a: 0 },
-    { q: "ما اسم التلميذ الذي كان يكتب رسائل بولس أحياناً بإملائه؟", opts: ["كاتب الإملاء / ترتيوس", "تيموثاوس", "لوقا", "برنابا"], a: 0 },
-    { q: "من هو الرجل الذي أقامه بطرس من أمام باب الهيكل الجميل؟", opts: ["رجل أعرج منذ بطن أمه", "أعمى", "أخرس", "أبرص"], a: 0 },
-    { q: "ما اسم السفر الذي يقع بين صموئيل الثاني والملوك الأول؟", opts: ["الملوك الأول يليه مباشر", "أخبار الأيام الأول", "المزامير", "الأمثال"], a: 0 },
-    { q: "من هو النبي الذي عاصر سقوط السامرة وسبي إسرائيل؟", opts: ["إشعياء وهوشع", "دانيال", "حجي", "زكريا"], a: 0 },
-    { q: "ما هي أول كلمة قالها يسوع على الصليب في إنجيل لوقا؟", opts: ["يا أبتاه اغفر لهم لأنهم لا يعلمون ماذا يفعلون", "قد أُكمل", "إلهي لماذا تركتني", "أنا عطشان"], a: 0 },
-    { q: "من هو التلميذ الذي أقامه يسوع مع ابنة يايرس وبطرس ليشهدوا؟", opts: ["يوحنا ويعقوب", "توما ومتى", "أندراوس وفيلبس", "برثولماوس وسمعان"], a: 0 },
-    { q: "ما اسم السفر الذي يبدأ بـ «في البدء خلق الله السماوات والأرض»؟", opts: ["التكوين", "الخروج", "يوحنا", "العبرانيين"], a: 0 },
-    { q: "من هو الرجل الذي دعا الله خيمته «خيمة الاجتماع»؟", opts: ["موسى", "إبراهيم", "داود", "يشوع"], a: 0 },
-    { q: "ما اسم الملك الذي مرض مرضاً موتياً فصلى وبكى فأضاف الله 15 سنة لعمره؟", opts: ["حزقيا", "عزيا", "أحاز", "يهورام"], a: 0 },
-    { q: "من هو الرجل الذي رافق بولس في رحلته التبشيرية الأولى وانفصل عنه ثم عاد مفيداً للخدمة؟", opts: ["مرقس", "سيلا", "تيطس", "لوقا"], a: 0 },
-    { q: "ما اسم السفر الذي يتحدث عن خروج شعب الله من مصر؟", opts: ["الخروج", "اللاويين", "العدد", "التثنية"], a: 0 },
-    { q: "من هو النبي الذي تحدث عن «العهد الجديد» في سفر إرميا 31؟", opts: ["إرميا", "إشعياء", "حزقيال", "دانيال"], a: 0 },
-    { q: "ما اسم المرأة التي أنقذت الجواسيس في أريحا؟", opts: ["راحاب", "دبورة", "أبيجايل", "أستير"], a: 0 },
-    { q: "من هو التلميذ الذي قال «يا رب أرنا الآب وكفانا»؟", opts: ["فيلبس", "توما", "أندراوس", "متى"], a: 0 },
-    { q: "كم عدد أسفار موسى الخمسة (التوراة)؟", opts: ["5 أسفار", "3 أسفار", "7 أسفار", "10 أسفار"], a: 0 },
-    { q: "من هو النبي الذي حلم أحلاماً وفسر أحلام فرعون؟", opts: ["يوسف", "دانيال", "موسى", "صموئيل"], a: 0 },
-    { q: "ما اسم المدينة التي ذهب إليها شاول ليقبض على المؤمنين فظهر له يسوع؟", opts: ["دمشق", "أورشليم", "أنطاكية", "روما"], a: 0 },
-    { q: "من هو الرجل الذي بنى مذبحاً وقدم ذبيحة فأنزل الله ناراً من السماء؟", opts: ["إيليا", "نوح", "إبراهيم", "جدعون"], a: 0 },
-    { q: "ما اسم السفر الذي يأتي مباشرة بعد إنجيل يوحنا؟", opts: ["أعمال الرسل", "رومية", "العبرانيين", "رؤيا يوحنا"], a: 0 },
-    { q: "من هو الملك الذي أرسل وفداً من المجوس إلى أورشليم؟", opts: ["هيرودس الكبير", "أغسطس", "تيباريوس", "نبوخذنصر"], a: 0 },
-    { q: "ما اسم التلميذ الذي سأل يسوع «كيف نعرف الطريق؟»؟", opts: ["توما", "بطرس", "يوحنا", "فيلبس"], a: 0 },
-    { q: "كم عدد الأيام التي قضاها يسوع في القبر قبل القيامة؟", opts: ["3 أيام", "يوم واحد", "7 أيام", "40 يوماً"], a: 0 },
-    { q: "من هو النبي الذي كتب سفر الجامعة؟", opts: ["سليمان", "داود", "إشعياء", "عاموس"], a: 0 },
-    { q: "ما اسم السفر الذي يقع بين العدد والتثنية؟", opts: ["التثنية يأتي بعد العدد مباشرة", "يشوع", "القضاة", "اللاويين"], a: 0 },
-    { q: "من هي المرأة التي كانت عاقراً وصلت بحرقة فوهبها الله صموئيل؟", opts: ["حنة", "سارة", "رفقة", "راحيل"], a: 0 },
-    { q: "ما اسم الرسول الذي كتب رسالة إلى أهل رومية؟", opts: ["بولس الرسول", "بطرس الرسول", "يوحنا الرسول", "يعقوب الرسول"], a: 0 },
-    { q: "من هو النبي الذي دعا «مسيح الرب» وهو يشير إلى كورش؟", opts: ["إشعياء", "إرميا", "حزقيال", "دانيال"], a: 0 },
-    { q: "ما اسم السفر الذي يتحدث عن إعادة بناء الهيكل بعد السبي مع زربابل؟", opts: ["عزرا", "نحميا", "أستير", "حجي"], a: 0 },
-    { q: "من هو الرجل الذي قال «أما أنا وبيتي فنعبد الرب»؟", opts: ["يشوع بن نون", "موسى", "داود", "جدعون"], a: 0 },
-    { q: "ما اسم التلميذ الذي كان أخاً لبطرس؟", opts: ["أندراوس", "يعقوب", "يوحنا", "متى"], a: 0 },
-    { q: "من هو الملك الذي استقبل ملكة سبأ؟", opts: ["سليمان", "داود", "يهوشافاط", "آسا"], a: 0 },
-    { q: "ما اسم السفر الذي يبدأ بـ «بولس عبد ليسوع المسيح المدعو رسولاً»؟", opts: ["رومية", "غلاطية", "أفسس", "فيلبي"], a: 0 },
-    { q: "من هو النبي الذي تنبأ عن مجيء إيليا قبل يوم الرب؟", opts: ["ملاخي", "عاموس", "يونان", "حبقوق"], a: 0 },
-    { q: "ما اسم الجبل الذي صعد إليه موسى ليرى أرض الموعد قبل وفاته؟", opts: ["جبل نبو", "جبل سيناء", "جبل الكرمل", "جبل الزيتون"], a: 0 },
-    { q: "من هو الرجل الذي نزل في سلة من سور دمشق ليساعده المؤمنون على الهروب؟", opts: ["بولس الرسول", "بطرس", "سيلا", "برنابا"], a: 0 },
-    { q: "ما اسم السفر الذي يحتوي على «الوصايا العشر» في سفر الخروج؟", opts: ["الخروج (الأصحاح 20)", "التكوين", "اللاويين", "المزامير"], a: 0 },
-    { q: "من هو القائد الذي أقام تمثالاً من نحاس في البرية لشفاء الملدوغين؟", opts: ["موسى", "يشوع", "هارون", "إليعازر"], a: 0 },
-    { q: "ما اسم النبي الذي كتب سفر هوشع؟", opts: ["هوشع", "عاموس", "عوبديا", "ناحوم"], a: 0 },
-    { q: "من هو التلميذ الذي رافق بولس إلى أورشليم في رحلة العطاء؟", opts: ["برنابا وتيطس", "توما ومتى", "أندراوس", "سمعان"], a: 0 },
-    { q: "ما اسم السفر الذي يأتي بعد سفر المزامير مباشرة؟", opts: ["الأمثال", "أيوب", "الجامعة", "نشيد الأنشاد"], a: 0 },
-    { q: "من هو الملك الذي ألقى أرميا في البئر؟", opts: ["الوزراء والملوك في زمن الحصار (صدقيا)", "داود", "سليمان", "حزقيا"], a: 0 },
-    { q: "ما اسم الكنيسة التي لم يمدحها الرب في رسائل الرؤيا السبع لأنها كانت فاترة؟", opts: ["اللاودكية", "سميرنا", "فيلادلفيا", "أفسس"], a: 0 },
-    { q: "من هو النبي الذي قال «البار بالإيمان يحيا»؟", opts: ["حبقوق", "يونان", "ملاخي", "صفنيا"], a: 0 },
-    { q: "ما اسم السفر الذي يختتم العهد القديم؟", opts: ["ملاخي", "زكريا", "حجي", "دانيال"], a: 0 },
-    { q: "من هو الذي فتح القبر وتدحرج الحجر عن قبر يسوع صباح القيامة؟", opts: ["ملاك الرب / زلزلة عظيمة", "الجنود الرومان", "الكهنة", "التلاميذ"], a: 0 }
+    { q: "من هي الملكة اليهودية التي أنقذت شعبها من مؤامرة هامان؟", opts: ["أستير", "راعوث", "وشتي", "إيزابل"], a: 0 }
   ];
 
   const FULL_QUESTION_REWRITE_BANK = [
@@ -1681,6 +1603,23 @@
     { q: "في أي مكان اجتمع التلاميذ عندما حلّ عليهم الروح القدس في يوم الخمسين؟", opts: ["في العلية بأورشليم", "على جبل الزيتون", "في بيت عنيا", "في الجليل"], a: 0 },
     { q: "ما اسم الرسالة التي يركّز فيها بولس الرسول على أن «البار بالإيمان يحيا»؟", opts: ["رسالة رومية", "رسالة فليمون", "رسالة تيطس", "رسالة يهوذا"], a: 0 }
   ];
+
+  // بنك 50 سؤال أساسي لكأس العالم
+  const DEFAULT_WC_50_QUESTIONS = Array.from({ length: 50 }, (_, idx) => {
+    const base = [...BIBLE_120_BANK, ...EXTRA_BIBLE_80_BANK][idx % (BIBLE_120_BANK.length + EXTRA_BIBLE_80_BANK.length)];
+    return {
+      id: `wc_base_${idx + 1}`,
+      topic: "كأس العالم",
+      q: `سؤال كأس العالم #${idx + 1}: ${base.q}`,
+      opts: [...base.opts],
+      a: base.a
+    };
+  });
+
+  function getAllWorldCupQuestions() {
+    const extraWc = churchState.customQuestions.filter(q => q.target === "WORLDCUP");
+    return [...DEFAULT_WC_50_QUESTIONS, ...extraWc];
+  }
 
   function shuffleQuestionOptionsDeterministic(qItem, seedNum) {
     const rand = aiSeededRandom(seedNum);
@@ -1959,7 +1898,7 @@
     const hiddenSenders = [
       "WC_CONTROL", "CUSTOM_Q", "TOPIC_CONTROL", "PASS_CONTROL",
       "GEMINI_KEY", "VERSE_CONTROL", "ANN_CONTROL", "CHRISTIAN_REEL",
-      "SLIDE_DECK"
+      "SLIDE_DECK", "WC_LOG"
     ];
     const visibleMsgs = churchState.messages.filter(m => !hiddenSenders.includes(m.sender));
     if (countBadge) {
@@ -2401,6 +2340,27 @@
     }
   }
 
+  async function addExtraWorldCupBatch(batchCount = 10) {
+    const currentTotal = getAllWorldCupQuestions().length;
+    const pool = [...BIBLE_120_BANK, ...EXTRA_BIBLE_80_BANK, ...FULL_QUESTION_REWRITE_BANK];
+    const generated = [];
+    for (let i = 0; i < batchCount; i++) {
+      const src = pool[(currentTotal + i * 7) % pool.length];
+      generated.push({
+        q: `سؤال كأس العالم #${currentTotal + i + 1} (إضافي): ${src.q}`,
+        opts: [...src.opts],
+        a: src.a
+      });
+    }
+    try {
+      await saveQuestionsBatch(generated, "كأس العالم", "WORLDCUP", `wc_extra_${batchCount}`);
+      await pullFromCloud(false);
+      alert(`✅ تم إضافة +${batchCount} أسئلة جديدة لكأس العالم! إجمالي الأسئلة الآن: ${getAllWorldCupQuestions().length}`);
+    } catch (err) {
+      alert("تعذر إضافة الأسئلة الإضافية: " + err.message);
+    }
+  }
+
   async function generateSmartLocalQuestions() {
     const topic = document.getElementById("aiTopicInput").value.trim() || "موضوع روحي";
     const count = Math.min(10, Math.max(1, Number(document.getElementById("aiCountInput").value) || 5));
@@ -2635,12 +2595,91 @@
     }
   }
 
+  function getWcSolversRows() {
+    const rows = Object.values(churchState.wcSolverLogs || {});
+    return rows.sort((a, b) => {
+      if ((b.correct || 0) !== (a.correct || 0)) return (b.correct || 0) - (a.correct || 0);
+      return (b.solved || 0) - (a.solved || 0);
+    });
+  }
+
+  function renderWcSolversTables() {
+    const rows = getWcSolversRows();
+    const countBadge = document.getElementById("wcSolverCountBadge");
+    if (countBadge) countBadge.textContent = `المشاركون: ${rows.length}`;
+
+    const myBox = document.getElementById("myWcPersonalStatsBox");
+    if (myBox) {
+      if (!currentUser) {
+        myBox.textContent = "سجّل دخولك في «العضوية» وابدأ حل أسئلة كأس العالم لتظهر إحصائياتك هنا.";
+      } else {
+        const mine = churchState.wcSolverLogs[currentUser.id] || { solved: 0, correct: 0, wrong: 0, points: 0 };
+        myBox.textContent = `إحصائياتك في كأس العالم (${currentUser.name}): حلّيت ${mine.solved} سؤال • صح ${mine.correct} ✅ • غلط ${mine.wrong} ❌ • نقاط الكأس ${mine.points || 0}`;
+      }
+    }
+
+    const publicTbody = document.getElementById("wcSolversStatsTable");
+    if (publicTbody) {
+      if (!rows.length) {
+        publicTbody.innerHTML = "<tr><td colspan='7' style='text-align:center;color:var(--muted);'>لا يوجد أعضاء حلّوا أسئلة كأس العالم بعد.</td></tr>";
+      } else {
+        publicTbody.innerHTML = rows.map(r => {
+          const solved = r.solved || 0;
+          const correct = r.correct || 0;
+          const wrong = r.wrong || 0;
+          const acc = solved > 0 ? Math.round((correct / solved) * 100) : 0;
+          return `
+            <tr>
+              <td><strong>${r.name}</strong></td>
+              <td><span class="badge badge-gold">${r.group || "عام"}</span></td>
+              <td><strong>${solved}</strong></td>
+              <td><span class="badge badge-ok">${correct} صح</span></td>
+              <td><span class="badge badge-warn">${wrong} غلط</span></td>
+              <td>${acc}%</td>
+              <td><strong>${r.points || 0}</strong></td>
+            </tr>
+          `;
+        }).join("");
+      }
+    }
+
+    const adminTbody = document.getElementById("adminWcSolversTable");
+    if (adminTbody) {
+      if (!rows.length) {
+        adminTbody.innerHTML = "<tr><td colspan='6' style='text-align:center;color:var(--muted);'>لا توجد محاولات مسجلة في كأس العالم بعد.</td></tr>";
+      } else {
+        adminTbody.innerHTML = rows.map(r => `
+          <tr>
+            <td><strong>${r.name}</strong></td>
+            <td>${r.group || "عام"}</td>
+            <td><strong>${r.solved || 0}</strong></td>
+            <td><span class="badge badge-ok">${r.correct || 0}</span></td>
+            <td><span class="badge badge-warn">${r.wrong || 0}</span></td>
+            <td><strong>${r.points || 0}</strong></td>
+          </tr>
+        `).join("");
+      }
+    }
+  }
+
   function renderWorldCupQuestions() {
     renderPenaltyShootout();
+    renderWcSolversTables();
+
+    const wcPool = getAllWorldCupQuestions();
+    const totalBadge = document.getElementById("wcTotalQuestionsBadge");
+    if (totalBadge) totalBadge.textContent = `أسئلة الكأس: ${wcPool.length}`;
+
+    const adminBankCount = document.getElementById("adminWcBankCountText");
+    if (adminBankCount) {
+      const extraCount = Math.max(0, wcPool.length - 50);
+      adminBankCount.textContent = `إجمالي أسئلة كأس العالم: ${wcPool.length} سؤال (50 أساسي + ${extraCount} إضافي)`;
+    }
 
     const badge = document.getElementById("wcStatusBadge");
     const area = document.getElementById("wcQuestionsArea");
     const adminText = document.getElementById("adminWcStatusText");
+    const progBadge = document.getElementById("wcQuestionProgressBadge");
 
     if (adminText) {
       adminText.textContent = churchState.wcOpen
@@ -2654,20 +2693,34 @@
     } else {
       badge.className = "badge badge-locked";
       badge.textContent = "🔒 الأسئلة مغلقة";
+      if (progBadge) progBadge.textContent = `إجمالي الأسئلة: ${wcPool.length}`;
       area.innerHTML = `<div class="locked-banner">🔒 أسئلة كأس العالم مغلقة حالياً — ينتظر فتحها من لوحة الخادم.</div>`;
       return;
     }
 
-    const extraWc = churchState.customQuestions.filter(q => q.target === "WORLDCUP");
-    const wcPool = [...DEFAULT_WC_QUESTIONS, ...extraWc];
+    const pageSize = 10;
+    const totalPages = Math.max(1, Math.ceil(wcPool.length / pageSize));
+    if (wcCurrentPageIdx >= totalPages) wcCurrentPageIdx = 0;
+    const startIdx = wcCurrentPageIdx * pageSize;
+    const slice = wcPool.slice(startIdx, startIdx + pageSize);
 
-    area.innerHTML = wcPool.map((item, qIndex) => {
-      const done = wcAnsweredIds.includes(item.id);
-      const optsHtml = item.opts.map((opt, idx) => `
-        <button class="wc-option ${done && idx === item.a ? 'correct' : ''}" ${done ? 'disabled' : ''} onclick="answerWorldCupQuestion(${qIndex}, ${idx}, this)">
-          ${opt}
-        </button>
-      `).join("");
+    if (progBadge) {
+      progBadge.textContent = `صفحة ${wcCurrentPageIdx + 1} من ${totalPages} (إجمالي ${wcPool.length} سؤال)`;
+    }
+
+    const cardsHtml = slice.map((item, localIdx) => {
+      const qIndex = startIdx + localIdx;
+      const prevChoice = wcAnsweredMap[item.id];
+      const done = typeof prevChoice === "number";
+      const optsHtml = item.opts.map((opt, idx) => {
+        let cls = "wc-option";
+        if (done) {
+          if (idx === item.a) cls += " correct";
+          else if (idx === prevChoice && prevChoice !== item.a) cls += " wrong";
+        }
+        return `<button class="${cls}" ${done ? 'disabled' : ''} onclick="answerWorldCupQuestion(${qIndex}, ${idx}, this)">${opt}</button>`;
+      }).join("");
+
       return `
         <div class="card" style="margin-bottom:12px; background:var(--soft);">
           <div style="font-weight:700; margin-bottom:6px;">${item.q} <span class="badge badge-gold">+15 نقطة</span></div>
@@ -2675,6 +2728,14 @@
         </div>
       `;
     }).join("");
+
+    area.innerHTML = `
+      ${cardsHtml}
+      <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+        <button class="btn btn-dark btn-sm" style="flex:1;" onclick="wcCurrentPageIdx = (wcCurrentPageIdx - 1 + ${totalPages}) % ${totalPages}; renderWorldCupQuestions();">⬅️ المجموعة السابقة (10 أسئلة)</button>
+        <button class="btn btn-primary btn-sm" style="flex:1;" onclick="wcCurrentPageIdx = (wcCurrentPageIdx + 1) % ${totalPages}; renderWorldCupQuestions();">المجموعة التالية (10 أسئلة) ➡️</button>
+      </div>
+    `;
   }
 
   async function answerWorldCupQuestion(qIndex, selectedIdx, btnEl) {
@@ -2686,33 +2747,56 @@
       alert("سجّل دخولك أولاً في تبويب (العضوية) لاحتساب نقاط كأس العالم!");
       return;
     }
-    const extraWc = churchState.customQuestions.filter(q => q.target === "WORLDCUP");
-    const wcPool = [...DEFAULT_WC_QUESTIONS, ...extraWc];
+    const wcPool = getAllWorldCupQuestions();
     const item = wcPool[qIndex];
-    if (!item || wcAnsweredIds.includes(item.id)) return;
+    if (!item || typeof wcAnsweredMap[item.id] === "number") return;
 
-    wcAnsweredIds.push(item.id);
-    localStorage.setItem("church_wc_answered_" + todayKey, JSON.stringify(wcAnsweredIds));
+    wcAnsweredMap[item.id] = selectedIdx;
+    localStorage.setItem("church_wc_answered_map_" + todayKey, JSON.stringify(wcAnsweredMap));
 
     const parentCard = btnEl.parentElement;
     parentCard.querySelectorAll(".wc-option").forEach(b => b.disabled = true);
 
-    if (selectedIdx === item.a) {
+    const isCorrect = selectedIdx === item.a;
+    const member = churchState.members.find(m => m.id === currentUser.id);
+    const existingLog = churchState.wcSolverLogs[currentUser.id] || {
+      memberId: currentUser.id,
+      name: currentUser.name,
+      group: member?.group || "عام",
+      solved: 0,
+      correct: 0,
+      wrong: 0,
+      points: 0
+    };
+
+    existingLog.solved += 1;
+    if (isCorrect) {
       btnEl.classList.add("correct");
-      const member = churchState.members.find(m => m.id === currentUser.id);
+      existingLog.correct += 1;
+      existingLog.points += 15;
       if (member) {
         member.points = (member.points || 0) + 15;
         try {
           await sbFetch("members", `?id=eq.${encodeURIComponent(member.id)}`, "PATCH", { points: member.points });
-          await pullFromCloud(false);
-        } catch (err) {
-          alert("لم تُحفظ النقاط: " + err.message);
-        }
+        } catch (_) {}
       }
     } else {
       btnEl.classList.add("wrong");
       parentCard.querySelectorAll(".wc-option")[item.a].classList.add("correct");
+      existingLog.wrong += 1;
     }
+
+    churchState.wcSolverLogs[currentUser.id] = existingLog;
+
+    try {
+      await sbFetch("messages", "", "POST", [{
+        sender: "WC_LOG",
+        text: JSON.stringify(existingLog),
+        time: todayKey
+      }]);
+    } catch (_) {}
+
+    await pullFromCloud(false);
   }
 
   function getMemberAttendanceCount(memberId) {
@@ -3103,7 +3187,8 @@
       attendance: churchState.attendance,
       customQuestions: churchState.customQuestions,
       customReels: churchState.customReels,
-      customSlides: churchState.customSlides
+      customSlides: churchState.customSlides,
+      wcSolverLogs: churchState.wcSolverLogs
     };
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json;charset=utf-8;" });
     const a = document.createElement("a");
@@ -3188,7 +3273,7 @@
       const [membersRows, attRows, msgRows] = await Promise.all([
         sbFetch("members", "?order=points.desc"),
         sbFetch("attendance", ""),
-        sbFetch("messages", "?order=id.asc&limit=260")
+        sbFetch("messages", "?order=id.asc&limit=320")
       ]);
 
       churchState.members = membersRows.map(r => ({
@@ -3255,6 +3340,17 @@
         } catch (_) {}
       });
       churchState.customSlides = parsedSlides.reverse();
+
+      const solverLogsMap = {};
+      msgRows.filter(m => m.sender === "WC_LOG").forEach(m => {
+        try {
+          const obj = JSON.parse(m.text);
+          if (obj && obj.memberId) {
+            solverLogsMap[obj.memberId] = obj;
+          }
+        } catch (_) {}
+      });
+      churchState.wcSolverLogs = solverLogsMap;
 
       await ensureTodayChatQuestionPosted();
       generateDaily100QuestionsWithAI(false);
