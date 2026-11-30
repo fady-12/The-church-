@@ -614,9 +614,42 @@
     </div>
   </div>
 
-  <!-- 9. لوحة تحكم الخادم -->
+  <!-- 9. لوحة تحكم الخادم (بكلمة سر قابلة للتغيير) -->
   <div id="admin" class="section">
-    <div id="adminDashboard">
+    <div id="adminLockScreen" class="card">
+      <h2>🔐 تسجيل دخول الخادم</h2>
+      <p style="color:var(--muted); font-size:0.86rem; margin-top:0;">
+        أدخل كلمة سر الخادم للوصول إلى لوحة المتابعة والافتقاد وتغيير كلمة السر.
+      </p>
+      <div class="form-group">
+        <label>كلمة سر الخادم</label>
+        <input type="password" id="adminPasswordInput" placeholder="أدخل كلمة سر الخادم..." onkeydown="if(event.key==='Enter') unlockAdminPanel();" />
+      </div>
+      <button class="btn btn-primary" onclick="unlockAdminPanel()">🔓 فتح لوحة الخادم</button>
+      <div id="adminLoginError" style="margin-top:8px; font-weight:700; color:var(--danger);"></div>
+    </div>
+
+    <div id="adminDashboard" style="display:none;">
+      <!-- بطاقة تغيير كلمة سر الخادم -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🔑 إدارة وتغيير كلمة سر الخادم</h2>
+          <button class="btn btn-danger btn-sm" onclick="lockAdminPanel()">🔒 قفل لوحة الخادم</button>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>كلمة السر الجديدة</label>
+            <input type="password" id="newAdminPassInput" placeholder="اكتب كلمة السر الجديدة..." />
+          </div>
+          <div class="form-group">
+            <label>تأكيد كلمة السر الجديدة</label>
+            <input type="password" id="confirmAdminPassInput" placeholder="أعد كتابة كلمة السر الجديدة..." />
+          </div>
+        </div>
+        <button class="btn btn-gold" onclick="changeServantPassword()">💾 حفظ وتغيير كلمة سر الخادم</button>
+        <div id="changePassStatusMsg" style="margin-top:6px; font-weight:700; color:var(--success);"></div>
+      </div>
+
       <div class="card" id="servantFingerprintCard">
         <h2>👆 بصمة الخادم وتسجيل حضور الخدمة</h2>
         <p style="color:var(--muted); font-size:0.86rem; margin-top:0;">
@@ -631,7 +664,7 @@
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <span id="activeAdminBadge" class="badge badge-ok">🛡️ لوحة الخادم مفتوحة مباشرة (بدون كلمة سر)</span>
+          <span id="activeAdminBadge" class="badge badge-ok">🛡️ لوحة الخادم مفعّلة</span>
           <div class="form-group" style="margin:0; min-width:200px;">
             <input type="text" id="adminNameInput" placeholder="اسم الخادم (اختياري)" oninput="updateAdminLabel()" />
           </div>
@@ -821,6 +854,10 @@
   const SUPABASE_URL = "https://kdxmrxcymeuzoxxmccgg.supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable_N3YDAUjaKH5rjmTMbAdZPA_c3JHhOrH";
 
+  const DEFAULT_SERVANT_PASSWORD = localStorage.getItem("church_servant_pass_fallback") || "2026";
+  let servantPassword = DEFAULT_SERVANT_PASSWORD;
+  let isServantUnlocked = sessionStorage.getItem("church_servant_unlocked") === "1";
+
   let churchState = {
     members: [],
     attendance: {},
@@ -855,6 +892,87 @@
     currentAdminName = val;
     localStorage.setItem("church_admin_name", currentAdminName);
     document.getElementById("activeAdminBadge").textContent = `🛡️ الخادم الحالي: ${currentAdminName}`;
+  }
+
+  /* ==================== كلمة سر الخادم وتغييرها ==================== */
+  function syncAdminPanelVisibility() {
+    const lockEl = document.getElementById("adminLockScreen");
+    const dashEl = document.getElementById("adminDashboard");
+    if (!lockEl || !dashEl) return;
+
+    if (isServantUnlocked) {
+      lockEl.style.display = "none";
+      dashEl.style.display = "block";
+      updateAdminLabel();
+      renderServantFingerprints();
+      renderAdminTable();
+      renderAdminPrayers();
+      renderWorldCupQuestions();
+      renderAdminQuestionsManager();
+    } else {
+      lockEl.style.display = "block";
+      dashEl.style.display = "none";
+    }
+  }
+
+  function unlockAdminPanel() {
+    const inputEl = document.getElementById("adminPasswordInput");
+    const errEl = document.getElementById("adminLoginError");
+    const entered = (inputEl?.value || "").trim();
+
+    if (!entered) {
+      errEl.textContent = "برجاء إدخال كلمة سر الخادم.";
+      return;
+    }
+
+    if (entered === servantPassword) {
+      isServantUnlocked = true;
+      sessionStorage.setItem("church_servant_unlocked", "1");
+      if (inputEl) inputEl.value = "";
+      errEl.textContent = "";
+      syncAdminPanelVisibility();
+    } else {
+      errEl.textContent = "❌ كلمة سر الخادم غير صحيحة.";
+    }
+  }
+
+  function lockAdminPanel() {
+    isServantUnlocked = false;
+    sessionStorage.removeItem("church_servant_unlocked");
+    syncAdminPanelVisibility();
+  }
+
+  async function changeServantPassword() {
+    const newPass = document.getElementById("newAdminPassInput").value.trim();
+    const confirmPass = document.getElementById("confirmAdminPassInput").value.trim();
+    const msgEl = document.getElementById("changePassStatusMsg");
+
+    if (!newPass || newPass.length < 3) {
+      alert("برجاء إدخال كلمة سر جديدة لا تقل عن 3 أحرف/أرقام.");
+      return;
+    }
+    if (newPass !== confirmPass) {
+      alert("كلمة السر الجديدة وتأكيدها غير متطابقين.");
+      return;
+    }
+
+    try {
+      await sbFetch("messages", "?sender=eq.PASS_CONTROL", "DELETE");
+      await sbFetch("messages", "", "POST", [{
+        sender: "PASS_CONTROL",
+        text: newPass,
+        time: currentAdminName || "الخادم"
+      }]);
+      servantPassword = newPass;
+      localStorage.setItem("church_servant_pass_fallback", newPass);
+      document.getElementById("newAdminPassInput").value = "";
+      document.getElementById("confirmAdminPassInput").value = "";
+      msgEl.textContent = "✅ تم تغيير كلمة سر الخادم وحفظها في قاعدة البيانات بنجاح!";
+    } catch (err) {
+      servantPassword = newPass;
+      localStorage.setItem("church_servant_pass_fallback", newPass);
+      msgEl.textContent = "✅ تم تحديث كلمة السر محلياً (تعذر الحفظ السحابي: " + err.message + ")";
+    }
   }
 
   function aiSeededRandom(seed) {
@@ -2958,16 +3076,6 @@
     }).join("") || "<p>لا يوجد أعضاء مسجلون بعد.</p>";
   }
 
-  function showAdminDashboard() {
-    document.getElementById("adminDashboard").style.display = "block";
-    updateAdminLabel();
-    renderServantFingerprints();
-    renderAdminTable();
-    renderAdminPrayers();
-    renderWorldCupQuestions();
-    renderAdminQuestionsManager();
-  }
-
   async function changeMemberGroup(memberId, newGroup) {
     try {
       await sbFetch("members", `?id=eq.${encodeURIComponent(memberId)}`, "PATCH", { member_group: newGroup });
@@ -3228,6 +3336,12 @@
       churchState.attendance = attMap;
       churchState.messages = msgRows;
 
+      const passMsgs = msgRows.filter(m => m.sender === "PASS_CONTROL");
+      if (passMsgs.length > 0 && passMsgs[passMsgs.length - 1].text) {
+        servantPassword = passMsgs[passMsgs.length - 1].text;
+        localStorage.setItem("church_servant_pass_fallback", servantPassword);
+      }
+
       const controlMsgs = msgRows.filter(m => m.sender === "WC_CONTROL");
       churchState.wcOpen = controlMsgs.length > 0 ? controlMsgs[controlMsgs.length - 1].text === "OPEN" : false;
 
@@ -3294,16 +3408,10 @@
     renderWorldCup();
     renderLeaderboard();
     renderChat();
-    if (document.getElementById("adminDashboard").style.display === "block") {
-      renderServantFingerprints();
-      renderAdminTable();
-      renderAdminPrayers();
-      renderWorldCupQuestions();
-      renderAdminQuestionsManager();
-    }
+    syncAdminPanelVisibility();
   }
 
-  showAdminDashboard();
+  syncAdminPanelVisibility();
   generateDaily100QuestionsWithAI(false);
   pullFromCloud(false);
   setInterval(() => pullFromCloud(false), 6000);
