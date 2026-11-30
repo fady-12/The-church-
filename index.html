@@ -614,14 +614,30 @@
     </div>
   </div>
 
-  <!-- 9. لوحة تحكم الخادم (بدون بصمة + تغيير كلمة السر من الداخل) -->
+  <!-- 9. لوحة تحكم الخادم وقائمة الخدام (بدون بصمة + قفل بكلمة سر من قاعدة البيانات) -->
   <div id="admin" class="section">
-    <div id="adminDashboard">
+    <div id="adminPassGateScreen" class="card">
+      <h2>🔐 دخول لوحة الخادم وقائمة الخدام (بدون بصمة)</h2>
+      <p style="color:var(--muted); font-size:0.86rem; margin-top:0;">
+        أدخل كلمة السر المحفوظة في قاعدة البيانات لفتح قائمة الخدام ولوحة التحكم. (الافتراضية المبدئية: <strong>1234</strong>)
+      </p>
+      <div class="form-group">
+        <label>كلمة سر الخادم</label>
+        <input type="password" id="adminGatePassInput" placeholder="أدخل كلمة السر..." onkeydown="if(event.key==='Enter') unlockAdminWithPassword()" />
+      </div>
+      <button class="btn btn-primary" onclick="unlockAdminWithPassword()">🔓 فتح قائمة الخدام ولوحة التحكم</button>
+      <div id="adminGateErrorMsg" style="margin-top:8px; font-weight:700; color:var(--danger);"></div>
+    </div>
+
+    <div id="adminDashboard" style="display:none;">
       <!-- بطاقة تغيير كلمة سر الخادم من داخل اللوحة -->
       <div class="card">
-        <h2>🔑 تغيير كلمة سر الخادم من داخل اللوحة</h2>
-        <p style="color:var(--muted); font-size:0.84rem; margin-top:0;">
-          تحديث كلمة السر المحفوظة في قاعدة البيانات وفي المتصفح.
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🔑 تغيير كلمة سر الخادم من داخل اللوحة</h2>
+          <button class="btn btn-danger btn-sm" onclick="lockAdminDashboard()">🔒 قفل اللوحة الآن</button>
+        </div>
+        <p style="color:var(--muted); font-size:0.84rem; margin-top:8px;">
+          تحديث كلمة السر مباشرة في قاعدة البيانات (`Supabase`) لتصبح هي كلمة الدخول المعتمدة على جميع الأجهزة.
         </p>
         <div class="grid-2">
           <div class="form-group">
@@ -633,7 +649,7 @@
             <input type="password" id="confirmAdminPassInput" placeholder="أعد كتابة كلمة السر الجديدة..." />
           </div>
         </div>
-        <button class="btn btn-gold" onclick="changeServantPassword()">💾 حفظ وتغيير كلمة السر من الداخل</button>
+        <button class="btn btn-gold" onclick="changeServantPassword()">💾 حفظ وتغيير كلمة السر في قاعدة البيانات</button>
         <div id="changePassStatusMsg" style="margin-top:6px; font-weight:700; color:var(--success);"></div>
       </div>
 
@@ -840,8 +856,11 @@
     activeTopic: "ALL_100",
     geminiApiKey: "",
     customVerse: "",
-    announcement: ""
+    announcement: "",
+    servantPassword: localStorage.getItem("church_servant_pass_fallback") || "1234"
   };
+
+  let isAdminUnlocked = sessionStorage.getItem("church_admin_unlocked") === "1";
   let currentUser = JSON.parse(localStorage.getItem("church_current_user") || "null");
   let currentAdminName = localStorage.getItem("church_admin_name") || "خادم الكنيسة";
   const todayKey = new Date().toISOString().split("T")[0];
@@ -851,6 +870,47 @@
 
   if (localStorage.getItem("church_dark_mode") === "1") {
     document.body.classList.add("dark");
+  }
+
+  function renderAdminGateState() {
+    const gateEl = document.getElementById("adminPassGateScreen");
+    const dashEl = document.getElementById("adminDashboard");
+    if (!gateEl || !dashEl) return;
+    if (isAdminUnlocked) {
+      gateEl.style.display = "none";
+      dashEl.style.display = "block";
+    } else {
+      gateEl.style.display = "block";
+      dashEl.style.display = "none";
+    }
+  }
+
+  function unlockAdminWithPassword() {
+    const entered = document.getElementById("adminGatePassInput").value.trim();
+    const errEl = document.getElementById("adminGateErrorMsg");
+    const expectedPass = churchState.servantPassword || localStorage.getItem("church_servant_pass_fallback") || "1234";
+
+    if (!entered) {
+      errEl.textContent = "برجاء إدخال كلمة السر أولاً.";
+      return;
+    }
+
+    if (entered === expectedPass) {
+      isAdminUnlocked = true;
+      sessionStorage.setItem("church_admin_unlocked", "1");
+      document.getElementById("adminGatePassInput").value = "";
+      errEl.textContent = "";
+      renderAdminGateState();
+      renderAll();
+    } else {
+      errEl.textContent = "❌ كلمة السر غير صحيحة.";
+    }
+  }
+
+  function lockAdminDashboard() {
+    isAdminUnlocked = false;
+    sessionStorage.removeItem("church_admin_unlocked");
+    renderAdminGateState();
   }
 
   function toggleDarkMode() {
@@ -886,13 +946,16 @@
         text: newPass,
         time: currentAdminName || "الخادم"
       }]);
+      churchState.servantPassword = newPass;
       localStorage.setItem("church_servant_pass_fallback", newPass);
       document.getElementById("newAdminPassInput").value = "";
       document.getElementById("confirmAdminPassInput").value = "";
-      msgEl.textContent = "✅ تم تغيير كلمة السر من داخل اللوحة وحفظها في قاعدة البيانات!";
+      msgEl.textContent = "✅ تم تغيير كلمة السر وحفظها في قاعدة البيانات بنجاح!";
+      await pullFromCloud(false);
     } catch (err) {
+      churchState.servantPassword = newPass;
       localStorage.setItem("church_servant_pass_fallback", newPass);
-      msgEl.textContent = "✅ تم تحديث كلمة السر محلياً (تعذر الحفظ السحابي: " + err.message + ")";
+      msgEl.textContent = "⚠️ تم التحديث محلياً وتعذر الحفظ السحابي: " + err.message;
     }
   }
 
@@ -3165,6 +3228,12 @@
       churchState.attendance = attMap;
       churchState.messages = msgRows;
 
+      const passMsgs = msgRows.filter(m => m.sender === "PASS_CONTROL");
+      if (passMsgs.length > 0) {
+        churchState.servantPassword = passMsgs[passMsgs.length - 1].text;
+        localStorage.setItem("church_servant_pass_fallback", churchState.servantPassword);
+      }
+
       const controlMsgs = msgRows.filter(m => m.sender === "WC_CONTROL");
       churchState.wcOpen = controlMsgs.length > 0 ? controlMsgs[controlMsgs.length - 1].text === "OPEN" : false;
 
@@ -3231,6 +3300,7 @@
     renderWorldCup();
     renderLeaderboard();
     renderChat();
+    renderAdminGateState();
     updateAdminLabel();
     renderAdminTable();
     renderAdminPrayers();
