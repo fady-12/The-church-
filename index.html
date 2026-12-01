@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="r84XIlkn0rXdCZby-eZB_FANKx6DYwJOSHrX493YDJw" />
-  <meta name="description" content="منصة الكنيسة الرسولية الأولى بالعزية للمتابعة الروحية والحضور والغياب والمسابقة اليومية وكأس العالم والريلز والتفاسير والعروض التقديمية ومساعد ذكي." />
+  <meta name="description" content="منصة الكنيسة الرسولية الأولى بالعزية للمتابعة الروحية والحضور والغياب وصفحة 100 سؤال المستقلة وصفحة المسابقة المستقلة وكأس العالم والريلز والتفاسير والعروض التقديمية ومساعد ذكي." />
   <title>الكنيسة الرسولية الأولى بالعزية - بوابة الخدمة والأعضاء</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -70,11 +70,11 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px; border: 1px solid var(--border);
     }
     @media (min-width: 760px) {
-      .tabs { grid-template-columns: repeat(9, 1fr); }
+      .tabs { grid-template-columns: repeat(10, 1fr); }
     }
     .tab-btn {
       border: none; background: transparent; padding: 9px 4px; border-radius: 10px;
-      font-weight: 700; font-size: 0.72rem; color: var(--muted); cursor: pointer; transition: 0.2s;
+      font-weight: 700; font-size: 0.7rem; color: var(--muted); cursor: pointer; transition: 0.2s;
     }
     .tab-btn.active { background: var(--primary); color: #fff; }
 
@@ -237,7 +237,7 @@
 
 <header>
   <h1>✝️ الكنيسة الرسولية الأولى بالعزية</h1>
-  <p>منصة المتابعة الروحية • الحضور والغياب • قسم المسابقة المستقل • كأس العالم • ريلز • لوحة الخادم</p>
+  <p>منصة المتابعة الروحية • الحضور والغياب • ١٠٠ سؤال مستقل • المسابقة مستقلة • كأس العالم • ريلز • الخادم</p>
 </header>
 
 <div class="container">
@@ -252,6 +252,7 @@
     <button class="tab-btn active" onclick="switchTab('register', this)">👤 العضوية</button>
     <button class="tab-btn" onclick="switchTab('reels', this)">🎬 ريلز</button>
     <button class="tab-btn" onclick="switchTab('slides', this)">🖼️ صور وعروض (PPT)</button>
+    <button class="tab-btn" onclick="switchTab('quiz100', this)">💯 ١٠٠ سؤال</button>
     <button class="tab-btn" onclick="switchTab('quiz', this)">📖 المسابقة</button>
     <button class="tab-btn" onclick="switchTab('worldcup', this)">🌍 كأس العالم</button>
     <button class="tab-btn" onclick="switchTab('assistant', this)">🤖 مساعد ذكي</button>
@@ -431,17 +432,66 @@
     </div>
   </div>
 
-  <!-- 4. قسم المسابقة المستقل بذاته -->
-  <div id="quiz" class="section">
+  <!-- 4. صفحة ١٠٠ سؤال المستقلة بذاتها -->
+  <div id="quiz100" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">📖 قسم المسابقة المستقل (100 سؤال بمراحل صعوبة)</h2>
-        <span id="activeTopicBadge" class="badge badge-gold">100 سؤال • المرحلة 2: متوسط (+15 نقطة)</span>
+        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">💯 صفحة ١٠٠ سؤال المستقلة (بمراحل صعوبة)</h2>
+        <span id="q100StageBadge" class="badge badge-gold">١٠٠ سؤال • المرحلة 2: متوسط (+15 نقطة)</span>
       </div>
 
       <div class="grid-2" style="margin-top:10px; align-items:center;">
         <div>
-          <label>🎯 مرحلة صعوبة الأسئلة:</label>
+          <label>🎯 مرحلة صعوبة الـ ١٠٠ سؤال:</label>
+          <select id="q100DifficultySelect" onchange="changeQuiz100Difficulty()">
+            <option value="easy">المرحلة 1: سهل (+10 نقاط)</option>
+            <option value="medium" selected>المرحلة 2: متوسط (+15 نقطة)</option>
+            <option value="hard">المرحلة 3: صعب / تحدي (+25 نقطة)</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:18px;">
+          <button class="btn btn-gold btn-sm" onclick="advanceQuiz100DifficultyStage()">⬆️ المرحلة التالية</button>
+          <button class="btn btn-dark btn-sm" id="q100TimerToggleBtn" onclick="toggleQuiz100Timer()">⏱️ تشغيل مؤقت السرعة</button>
+          <span id="q100TimerBadge" class="badge badge-ok" style="display:none;">⏱️ 20 ث</span>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin:10px 0; font-weight:700;">
+        <span id="q100Progress">السؤال 1 من 100</span>
+        <span id="q100CompletedToday">مُجاب اليوم: 0</span>
+        <span id="q100Accuracy">الدقة: 0%</span>
+        <span id="q100Score">مجموع نقاطك: 0</span>
+      </div>
+
+      <h3 id="q100QuestionText" style="font-size:1.05rem;">جاري تحميل أسئلة الـ 100 سؤال...</h3>
+      <div id="q100OptionsContainer"></div>
+      <div id="q100FeedbackBox" style="margin-top:8px; font-weight:700;"></div>
+
+      <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+        <button class="btn btn-dark btn-sm" style="flex:1;" onclick="prevQuiz100Question()">⬅️ السؤال السابق</button>
+        <button class="btn btn-primary btn-sm" style="flex:1;" onclick="nextQuiz100Question()">السؤال التالي ➡️</button>
+        <button class="btn btn-success btn-sm" onclick="replaceQuiz100QuestionCompletely()">🔄 غيّر السؤال بسؤال جديد خالص</button>
+        <button class="btn btn-gold btn-sm" onclick="useQuiz100SmartHint()">💡 تلميح ذكي (-2 نقطة)</button>
+        <button class="btn btn-primary btn-sm" onclick="generateDaily100QuestionsWithAI(true)">✨ توليد ١٠٠ سؤال اليوم بالـ AI</button>
+        <button class="btn btn-dark btn-sm" onclick="toggleQuiz100MistakesReview()">📝 مراجعة أخطائي (<span id="q100MistakesCountBadge">0</span>)</button>
+        <button class="btn btn-danger btn-sm" onclick="resetQuiz100Progress()">🔄 إعادة الـ ١٠٠ سؤال</button>
+      </div>
+
+      <div id="q100MistakesReviewBox" style="display:none; margin-top:14px; border-top:1px solid var(--border); padding-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- 5. قسم المسابقة المستقل بذاته -->
+  <div id="quiz" class="section">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">📖 قسم المسابقة المستقل</h2>
+        <span id="activeTopicBadge" class="badge badge-gold">المسابقة • المرحلة 2: متوسط (+15 نقطة)</span>
+      </div>
+
+      <div class="grid-2" style="margin-top:10px; align-items:center;">
+        <div>
+          <label>🎯 مرحلة صعوبة المسابقة:</label>
           <select id="quizDifficultySelect" onchange="changeQuizDifficulty()">
             <option value="easy">المرحلة 1: سهل (+10 نقاط)</option>
             <option value="medium" selected>المرحلة 2: متوسط (+15 نقطة)</option>
@@ -456,13 +506,13 @@
       </div>
 
       <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin:10px 0; font-weight:700;">
-        <span id="qProgress">السؤال 1 من 100</span>
+        <span id="qProgress">السؤال 1 من 1</span>
         <span id="qCompletedToday">مُجاب اليوم: 0</span>
         <span id="qAccuracy">الدقة: 0%</span>
         <span id="qScore">مجموع نقاطك: 0</span>
       </div>
 
-      <h3 id="questionText" style="font-size:1.05rem;">جاري تحميل أسئلة اليوم...</h3>
+      <h3 id="questionText" style="font-size:1.05rem;">جاري تحميل أسئلة المسابقة...</h3>
       <div id="optionsContainer"></div>
       <div id="quizFeedbackBox" style="margin-top:8px; font-weight:700;"></div>
 
@@ -471,7 +521,6 @@
         <button class="btn btn-primary btn-sm" style="flex:1;" onclick="nextQuestion()">السؤال التالي ➡️</button>
         <button class="btn btn-success btn-sm" onclick="replaceCurrentQuestionCompletely()">🔄 غيّر السؤال بسؤال جديد خالص</button>
         <button class="btn btn-gold btn-sm" onclick="useSmartHint()">💡 تلميح ذكي (-2 نقطة)</button>
-        <button class="btn btn-primary btn-sm" onclick="generateDaily100QuestionsWithAI(true)">✨ توليد أسئلة اليوم بالـ AI</button>
         <button class="btn btn-dark btn-sm" onclick="toggleMistakesReview()">📝 مراجعة أخطائي (<span id="mistakesCountBadge">0</span>)</button>
         <button class="btn btn-danger btn-sm" onclick="resetTodayQuizProgress()">🔄 إعادة الجولة</button>
       </div>
@@ -488,7 +537,7 @@
     </div>
   </div>
 
-  <!-- 5. كأس العالم للكنيسة -->
+  <!-- 6. كأس العالم للكنيسة -->
   <div id="worldcup" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -553,7 +602,7 @@
     </div>
   </div>
 
-  <!-- 6. المساعد الذكي الشامل -->
+  <!-- 7. المساعد الذكي الشامل -->
   <div id="assistant" class="section">
     <div class="card">
       <h2>🤖 المساعد الذكي (اسأل في أي سؤال أو موضوع)</h2>
@@ -580,7 +629,7 @@
     </div>
   </div>
 
-  <!-- 7. المتصدرين -->
+  <!-- 8. المتصدرين -->
   <div id="leaderboard" class="section">
     <div class="card">
       <h2>🏆 لوحة المتصدرين</h2>
@@ -589,7 +638,7 @@
     </div>
   </div>
 
-  <!-- 8. الدردشة وطلبات الصلاة -->
+  <!-- 9. الدردشة وطلبات الصلاة -->
   <div id="chat" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
@@ -626,7 +675,7 @@
     </div>
   </div>
 
-  <!-- 9. لوحة تحكم الخادم وقائمة الخدام (بدون بصمة + قفل بكلمة سر من قاعدة البيانات) -->
+  <!-- 10. لوحة تحكم الخادم وقائمة الخدام (بدون بصمة + قفل بكلمة سر من قاعدة البيانات) -->
   <div id="admin" class="section">
     <div id="adminPassGateScreen" class="card">
       <h2>🔐 دخول لوحة الخادم وقائمة الخدام (بدون بصمة)</h2>
@@ -721,9 +770,9 @@
       <div class="card">
         <h2>📚 تحديد وإضافة أسئلة يدوياً على درس أو موضوع أو كأس العالم</h2>
         <div class="form-group">
-          <label>تحديد درس / موضوع للمسابقة الحالية:</label>
+          <label>تحديد درس / موضوع لصفحة المسابقة الحالية:</label>
           <select id="selectedLessonFilter" onchange="applyLessonFilter(this.value)">
-            <option value="ALL_100">الوضع الافتراضي (100 سؤال بمراحل صعوبة)</option>
+            <option value="ALL_CUSTOM">كل أسئلة الدروس المضافة (المسابقة)</option>
           </select>
         </div>
 
@@ -892,7 +941,7 @@
     customReels: [],
     customSlides: [],
     wcSolverLogs: {},
-    activeTopic: "ALL_100",
+    activeTopic: "ALL_CUSTOM",
     geminiApiKey: "",
     customVerse: "",
     announcement: "",
@@ -1415,17 +1464,28 @@
     }
   }
 
-  /* ==================== المسابقة اليومية 100 سؤال ومراحل الصعوبة ==================== */
+  /* ==================== صفحة ١٠٠ سؤال المستقلة + قسم المسابقة المستقل ==================== */
   let savedProgress = JSON.parse(localStorage.getItem("church_quiz_progress_" + todayKey) || '{"idx":0,"answered":[],"correctCount":0,"bonusAwarded":false,"mistakes":[]}');
   if (!Array.isArray(savedProgress.answered)) savedProgress.answered = [];
   if (!Array.isArray(savedProgress.mistakes)) savedProgress.mistakes = [];
   if (typeof savedProgress.correctCount !== "number") savedProgress.correctCount = 0;
+
+  let saved100Progress = JSON.parse(localStorage.getItem("church_quiz100_progress_" + todayKey) || '{"idx":0,"answered":[],"correctCount":0,"bonusAwarded":false,"mistakes":[]}');
+  if (!Array.isArray(saved100Progress.answered)) saved100Progress.answered = [];
+  if (!Array.isArray(saved100Progress.mistakes)) saved100Progress.mistakes = [];
+  if (typeof saved100Progress.correctCount !== "number") saved100Progress.correctCount = 0;
+
   let currentQuestionIdx = savedProgress.idx || 0;
+  let current100QuestionIdx = saved100Progress.idx || 0;
   let dailyQuestions = [];
 
   let quizTimerEnabled = false;
   let quizTimeLeft = 20;
   let quizTimerInterval = null;
+
+  let quiz100TimerEnabled = false;
+  let quiz100TimeLeft = 20;
+  let quiz100TimerInterval = null;
 
   let wcAnsweredMap = JSON.parse(localStorage.getItem("church_wc_answered_map_" + todayKey) || "{}");
   let wcCurrentPageIdx = 0;
@@ -1462,6 +1522,10 @@
     return localStorage.getItem("church_quiz_stage_" + todayKey) || document.getElementById("quizDifficultySelect")?.value || "medium";
   }
 
+  function getSavedOrSelected100Stage() {
+    return localStorage.getItem("church_quiz100_stage_" + todayKey) || document.getElementById("q100DifficultySelect")?.value || "medium";
+  }
+
   function changeQuizDifficulty() {
     const selectEl = document.getElementById("quizDifficultySelect");
     const stageKey = selectEl?.value || "medium";
@@ -1481,6 +1545,27 @@
     currentQuestionIdx = 0;
     document.getElementById("quizFeedbackBox").textContent = `⬆️ تم الانتقال إلى ${DIFFICULTY_STAGE_META[nextStage].label}!`;
     renderQuiz();
+  }
+
+  function changeQuiz100Difficulty() {
+    const selectEl = document.getElementById("q100DifficultySelect");
+    const stageKey = selectEl?.value || "medium";
+    localStorage.setItem("church_quiz100_stage_" + todayKey, stageKey);
+    current100QuestionIdx = 0;
+    document.getElementById("q100FeedbackBox").textContent = "";
+    renderQuiz100();
+  }
+
+  function advanceQuiz100DifficultyStage() {
+    const selectEl = document.getElementById("q100DifficultySelect");
+    const currentStage = selectEl?.value || getSavedOrSelected100Stage();
+    const idx = DIFFICULTY_STAGES_ORDER.indexOf(currentStage);
+    const nextStage = DIFFICULTY_STAGES_ORDER[(idx + 1) % DIFFICULTY_STAGES_ORDER.length];
+    if (selectEl) selectEl.value = nextStage;
+    localStorage.setItem("church_quiz100_stage_" + todayKey, nextStage);
+    current100QuestionIdx = 0;
+    document.getElementById("q100FeedbackBox").textContent = `⬆️ تم الانتقال إلى ${DIFFICULTY_STAGE_META[nextStage].label}!`;
+    renderQuiz100();
   }
 
   const CHRISTMAS_7_QUESTIONS = [
@@ -1681,7 +1766,7 @@
           const parsedCached = JSON.parse(cached);
           if (Array.isArray(parsedCached) && parsedCached.length > 0) {
             dailyQuestions = parsedCached;
-            renderQuiz();
+            renderQuiz100();
             return;
           }
         } catch (_) {}
@@ -1729,105 +1814,230 @@
 
     dailyQuestions = collected;
     localStorage.setItem(cacheKey, JSON.stringify(dailyQuestions));
-    renderQuiz();
+    renderQuiz100();
   }
 
-  function replaceCurrentQuestionCompletely() {
-    const pool = getActiveQuizPool();
-    if (!pool.length) return;
+  function getQuiz100Pool() {
+    const savedStage = getSavedOrSelected100Stage();
+    return getQuestionsForSelectedStage(dailyQuestions, savedStage);
+  }
 
-    const currentItem = pool[currentQuestionIdx];
+  function renderQuiz100() {
+    if (!dailyQuestions.length) {
+      generateDaily100QuestionsWithAI(false);
+      return;
+    }
+
+    const savedStage = getSavedOrSelected100Stage();
+    const stageSelect = document.getElementById("q100DifficultySelect");
+    if (stageSelect && stageSelect.value !== savedStage) stageSelect.value = savedStage;
+    const stageMeta = DIFFICULTY_STAGE_META[savedStage] || DIFFICULTY_STAGE_META.medium;
+
+    const pool = getQuiz100Pool();
+    if (current100QuestionIdx >= pool.length) current100QuestionIdx = 0;
+    const qObj = pool[current100QuestionIdx];
+
+    const badge = document.getElementById("q100StageBadge");
+    if (badge) badge.textContent = `١٠٠ سؤال • ${stageMeta.badgeText}`;
+
+    const totalAns = saved100Progress.answered.length;
+    const acc = totalAns > 0 ? Math.round((saved100Progress.correctCount / totalAns) * 100) : 0;
+
+    document.getElementById("q100Progress").textContent = `السؤال ${current100QuestionIdx + 1} من ${pool.length}`;
+    document.getElementById("q100CompletedToday").textContent = `مُجاب اليوم: ${totalAns}`;
+    document.getElementById("q100Accuracy").textContent = `الدقة: ${acc}%`;
+    const mistakesBadge = document.getElementById("q100MistakesCountBadge");
+    if (mistakesBadge) mistakesBadge.textContent = String(saved100Progress.mistakes.length);
+
+    const userPoints = currentUser ? (churchState.members.find(m => m.id === currentUser.id)?.points || 0) : 0;
+    document.getElementById("q100Score").textContent = `مجموع نقاطك: ${userPoints}`;
+    document.getElementById("q100QuestionText").textContent = qObj.q;
+
+    const alreadyAnswered = saved100Progress.answered.includes(qObj.id || current100QuestionIdx);
+    const container = document.getElementById("q100OptionsContainer");
+    container.innerHTML = "";
+    qObj.opts.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "quiz-option";
+      btn.textContent = opt;
+      if (alreadyAnswered) {
+        btn.disabled = true;
+        if (idx === qObj.a) btn.classList.add("correct");
+      } else {
+        btn.onclick = () => handleQuiz100Answer(idx, btn, qObj);
+      }
+      container.appendChild(btn);
+    });
+  }
+
+  async function handleQuiz100Answer(selectedIdx, btn, qObj) {
+    if (!currentUser) {
+      alert("سجّل اسمك أولاً في تبويب (العضوية) لاحتساب نقاطك في قاعدة البيانات!");
+      return;
+    }
+    const pool = getQuiz100Pool();
+    document.querySelectorAll("#q100OptionsContainer .quiz-option").forEach(b => b.disabled = true);
+
+    const ansKey = qObj.id || current100QuestionIdx;
+    if (!saved100Progress.answered.includes(ansKey)) {
+      saved100Progress.answered.push(ansKey);
+    }
+
+    const stageKey = getSavedOrSelected100Stage();
+    const stageMeta = DIFFICULTY_STAGE_META[stageKey] || DIFFICULTY_STAGE_META.medium;
+    const speedBonus = (quiz100TimerEnabled && quiz100TimeLeft > 10) ? 5 : 0;
+    const member = churchState.members.find(m => m.id === currentUser.id);
+    const fb = document.getElementById("q100FeedbackBox");
+    let addedPoints = 0;
+
+    if (selectedIdx === qObj.a) {
+      btn.classList.add("correct");
+      saved100Progress.correctCount++;
+      addedPoints += stageMeta.points + speedBonus;
+      fb.style.color = "var(--success)";
+      fb.textContent = `✅ إجابة صحيحة (+${addedPoints} نقطة في ${stageMeta.label})!`;
+    } else {
+      btn.classList.add("wrong");
+      document.querySelectorAll("#q100OptionsContainer .quiz-option")[qObj.a].classList.add("correct");
+      fb.style.color = "var(--danger)";
+      fb.textContent = `❌ إجابة غير صحيحة — الصحيح هو: ${qObj.opts[qObj.a]}`;
+      saved100Progress.mistakes.push({
+        q: qObj.q,
+        chosen: qObj.opts[selectedIdx] || "",
+        correct: qObj.opts[qObj.a] || ""
+      });
+    }
+
+    if (saved100Progress.answered.length >= 100 && !saved100Progress.bonusAwarded) {
+      saved100Progress.bonusAwarded = true;
+      addedPoints += 50;
+      alert("🎉 مبروك! أنهيت ١٠٠ سؤال اليوم وحصلت على مكافأة +50 نقطة وشارة بطل الـ ١٠٠ سؤال!");
+    }
+
+    if (member && addedPoints > 0) {
+      member.points = (member.points || 0) + addedPoints;
+      try {
+        await sbFetch("members", `?id=eq.${encodeURIComponent(member.id)}`, "PATCH", { points: member.points });
+      } catch (e) {
+        alert("لم تُحفظ النقاط في قاعدة البيانات: " + e.message);
+      }
+    }
+
+    setTimeout(async () => {
+      current100QuestionIdx = (current100QuestionIdx + 1) % pool.length;
+      saved100Progress.idx = current100QuestionIdx;
+      localStorage.setItem("church_quiz100_progress_" + todayKey, JSON.stringify(saved100Progress));
+      fb.textContent = "";
+      startQuiz100Countdown();
+      await pullFromCloud(false);
+    }, 800);
+  }
+
+  function nextQuiz100Question() {
+    const pool = getQuiz100Pool();
+    if (!pool.length) return;
+    current100QuestionIdx = (current100QuestionIdx + 1) % pool.length;
+    saved100Progress.idx = current100QuestionIdx;
+    localStorage.setItem("church_quiz100_progress_" + todayKey, JSON.stringify(saved100Progress));
+    document.getElementById("q100FeedbackBox").textContent = "";
+    startQuiz100Countdown();
+    renderQuiz100();
+  }
+
+  function prevQuiz100Question() {
+    const pool = getQuiz100Pool();
+    if (!pool.length) return;
+    current100QuestionIdx = (current100QuestionIdx - 1 + pool.length) % pool.length;
+    saved100Progress.idx = current100QuestionIdx;
+    localStorage.setItem("church_quiz100_progress_" + todayKey, JSON.stringify(saved100Progress));
+    document.getElementById("q100FeedbackBox").textContent = "";
+    startQuiz100Countdown();
+    renderQuiz100();
+  }
+
+  function replaceQuiz100QuestionCompletely() {
+    const pool = getQuiz100Pool();
+    if (!pool.length) return;
+    const currentItem = pool[current100QuestionIdx];
     const currentCleanText = (currentItem?.q || "").replace(/^\([^)]+\)\s*/, "");
     const basePool = [...BIBLE_120_BANK, ...EXTRA_BIBLE_80_BANK, ...FULL_QUESTION_REWRITE_BANK].filter(x => x.q !== currentCleanText);
     const chosen = basePool[Math.floor(Math.random() * basePool.length)] || BIBLE_120_BANK[0];
     const shuffled = shuffleQuestionOptionsDeterministic(chosen, Date.now());
-
-    pool[currentQuestionIdx] = {
+    pool[current100QuestionIdx] = {
       ...currentItem,
-      id: `replaced_${Date.now()}_${currentQuestionIdx}`,
-      q: `(سؤال جديد بالكامل #${currentQuestionIdx + 1}) ${shuffled.q}`,
+      id: `replaced100_${Date.now()}_${current100QuestionIdx}`,
+      q: `(سؤال جديد بالكامل #${current100QuestionIdx + 1}) ${shuffled.q}`,
       opts: shuffled.opts,
       a: shuffled.a
     };
-
-    document.getElementById("quizFeedbackBox").textContent = "🔄 تم استبدال السؤال بسؤال جديد بالكامل!";
-    renderQuiz();
+    document.getElementById("q100FeedbackBox").textContent = "🔄 تم استبدال السؤال بسؤال جديد بالكامل!";
+    renderQuiz100();
   }
 
-  function toggleQuizTimer() {
-    quizTimerEnabled = !quizTimerEnabled;
-    const btn = document.getElementById("quizTimerToggleBtn");
-    const badge = document.getElementById("quizTimerBadge");
-    if (quizTimerEnabled) {
+  function toggleQuiz100Timer() {
+    quiz100TimerEnabled = !quiz100TimerEnabled;
+    const btn = document.getElementById("q100TimerToggleBtn");
+    const badge = document.getElementById("q100TimerBadge");
+    if (quiz100TimerEnabled) {
       btn.textContent = "⏹️ إيقاف مؤقت السرعة";
       badge.style.display = "inline-block";
-      startQuestionCountdown();
+      startQuiz100Countdown();
     } else {
       btn.textContent = "⏱️ تشغيل مؤقت السرعة";
       badge.style.display = "none";
-      if (quizTimerInterval) clearInterval(quizTimerInterval);
+      if (quiz100TimerInterval) clearInterval(quiz100TimerInterval);
     }
   }
 
-  function startQuestionCountdown() {
-    if (quizTimerInterval) clearInterval(quizTimerInterval);
-    if (!quizTimerEnabled) return;
-    quizTimeLeft = 20;
-    const badge = document.getElementById("quizTimerBadge");
-    badge.textContent = `⏱️ ${quizTimeLeft} ث`;
-    quizTimerInterval = setInterval(() => {
-      quizTimeLeft--;
-      badge.textContent = `⏱️ ${Math.max(0, quizTimeLeft)} ث`;
-      if (quizTimeLeft <= 0) {
-        clearInterval(quizTimerInterval);
-      }
+  function startQuiz100Countdown() {
+    if (quiz100TimerInterval) clearInterval(quiz100TimerInterval);
+    if (!quiz100TimerEnabled) return;
+    quiz100TimeLeft = 20;
+    const badge = document.getElementById("q100TimerBadge");
+    badge.textContent = `⏱️ ${quiz100TimeLeft} ث`;
+    quiz100TimerInterval = setInterval(() => {
+      quiz100TimeLeft--;
+      badge.textContent = `⏱️ ${Math.max(0, quiz100TimeLeft)} ث`;
+      if (quiz100TimeLeft <= 0) clearInterval(quiz100TimerInterval);
     }, 1000);
   }
 
-  async function useSmartHint() {
-    const pool = getActiveQuizPool();
-    const qObj = pool[currentQuestionIdx];
+  async function useQuiz100SmartHint() {
+    const pool = getQuiz100Pool();
+    const qObj = pool[current100QuestionIdx];
     if (!qObj) return;
-
-    const optionBtns = [...document.querySelectorAll(".quiz-option")];
-    const wrongIndices = optionBtns
-      .map((btn, idx) => ({ btn, idx }))
-      .filter(x => x.idx !== qObj.a && !x.btn.disabled);
-
+    const optionBtns = [...document.querySelectorAll("#q100OptionsContainer .quiz-option")];
+    const wrongIndices = optionBtns.map((btn, idx) => ({ btn, idx })).filter(x => x.idx !== qObj.a && !x.btn.disabled);
     if (wrongIndices.length <= 1) {
       alert("تم استبعاد الاختيارات الخاطئة بالفعل لهذا السؤال.");
       return;
     }
-
     const toHide = wrongIndices[Math.floor(Math.random() * wrongIndices.length)];
     toHide.btn.disabled = true;
     toHide.btn.style.opacity = "0.4";
-    document.getElementById("quizFeedbackBox").textContent = "💡 تلميح ذكي: تم استبعاد إحدى الإجابات غير الصحيحة!";
-
+    document.getElementById("q100FeedbackBox").textContent = "💡 تلميح ذكي: تم استبعاد إحدى الإجابات غير الصحيحة!";
     if (currentUser) {
       const member = churchState.members.find(m => m.id === currentUser.id);
       if (member && (member.points || 0) >= 2) {
         member.points -= 2;
-        try {
-          await sbFetch("members", `?id=eq.${encodeURIComponent(member.id)}`, "PATCH", { points: member.points });
-        } catch (_) {}
+        try { await sbFetch("members", `?id=eq.${encodeURIComponent(member.id)}`, "PATCH", { points: member.points }); } catch (_) {}
       }
     }
   }
 
-  function toggleMistakesReview() {
-    const box = document.getElementById("mistakesReviewBox");
+  function toggleQuiz100MistakesReview() {
+    const box = document.getElementById("q100MistakesReviewBox");
     if (!box) return;
     if (box.style.display === "block") {
       box.style.display = "none";
       return;
     }
     box.style.display = "block";
-    if (!savedProgress.mistakes.length) {
-      box.innerHTML = "<p style='color:var(--muted);'>رائع! لا توجد أخطاء مسجلة في جولة اليوم.</p>";
+    if (!saved100Progress.mistakes.length) {
+      box.innerHTML = "<p style='color:var(--muted);'>رائع! لا توجد أخطاء مسجلة في الـ 100 سؤال اليوم.</p>";
       return;
     }
-    box.innerHTML = `<h4>📝 مراجعة الأسئلة التي أخطأت فيها اليوم:</h4>` + savedProgress.mistakes.map((m, i) => `
+    box.innerHTML = `<h4>📝 مراجعة أخطائك في الـ ١٠٠ سؤال:</h4>` + saved100Progress.mistakes.map((m, i) => `
       <div class="prayer-item">
         <div>
           <strong>${i + 1}. ${m.q}</strong>
@@ -1836,6 +2046,15 @@
         </div>
       </div>
     `).join("");
+  }
+
+  function resetQuiz100Progress() {
+    if (!confirm("إعادة ضبط تقدم صفحة الـ ١٠٠ سؤال لليوم؟")) return;
+    saved100Progress = { idx: 0, answered: [], correctCount: 0, bonusAwarded: false, mistakes: [] };
+    current100QuestionIdx = 0;
+    localStorage.setItem("church_quiz100_progress_" + todayKey, JSON.stringify(saved100Progress));
+    document.getElementById("q100FeedbackBox").textContent = "";
+    renderQuiz100();
   }
 
   /* ==================== الدردشة (Meet All) ==================== */
@@ -2081,17 +2300,16 @@
 
   function getActiveQuizPool() {
     const lessonQuestions = churchState.customQuestions.filter(q => q.target === "LESSON");
-    if (churchState.activeTopic && churchState.activeTopic !== "ALL_100") {
+    if (churchState.activeTopic && churchState.activeTopic !== "ALL_CUSTOM") {
       const filtered = lessonQuestions.filter(q => q.topic === churchState.activeTopic);
       if (filtered.length > 0) {
         return filtered.map((q, idx) => ({ ...q, q: `[${q.topic} #${idx + 1}] ${q.q}` }));
       }
     }
-    if (lessonQuestions.length > 0 && churchState.activeTopic === "ALL_CUSTOM") {
+    if (lessonQuestions.length > 0) {
       return lessonQuestions.map((q, idx) => ({ ...q, q: `[${q.topic} #${idx + 1}] ${q.q}` }));
     }
-    const savedStage = getSavedOrSelectedStage();
-    return getQuestionsForSelectedStage(dailyQuestions, savedStage);
+    return CHRISTMAS_7_QUESTIONS.map((q, idx) => ({ ...q, id: `quiz_xmas_${idx + 1}`, q: `[مسابقة الميلاد #${idx + 1}] ${q.q}` }));
   }
 
   function nextQuestion() {
@@ -2126,11 +2344,6 @@
   }
 
   function renderQuiz() {
-    if (!dailyQuestions.length) {
-      generateDaily100QuestionsWithAI(false);
-      return;
-    }
-
     const savedStage = getSavedOrSelectedStage();
     const stageSelect = document.getElementById("quizDifficultySelect");
     if (stageSelect && stageSelect.value !== savedStage) stageSelect.value = savedStage;
@@ -2141,10 +2354,10 @@
     const qObj = pool[currentQuestionIdx];
 
     const badge = document.getElementById("activeTopicBadge");
-    if (churchState.activeTopic && churchState.activeTopic !== "ALL_100") {
-      badge.textContent = churchState.activeTopic === "ALL_CUSTOM" ? "الوضع: أسئلة الدروس المضافة" : `الدرس: ${churchState.activeTopic}`;
+    if (churchState.activeTopic && churchState.activeTopic !== "ALL_CUSTOM") {
+      badge.textContent = `درس المسابقة: ${churchState.activeTopic}`;
     } else {
-      badge.textContent = `100 سؤال • ${stageMeta.badgeText}`;
+      badge.textContent = `المسابقة • ${stageMeta.badgeText}`;
     }
 
     const totalAns = savedProgress.answered.length;
@@ -2183,7 +2396,7 @@
       return;
     }
     const pool = getActiveQuizPool();
-    document.querySelectorAll(".quiz-option").forEach(b => b.disabled = true);
+    document.querySelectorAll("#optionsContainer .quiz-option").forEach(b => b.disabled = true);
 
     const ansKey = qObj.id || currentQuestionIdx;
     if (!savedProgress.answered.includes(ansKey)) {
@@ -2207,7 +2420,7 @@
       fb.textContent = `✅ إجابة صحيحة (+${addedPoints} نقطة في ${stageMeta.label})!`;
     } else {
       btn.classList.add("wrong");
-      document.querySelectorAll(".quiz-option")[qObj.a].classList.add("correct");
+      document.querySelectorAll("#optionsContainer .quiz-option")[qObj.a].classList.add("correct");
       fb.style.color = "var(--danger)";
       fb.textContent = `❌ إجابة غير صحيحة — الصحيح هو: ${qObj.opts[qObj.a]}`;
       savedProgress.mistakes.push({
@@ -2215,12 +2428,6 @@
         chosen: qObj.opts[selectedIdx] || "",
         correct: qObj.opts[qObj.a] || ""
       });
-    }
-
-    if (churchState.activeTopic === "ALL_100" && savedProgress.answered.length >= 100 && !savedProgress.bonusAwarded) {
-      savedProgress.bonusAwarded = true;
-      addedPoints += 50;
-      alert("🎉 مبروك! أنهيت 100 سؤال اليوم وحصلت على مكافأة +50 نقطة وشارة بطل اليوم!");
     }
 
     if (member && addedPoints > 0) {
@@ -2527,15 +2734,12 @@
     if (!selectEl || !listEl) return;
 
     const lessonTopics = [...new Set(churchState.customQuestions.filter(q => q.target === "LESSON").map(q => q.topic))];
-    let optionsHtml = `<option value="ALL_100">الوضع الافتراضي (100 سؤال بمراحل صعوبة)</option>`;
-    if (churchState.customQuestions.some(q => q.target === "LESSON")) {
-      optionsHtml += `<option value="ALL_CUSTOM">كل أسئلة الدروس المضافة</option>`;
-    }
+    let optionsHtml = `<option value="ALL_CUSTOM">كل أسئلة الدروس المضافة (المسابقة)</option>`;
     lessonTopics.forEach(t => {
       optionsHtml += `<option value="${t.replace(/"/g, "&quot;")}">درس / موضوع: ${t}</option>`;
     });
     selectEl.innerHTML = optionsHtml;
-    selectEl.value = churchState.activeTopic || "ALL_100";
+    selectEl.value = churchState.activeTopic && churchState.activeTopic !== "ALL_100" ? churchState.activeTopic : "ALL_CUSTOM";
 
     if (!churchState.customQuestions.length) {
       listEl.innerHTML = "<p style='color:var(--muted); font-size:0.85rem;'>لا توجد أسئلة مضافة بعد.</p>";
@@ -2901,7 +3105,7 @@
     if (streak >= 2) badges.push(`<span class="badge badge-gold">🔥 سلسلة حضور متواصلة (${streak})</span>`);
     if ((memberObj?.points || 0) >= 100) badges.push(`<span class="badge badge-gold">⭐ نجم المسابقة</span>`);
     if ((memberObj?.points || 0) >= 250) badges.push(`<span class="badge badge-ok">💎 صديق الكنيسة</span>`);
-    if (savedProgress.bonusAwarded) badges.push(`<span class="badge badge-ok">🏆 بطل الـ 100 سؤال</span>`);
+    if (saved100Progress.bonusAwarded) badges.push(`<span class="badge badge-ok">🏆 بطل الـ ١٠٠ سؤال</span>`);
     document.getElementById("memberBadgesArea").innerHTML = badges.join(" ");
 
     const allDates = Object.keys(churchState.attendance).sort().reverse();
@@ -2914,7 +3118,7 @@
     `;
 
     if (actLog) {
-      actLog.textContent = `📌 ملخص النشاط: أجبت على ${savedProgress.answered.length} سؤال اليوم (${savedProgress.correctCount} إجابة صحيحة) • تاريخ الانضمام: ${memberObj?.joinedAt || todayKey}`;
+      actLog.textContent = `📌 ملخص النشاط: أجبت على ${saved100Progress.answered.length} في الـ ١٠٠ سؤال و ${savedProgress.answered.length} في المسابقة • تاريخ الانضمام: ${memberObj?.joinedAt || todayKey}`;
     }
 
     document.getElementById("memberAttDates").innerHTML = myPresentDates.map(d =>
@@ -3389,6 +3593,7 @@
     renderMemberProfileExtras();
     renderReelsSection();
     renderSlidesSection();
+    renderQuiz100();
     renderQuiz();
     renderWorldCup();
     renderLeaderboard();
