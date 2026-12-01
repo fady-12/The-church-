@@ -237,7 +237,7 @@
 
 <header>
   <h1>✝️ الكنيسة الرسولية الأولى بالعزية</h1>
-  <p>منصة المتابعة الروحية • الحضور والغياب • 100 سؤال بمراحل صعوبة • كأس العالم • ريلز • لوحة الخادم</p>
+  <p>منصة المتابعة الروحية • الحضور والغياب • قسم المسابقة المستقل • كأس العالم • ريلز • لوحة الخادم</p>
 </header>
 
 <div class="container">
@@ -252,7 +252,7 @@
     <button class="tab-btn active" onclick="switchTab('register', this)">👤 العضوية</button>
     <button class="tab-btn" onclick="switchTab('reels', this)">🎬 ريلز</button>
     <button class="tab-btn" onclick="switchTab('slides', this)">🖼️ صور وعروض (PPT)</button>
-    <button class="tab-btn" onclick="switchTab('quiz', this)">📖 100 سؤال</button>
+    <button class="tab-btn" onclick="switchTab('quiz', this)">📖 المسابقة</button>
     <button class="tab-btn" onclick="switchTab('worldcup', this)">🌍 كأس العالم</button>
     <button class="tab-btn" onclick="switchTab('assistant', this)">🤖 مساعد ذكي</button>
     <button class="tab-btn" onclick="switchTab('leaderboard', this)">🏆 المتصدرين</button>
@@ -431,11 +431,11 @@
     </div>
   </div>
 
-  <!-- 4. المسابقة اليومية 100 سؤال بمراحل صعوبة -->
+  <!-- 4. قسم المسابقة المستقل بذاته -->
   <div id="quiz" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">📖 المسابقة اليومية (100 سؤال بمراحل صعوبة)</h2>
+        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">📖 قسم المسابقة المستقل (100 سؤال بمراحل صعوبة)</h2>
         <span id="activeTopicBadge" class="badge badge-gold">100 سؤال • المرحلة 2: متوسط (+15 نقطة)</span>
       </div>
 
@@ -2075,6 +2075,7 @@
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
     document.getElementById(id).classList.add("active");
     if (btnEl) btnEl.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
     renderAll();
   }
 
