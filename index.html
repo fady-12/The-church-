@@ -507,7 +507,6 @@
       <div id="worldCupStandings"></div>
     </div>
 
-    <!-- كشف تفصيلي لمن يحل في كأس العالم: حل كام، صح كام، غلط كام -->
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
         <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">📊 متابعة من يحل في كأس العالم (حل كام • صح كام • غلط كام)</h2>
@@ -687,7 +686,7 @@
       </div>
 
       <div class="card">
-        <h2>🤖 مولّد الأسئلة الذكي (بدون مفتاح + ربط Gemini AI)</h2>
+        <h2>🤖 مولّد الأسئلة الذكي بمجرد كتابة اسم الدرس (بدون مفتاح + ربط Gemini AI)</h2>
         <div class="form-group">
           <label>مفتاح Gemini API Key (اختياري — يُحفظ في قاعدة البيانات)</label>
           <input type="password" id="geminiApiKeyInput" placeholder="AIzaSy..." />
@@ -699,7 +698,7 @@
         <div class="grid-2">
           <div class="form-group">
             <label>الدرس أو الموضوع المطلوب توليد أسئلة له</label>
-            <input type="text" id="aiTopicInput" placeholder="مثال: الميلاد أو درس الإيمان" />
+            <input type="text" id="aiTopicInput" placeholder="اكتب اسم الدرس هنا (مثال: الميلاد أو الإيمان أو المحبة)..." onkeydown="if(event.key==='Enter'){event.preventDefault();generateSmartLocalQuestions();}" />
           </div>
           <div class="form-group">
             <label>عدد الأسئلة (1 إلى 10)</label>
@@ -713,7 +712,7 @@
             <option value="WORLDCUP">أسئلة كأس العالم (+15 نقطة)</option>
           </select>
         </div>
-        <button class="btn btn-success" onclick="generateSmartLocalQuestions()">⚡ توليد فوري ذكي (بدون مفتاح API)</button>
+        <button class="btn btn-success" onclick="generateSmartLocalQuestions()">⚡ توليد فوري ذكي باسم الدرس (بدون مفتاح API)</button>
         <button class="btn btn-gold" onclick="addPresetChristmas7Questions()">🎄 إضافة 7 أسئلة جاهزة عن "الميلاد" فوراً</button>
         <button class="btn btn-primary" onclick="generateQuestionsWithGemini()">✨ توليد الأسئلة بواسطة Gemini API</button>
         <div id="geminiStatusText" style="margin-top:8px; font-weight:700; color:var(--gold);"></div>
@@ -766,7 +765,6 @@
         <div id="customQuestionsList" style="margin-top:12px;"></div>
       </div>
 
-      <!-- إدارة كأس العالم: فتح/قفل + إضافة أكثر من 50 سؤال دفعة واحدة + كشف المتسابقين -->
       <div class="card">
         <h2>🌍 إدارة أسئلة كأس العالم (فتح / قفل + إضافة أكثر من 50 سؤال)</h2>
         <div id="adminWcStatusText" style="font-weight:700; margin-bottom:10px;"></div>
@@ -1604,7 +1602,6 @@
     { q: "ما اسم الرسالة التي يركّز فيها بولس الرسول على أن «البار بالإيمان يحيا»؟", opts: ["رسالة رومية", "رسالة فليمون", "رسالة تيطس", "رسالة يهوذا"], a: 0 }
   ];
 
-  // بنك 50 سؤال أساسي لكأس العالم
   const DEFAULT_WC_50_QUESTIONS = Array.from({ length: 50 }, (_, idx) => {
     const base = [...BIBLE_120_BANK, ...EXTRA_BIBLE_80_BANK][idx % (BIBLE_120_BANK.length + EXTRA_BIBLE_80_BANK.length)];
     return {
@@ -2361,6 +2358,23 @@
     }
   }
 
+  function buildTopicSpecificSmartQuestions(topic, count) {
+    const cleanTopic = topic.trim() || "موضوع روحي";
+    const generated = [];
+    for (let i = 0; i < count; i++) {
+      const tpl = SMART_TOPIC_TEMPLATES[i % SMART_TOPIC_TEMPLATES.length];
+      const qText = i === 0
+        ? `ما الفكرة الرئيسية التي يركّز عليها درس «${cleanTopic}»؟`
+        : tpl.q.replace(/\{topic\}/g, cleanTopic);
+      generated.push({
+        q: qText,
+        opts: tpl.opts.map(o => o.replace(/\{topic\}/g, cleanTopic)),
+        a: tpl.a
+      });
+    }
+    return generated;
+  }
+
   async function generateSmartLocalQuestions() {
     const topic = document.getElementById("aiTopicInput").value.trim() || "موضوع روحي";
     const count = Math.min(10, Math.max(1, Number(document.getElementById("aiCountInput").value) || 5));
@@ -2368,17 +2382,13 @@
     const statusEl = document.getElementById("geminiStatusText");
 
     try {
-      const generated = [];
-      for (let i = 0; i < count; i++) {
-        const tpl = SMART_TOPIC_TEMPLATES[i % SMART_TOPIC_TEMPLATES.length];
-        generated.push({
-          q: tpl.q.replace(/\{topic\}/g, topic),
-          opts: tpl.opts.map(o => o.replace(/\{topic\}/g, topic)),
-          a: tpl.a
-        });
-      }
+      const generated = buildTopicSpecificSmartQuestions(topic, count);
       await saveQuestionsBatch(generated, topic, target, "smart");
-      statusEl.textContent = `✅ تم توليد وإضافة ${generated.length} أسئلة ذكية عن "${topic}"!`;
+      if (target === "LESSON") {
+        churchState.activeTopic = topic;
+        currentQuestionIdx = 0;
+      }
+      statusEl.textContent = `✅ تم توليد وإضافة ${generated.length} أسئلة ذكية عن درس «${topic}» وحفظها في قاعدة البيانات!`;
       await pullFromCloud(false);
     } catch (err) {
       statusEl.textContent = "❌ خطأ: " + err.message;
@@ -2435,7 +2445,11 @@
       if (!Array.isArray(parsedArray) || !parsedArray.length) throw new Error("لم يتم استلام أسئلة صالحة من Gemini");
 
       await saveQuestionsBatch(parsedArray, topic, target, "ai");
-      statusEl.textContent = `✅ تم توليد وإضافة ${parsedArray.length} أسئلة بنجاح!`;
+      if (target === "LESSON") {
+        churchState.activeTopic = topic;
+        currentQuestionIdx = 0;
+      }
+      statusEl.textContent = `✅ تم توليد وإضافة ${parsedArray.length} أسئلة عن درس «${topic}» بنجاح!`;
       await pullFromCloud(false);
     } catch (err) {
       statusEl.textContent = "❌ فشل التوليد: " + err.message;
@@ -3303,7 +3317,9 @@
       churchState.wcOpen = controlMsgs.length > 0 ? controlMsgs[controlMsgs.length - 1].text === "OPEN" : false;
 
       const topicMsgs = msgRows.filter(m => m.sender === "TOPIC_CONTROL");
-      churchState.activeTopic = topicMsgs.length > 0 ? topicMsgs[topicMsgs.length - 1].text : "ALL_100";
+      if (topicMsgs.length > 0) {
+        churchState.activeTopic = topicMsgs[topicMsgs.length - 1].text;
+      }
 
       const geminiMsgs = msgRows.filter(m => m.sender === "GEMINI_KEY");
       churchState.geminiApiKey = geminiMsgs.length > 0 ? geminiMsgs[geminiMsgs.length - 1].text : "";
