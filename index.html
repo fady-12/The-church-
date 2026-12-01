@@ -335,7 +335,7 @@
             <span class="badge badge-gold">تحكم بالوقت والأعضاء</span>
           </div>
           <small style="color:var(--muted);">
-            تحديد مدة المسابقة بعدّاد تنازلي للجميع واستبعاد أو إعادة أي عضو بضغطة زر.
+            تحديد مدة المسابقة بعدّاد تنازلي للجميع واستبعاد أو إعادة أي عضو بضغطة زر بواسطة الخادم.
           </small>
         </div>
 
@@ -577,7 +577,8 @@
         </div>
       </div>
 
-      <div style="margin-top:12px; padding:12px; border-radius:12px; background:var(--soft); border:1px solid var(--border);">
+      <div id="servantQuizControlsBox" style="display:none; margin-top:12px; padding:12px; border-radius:12px; background:var(--soft); border:1px solid var(--border);">
+        <div style="font-weight:800; color:var(--gold); margin-bottom:8px;">🛡️ تحكم الخدام في المسابقة (الوقت + حوش الأعضاء)</div>
         <div class="grid-2" style="align-items:end;">
           <div class="form-group" style="margin-bottom:0;">
             <label>⏱️ تحديد مدة المسابقة (بالدقائق — 0 لإلغاء التوقيت):</label>
@@ -636,6 +637,28 @@
         </div>
 
         <div id="mistakesReviewBox" style="display:none; margin-top:14px; border-top:1px solid var(--border); padding-top:10px;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">📊 متابعة حل الأعضاء في المسابقة (صح ولا غلط)</h2>
+        <span id="quizSolversCountBadge" class="badge badge-ok">المشاركون: 0</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>العضو</th>
+              <th>المرحلة</th>
+              <th>حل كام</th>
+              <th>إجابات صح ✅</th>
+              <th>إجابات غلط ❌</th>
+              <th>آخر نتيجة</th>
+            </tr>
+          </thead>
+          <tbody id="quizSolversStatsTable"></tbody>
+        </table>
       </div>
     </div>
 
@@ -1062,6 +1085,7 @@
     excludedMemberIds: []
   };
   let quizSessionInterval = null;
+  let quizSolverLogs = {};
 
   let isAdminUnlocked = sessionStorage.getItem("church_admin_unlocked") === "1";
   let currentUser = JSON.parse(localStorage.getItem("church_current_user") || "null");
@@ -1098,6 +1122,20 @@
       opts: shuffled.map(x => x.text),
       a: newCorrectIdx
     };
+  }
+
+  function canServantControlQuiz() {
+    if (isAdminUnlocked) return true;
+    if (currentUser) {
+      const m = churchState.members.find(x => x.id === currentUser.id);
+      if (m && String(m.group || "").trim() === "خدام") return true;
+    }
+    const savedName = (currentUser?.name || document.getElementById("regName")?.value || "").trim();
+    if (savedName) {
+      const byName = churchState.members.find(x => x.name === savedName && String(x.group || "").trim() === "خدام");
+      if (byName) return true;
+    }
+    return false;
   }
 
   function renderAdminGateState() {
@@ -2271,7 +2309,62 @@
     renderQuiz100();
   }
 
-  /* ==================== تحكم المسابقة: وقت + استبعاد أعضاء ==================== */
+  /* ==================== تحكم الخدام: وقت + حوش + صح ولا غلط ==================== */
+  function renderQuizSolversTable() {
+    const tbody = document.getElementById("quizSolversStatsTable");
+    const badge = document.getElementById("quizSolversCountBadge");
+    const rows = Object.values(quizSolverLogs || {}).sort((a, b) => (b.correct || 0) - (a.correct || 0));
+    if (badge) badge.textContent = `المشاركون: ${rows.length}`;
+    if (!tbody) return;
+
+    if (!rows.length) {
+      tbody.innerHTML = "<tr><td colspan='6' style='text-align:center;color:var(--muted);'>لا توجد محاولات مسجلة في المسابقة بعد.</td></tr>";
+      return;
+    }
+
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td><strong>${r.name}</strong></td>
+        <td>${r.group || "عام"}</td>
+        <td><strong>${r.solved || 0}</strong></td>
+        <td><span class="badge badge-ok">${r.correct || 0} صح</span></td>
+        <td><span class="badge badge-warn">${r.wrong || 0} غلط</span></td>
+        <td>${r.lastResult || "-"}</td>
+      </tr>
+    `).join("");
+  }
+
+  async function recordQuizAttemptLog(member, isCorrect) {
+    if (!member) return;
+    const prev = quizSolverLogs[member.id] || {
+      memberId: member.id,
+      name: member.name,
+      group: member.group || "عام",
+      solved: 0,
+      correct: 0,
+      wrong: 0,
+      lastResult: ""
+    };
+    prev.solved += 1;
+    if (isCorrect) {
+      prev.correct += 1;
+      prev.lastResult = "✅ صح";
+    } else {
+      prev.wrong += 1;
+      prev.lastResult = "❌ غلط";
+    }
+    quizSolverLogs[member.id] = prev;
+    renderQuizSolversTable();
+
+    try {
+      await sbFetch("messages", "", "POST", [{
+        sender: "QUIZ_SOLVER_LOG",
+        text: JSON.stringify(prev),
+        time: todayKey
+      }]);
+    } catch (_) {}
+  }
+
   function toggleExcludedMembersPanel() {
     const panel = document.getElementById("quizExcludedMembersPanel");
     if (!panel) return;
@@ -2314,6 +2407,10 @@
   }
 
   async function toggleMemberQuizExclusion(memberId) {
+    if (!canServantControlQuiz()) {
+      alert("التحكم في استبعاد أو إعادة الأعضاء متاح للخدام فقط.");
+      return;
+    }
     if (quizSessionConfig.excludedMemberIds.includes(memberId)) {
       quizSessionConfig.excludedMemberIds = quizSessionConfig.excludedMemberIds.filter(id => id !== memberId);
     } else {
@@ -2324,6 +2421,10 @@
   }
 
   async function startQuizTimedSession() {
+    if (!canServantControlQuiz()) {
+      alert("تحديد وقت المسابقة متاح للخدام فقط.");
+      return;
+    }
     const mins = Math.max(0, Number(document.getElementById("quizDurationMinutesInput")?.value || 0));
     if (mins <= 0) {
       await stopQuizTimedSession();
@@ -2336,6 +2437,10 @@
   }
 
   async function stopQuizTimedSession() {
+    if (!canServantControlQuiz()) {
+      alert("إلغاء توقيت المسابقة متاح للخدام فقط.");
+      return;
+    }
     quizSessionConfig.endTime = 0;
     if (quizSessionInterval) clearInterval(quizSessionInterval);
     await syncQuizSessionConfig();
@@ -2367,13 +2472,13 @@
         badge.textContent = "⏳ وقت مفتوح";
       }
 
-      if (isCurrentUserExcluded) {
+      if (isCurrentUserExcluded && !canServantControlQuiz()) {
         notice.style.display = "block";
-        notice.textContent = "🚫 تم استبعادك من المشاركة في هذه المسابقة حالياً.";
+        notice.textContent = "🚫 تم استبعادك من المشاركة في هذه المسابقة حالياً بواسطة الخادم.";
         playArea.style.display = "none";
-      } else if (isTimeOver) {
+      } else if (isTimeOver && !canServantControlQuiz()) {
         notice.style.display = "block";
-        notice.textContent = "⌛ انتهى الوقت المحدد للمسابقة. يمكن بدء وقت جديد.";
+        notice.textContent = "⌛ انتهى الوقت المحدد للمسابقة. يمكن للخادم بدء وقت جديد.";
         playArea.style.display = "none";
       } else {
         notice.style.display = "none";
@@ -2386,7 +2491,15 @@
   }
 
   function renderQuizExtraControls() {
-    renderQuizMembersExclusionList();
+    const servantBox = document.getElementById("servantQuizControlsBox");
+    const isServant = canServantControlQuiz();
+    if (servantBox) {
+      servantBox.style.display = isServant ? "block" : "none";
+    }
+    if (isServant) {
+      renderQuizMembersExclusionList();
+    }
+    renderQuizSolversTable();
     startQuizSessionCountdownLoop();
   }
 
@@ -2447,7 +2560,7 @@
     const hiddenSenders = [
       "WC_CONTROL", "CUSTOM_Q", "TOPIC_CONTROL", "PASS_CONTROL",
       "GEMINI_KEY", "VERSE_CONTROL", "ANN_CONTROL", "CHRISTIAN_REEL",
-      "SLIDE_DECK", "WC_LOG", "QUIZ_SESSION_CFG"
+      "SLIDE_DECK", "WC_LOG", "QUIZ_SESSION_CFG", "QUIZ_SOLVER_LOG"
     ];
     const visibleMsgs = churchState.messages.filter(m => !hiddenSenders.includes(m.sender));
     if (countBadge) {
@@ -2819,11 +2932,11 @@
   }
 
   async function handleAnswer(selectedIdx, btn, qObj) {
-    if (currentUser && quizSessionConfig.excludedMemberIds.includes(currentUser.id)) {
-      alert("🚫 تم استبعادك من المشاركة في هذه المسابقة حالياً.");
+    if (currentUser && quizSessionConfig.excludedMemberIds.includes(currentUser.id) && !canServantControlQuiz()) {
+      alert("🚫 تم استبعادك من المشاركة في هذه المسابقة حالياً بواسطة الخادم.");
       return;
     }
-    if (quizSessionConfig.endTime > 0 && Date.now() >= quizSessionConfig.endTime) {
+    if (quizSessionConfig.endTime > 0 && Date.now() >= quizSessionConfig.endTime && !canServantControlQuiz()) {
       alert("⌛ انتهى الوقت المحدد للمسابقة.");
       return;
     }
@@ -2847,23 +2960,31 @@
     const member = churchState.members.find(m => m.id === currentUser.id);
     const fb = document.getElementById("quizFeedbackBox");
     let addedPoints = 0;
+    const isCorrect = selectedIdx === qObj.a;
 
-    if (selectedIdx === qObj.a) {
+    if (isCorrect) {
       btn.classList.add("correct");
       savedProgress.correctCount++;
       addedPoints += basePoints + speedBonus;
       fb.style.color = "var(--success)";
-      fb.textContent = `✅ إجابة صحيحة (+${addedPoints} نقطة في ${stageMeta.label})!`;
+      fb.textContent = `✅ حل صح! (+${addedPoints} نقطة في ${stageMeta.label})`;
     } else {
       btn.classList.add("wrong");
       document.querySelectorAll("#optionsContainer .quiz-option")[qObj.a].classList.add("correct");
       fb.style.color = "var(--danger)";
-      fb.textContent = `❌ إجابة غير صحيحة — الصحيح هو: ${qObj.opts[qObj.a]}`;
+      fb.textContent = `❌ حل غلط — الصحيح هو: ${qObj.opts[qObj.a]}`;
       savedProgress.mistakes.push({
         q: qObj.q,
         chosen: qObj.opts[selectedIdx] || "",
         correct: qObj.opts[qObj.a] || ""
       });
+    }
+
+    await recordQuizAttemptLog(member, isCorrect);
+
+    if (savedProgress.answered.length >= pool.length && !savedProgress.bonusAwarded) {
+      savedProgress.bonusAwarded = true;
+      addedPoints += 25;
     }
 
     if (member && addedPoints > 0) {
@@ -3521,6 +3642,7 @@
       box.textContent = `✅ تم حفظ بياناتك وحضورك في قاعدة البيانات يا ${member.name}!`;
 
       await pullFromCloud(false);
+      renderQuizExtraControls();
     } catch (err) {
       alert("❌ فشل الحفظ في قاعدة البيانات:\n" + err.message);
     }
@@ -3852,7 +3974,8 @@
       customQuestions: churchState.customQuestions,
       customReels: churchState.customReels,
       customSlides: churchState.customSlides,
-      wcSolverLogs: churchState.wcSolverLogs
+      wcSolverLogs: churchState.wcSolverLogs,
+      quizSolverLogs
     };
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json;charset=utf-8;" });
     const a = document.createElement("a");
@@ -3937,7 +4060,7 @@
       const [membersRows, attRows, msgRows] = await Promise.all([
         sbFetch("members", "?order=points.desc"),
         sbFetch("attendance", ""),
-        sbFetch("messages", "?order=id.asc&limit=340")
+        sbFetch("messages", "?order=id.asc&limit=360")
       ]);
 
       churchState.members = membersRows.map(r => ({
@@ -3975,6 +4098,17 @@
           }
         } catch (_) {}
       }
+
+      const quizLogsMap = {};
+      msgRows.filter(m => m.sender === "QUIZ_SOLVER_LOG").forEach(m => {
+        try {
+          const obj = JSON.parse(m.text);
+          if (obj && obj.memberId) {
+            quizLogsMap[obj.memberId] = obj;
+          }
+        } catch (_) {}
+      });
+      quizSolverLogs = quizLogsMap;
 
       const controlMsgs = msgRows.filter(m => m.sender === "WC_CONTROL");
       churchState.wcOpen = controlMsgs.length > 0 ? controlMsgs[controlMsgs.length - 1].text === "OPEN" : false;
