@@ -1142,7 +1142,7 @@
     return String(qText || "")
       .replace(/^\[[^\]]+\]\s*/g, "")
       .replace(/^\([^)]+\)\s*/g, "")
-      .replace(/^سؤال\s+كأس\s+العالم\s*#\d+\s*(\(إضافي\))?\s*:?\s*/gi, "")
+      .replace(/^سؤال\s+كأس\s+العالم\s*#\d+\s*(\([^)]+\))?\s*:?\s*/gi, "")
       .replace(/[\u064B-\u065F\u0670]/g, "")
       .replace(/[أإآا]/g, "ا")
       .replace(/ى/g, "ي")
@@ -4444,4 +4444,4 @@
   setInterval(() => pullFromCloud(false), 6000);
 </script>
 </body>
-</html>
+  </html>
