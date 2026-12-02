@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="r84XIlkn0rXdCZby-eZB_FANKx6DYwJOSHrX493YDJw" />
   <meta name="robots" content="index, follow" />
-  <meta name="description" content="الموقع الرسمي لمنصة الكنيسة الرسولية الأولى بالعزية (الكنيسه الرسوليه الاولي بالعزيه): صفحة ١٠٠ سؤال المستقلة، صفحة المسابقة المستقلة، بطولة كأس العالم، متابعة الحضور والغياب، الريلز، الشرائح، الموسيقى والتسابيح، ومميزات المنصة." />
+  <meta name="description" content="الموقع الرسمي لمنصة الكنيسة الرسولية الأولى بالعزية (الكنيسه الرسوليه الاولي بالعزيه): صفحة ١٠٠ سؤال المستقلة، صفحة المسابقة المستقلة، بطولة كأس العالم، متابعة الحضور والغياب، الريلز، الشرائح، الموسيقى والتسابيح والترانيم العربية، ومميزات المنصة." />
   <link rel="canonical" href="https://fady-12.github.io/The-church-/" />
 
   <meta property="og:type" content="website" />
@@ -140,6 +140,23 @@
       margin-bottom: 10px; border: 1px solid var(--border);
     }
 
+    .hymn-card-box {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .hymn-summary-quote {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-right: 3px solid var(--gold);
+      background: var(--card);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      line-height: 1.7;
+    }
+
     .reel-viewer-box {
       background: linear-gradient(155deg, #0f172a, #1e293b);
       color: #ffffff; border: 2px solid var(--gold); border-radius: 18px;
@@ -245,7 +262,7 @@
 
 <header>
   <h1>✝️ الكنيسة الرسولية الأولى بالعزية (النسخة المحدثة)</h1>
-  <p>منصة المتابعة الروحية • الحضور والغياب • ١٠٠ سؤال مستقل • المسابقة مستقلة • كأس العالم • المميزات</p>
+  <p>منصة المتابعة الروحية • الحضور والغياب • ١٠٠ سؤال مستقل • المسابقة مستقلة • كأس العالم • الترانيم العربية</p>
 </header>
 
 <div class="container">
@@ -260,7 +277,7 @@
     <button class="tab-btn active" onclick="switchTab('register', this)">👤 العضوية</button>
     <button class="tab-btn" onclick="switchTab('features', this)">⭐ المميزات</button>
     <button class="tab-btn" onclick="switchTab('reels', this)">🎬 ريلز</button>
-    <button class="tab-btn" onclick="switchTab('tasbeha', this)">🎵 التسبحة</button>
+    <button class="tab-btn" onclick="switchTab('tasbeha', this)">🎵 الترانيم العربية</button>
     <button class="tab-btn" onclick="switchTab('slides', this)">🖼️ شرائح (PPT)</button>
     <button class="tab-btn" onclick="switchTab('quiz100', this)">💯 ١٠٠ سؤال</button>
     <button class="tab-btn" onclick="switchTab('quiz', this)">📖 المسابقة</button>
@@ -361,11 +378,11 @@
 
         <div class="prayer-item" style="flex-direction:column; align-items:flex-start; gap:6px;">
           <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
-            <strong>🎬 ريلز داخلية وموسيقى وألحان</strong>
-            <span class="badge badge-ok">محتوى مباشر</span>
+            <strong>🎵 مكتبة الترانيم العربية والموسيقى</strong>
+            <span class="badge badge-ok">بحث ومعاني</span>
           </div>
           <small style="color:var(--muted);">
-            ريلز داخلية مباشرة دون فتح روابط خارجية، وقسم موسيقى وألحان وتسابيح مع مشغل صوتي وبحث فوري.
+            فهرس عربي شامل للترانيم والموسيقى والألحان مع ملخص المعنى الروحي، استماع صوتي، وإضافة ترانيم جديدة.
           </small>
         </div>
 
@@ -451,18 +468,18 @@
     </div>
   </div>
 
-  <!-- 4. قسم التسبحة والألحان: موسيقى وألحان فقط -->
+  <!-- 4. قسم الترانيم العربية والموسيقى والألحان -->
   <div id="tasbeha" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🎵 قسم الترنيم — بحث في ١٠٠,٠٠٠ ترنيمة وموسيقى ولحن</h2>
-        <span id="tasbehaCountBadge" class="badge badge-gold">النتائج: 0 / ١٠٠,٠٠٠</span>
+        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🎵 مكتبة الترانيم العربية والموسيقى والألحان</h2>
+        <span id="tasbehaCountBadge" class="badge badge-gold">فهرس ١٠٠,٠٠٠ ترنيمة وموسيقى</span>
       </div>
 
       <div id="tasbehaNowPlayingCard" style="background:var(--soft); border:1px solid var(--border); border-radius:14px; padding:12px; margin-bottom:12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <strong id="tasbehaNowPlayingTitle">اختر مقطعاً موسيقياً أو لحناً للاستماع</strong>
-          <span id="tasbehaNowPlayingCat" class="badge badge-gold">موسيقى</span>
+          <strong id="tasbehaNowPlayingTitle">اختر ترنيمة أو مقطعاً موسيقياً للاستماع</strong>
+          <span id="tasbehaNowPlayingCat" class="badge badge-gold">ترنيمة عربية</span>
         </div>
         <div id="tasbehaMainPlayerBox" style="margin-top:10px;">
           <audio id="tasbehaMainAudio" controls style="width:100%;"></audio>
@@ -470,20 +487,54 @@
       </div>
 
       <div class="filter-row" style="grid-template-columns: 2fr 1fr;">
-        <input type="text" id="tasbehaSearchInput" placeholder="🔍 ابحث في ١٠٠,٠٠٠ ترنيمة أو موسيقى أو لحن (بالاسم أو الرقم أو الكلمات)..." oninput="renderTasbehaSection()" />
+        <input type="text" id="tasbehaSearchInput" placeholder="🔍 ابحث في الترانيم العربية (بالاسم أو الرقم أو المعنى أو النمط)..." oninput="renderTasbehaSection()" />
         <select id="tasbehaCategoryFilter" onchange="renderTasbehaSection()">
-          <option value="الكل">الكل (١٠٠,٠٠٠ ترنيمة وموسيقى وألحان)</option>
-          <option value="ترنيمة">ترنيمة</option>
+          <option value="الكل">الكل (ترانيم عربية، موسيقى، ألحان)</option>
+          <option value="ترنيمة عربية">ترنيمة عربية</option>
           <option value="موسيقى">موسيقى</option>
           <option value="لحن كنسي">لحن كنسي</option>
           <option value="تسبحة موسيقية">تسبحة موسيقية</option>
         </select>
       </div>
       <div id="tasbehaSearchHint" style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">
-        فهرس فوري يضم ١٠٠,٠٠٠ ترنيمة ومقطوعة موسيقية ولحن (اكتب رقم مثل 1250 أو كلمة مثل «سلام» أو «راعيّ» أو «بيانو»).
+        يعرض القسم ملخص المعنى الروحي والشاهد الكتابي ومقتطفاً قصيراً (حتى 4 أسطر) مع إمكانية البحث عن الكلمات الكاملة عبر بحث جوجل.
       </div>
 
       <div id="tasbehaTracksList" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="card">
+      <h2>➕ إضافة ترنيمة عربية أو مقطع موسيقي جديد</h2>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>اسم الترنيمة أو المقطوعة</label>
+          <input type="text" id="newHymnTitle" placeholder="مثال: ترنيمة نور وسط الظلام" />
+        </div>
+        <div class="form-group">
+          <label>التصنيف</label>
+          <select id="newHymnCategory">
+            <option value="ترنيمة عربية">ترنيمة عربية</option>
+            <option value="موسيقى">موسيقى</option>
+            <option value="لحن كنسي">لحن كنسي</option>
+            <option value="تسبحة موسيقية">تسبحة موسيقية</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>الشاهد الكتابي أو الفكرة الرئيسية</label>
+          <input type="text" id="newHymnVerse" placeholder="مثال: مزمور 27: 1 — الرجاء والأمان" />
+        </div>
+        <div class="form-group">
+          <label>رابط ملف صوتي MP3 (اختياري)</label>
+          <input type="url" id="newHymnAudioUrl" placeholder="https://example.com/hymn.mp3" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>ملخص المعنى الروحي أو مقتطف قصير (بحد أقصى 4 أسطر)</label>
+        <textarea id="newHymnSummary" rows="3" placeholder="اكتب ملخص معنى الترنيمة أو مقتطفاً قصيراً لا يتجاوز 4 أسطر..."></textarea>
+      </div>
+      <button class="btn btn-success" onclick="addCustomArabicHymn()">💾 حفظ الترنيمة في قاعدة البيانات</button>
     </div>
   </div>
 
@@ -1108,6 +1159,7 @@
     customQuestions: [],
     customReels: [],
     customSlides: [],
+    customHymns: [],
     wcSolverLogs: {},
     activeTopic: "ALL_CUSTOM",
     geminiApiKey: "",
@@ -1712,7 +1764,7 @@
     }
   }
 
-  /* ==================== قسم الترنيم: بحث فوري في ١٠٠,٠٠٠ ترنيمة وموسيقى ولحن ==================== */
+  /* ==================== قسم الترانيم العربية والموسيقى والألحان ==================== */
   const TOTAL_HYMN_CATALOG_SIZE = 100000;
 
   const AUDIO_STREAMS_POOL = [
@@ -1723,7 +1775,7 @@
   ];
 
   const HYMN_PREFIXES = [
-    "ترنيمة", "تسبحة", "لحن", "موسيقى", "معزوفة", "تأمل موسيقي", "ترنيمة روحية", "لحن كنسي"
+    "ترنيمة عربية", "تسبحة عربية", "لحن كنسي عربي", "موسيقى روحية", "معزوفة عربية", "تأمل موسيقي", "ترنيمة تسبيح", "لحن صلاة"
   ];
 
   const HYMN_THEMES = [
@@ -1734,15 +1786,24 @@
   ];
 
   const HYMN_STYLES = [
-    "بيانو هادئ", "أوتار روحية", "أورج تأملي", "عود هادئ", "كورال تأملي", "خلفية صلاة"
+    "بيانو عربي هادئ", "أوتار روحية", "أورج تأملي", "عود هادئ", "كورال عربي", "خلفية صلاة"
   ];
 
   function getHymnCategoryByIndex(num) {
     const mod = num % 10;
-    if (mod <= 4) return "ترنيمة";
-    if (mod <= 6) return "موسيقى";
-    if (mod === 7 || mod === 8) return "لحن كنسي";
+    if (mod <= 5) return "ترنيمة عربية";
+    if (mod <= 7) return "موسيقى";
+    if (mod === 8) return "لحن كنسي";
     return "تسبحة موسيقية";
+  }
+
+  function limitToMaxFourLines(text = "") {
+    return String(text || "")
+      .split(/\r?\n/)
+      .map(line => line.trim())
+      .filter(Boolean)
+      .slice(0, 4)
+      .join("\n");
   }
 
   function buildHymnTrackByNumber(num) {
@@ -1753,6 +1814,9 @@
     const style = HYMN_STYLES[(safeNum * 11) % HYMN_STYLES.length];
     const title = `${prefix} #${safeNum}: ${theme} (${style})`;
     const url = AUDIO_STREAMS_POOL[safeNum % AUDIO_STREAMS_POOL.length];
+    const summary = limitToMaxFourLines(
+      `موضوع الترنيمة: «${theme}» بأسلوب ${style}.\nرسالة روحية تركز على الطمأنينة والاتكال على الله في كل الظروف.\nللاطلاع على الكلمات الكاملة المرخصة، يمكنك البحث باسم «${theme}» في جوجل.`
+    );
     return {
       id: `hymn_${safeNum}`,
       num: safeNum,
@@ -1760,8 +1824,25 @@
       category,
       theme,
       style,
-      url
+      summary,
+      url,
+      isCustom: false
     };
+  }
+
+  function getAllHymnTracks() {
+    const customList = (churchState.customHymns || []).map((h, idx) => ({
+      id: h.id || `custom_hymn_${idx}`,
+      num: idx + 1,
+      title: h.title || "ترنيمة عربية مضافة",
+      category: h.category || "ترنيمة عربية",
+      theme: h.verse || "تأمل روحي",
+      style: "إضافة المنصة",
+      summary: limitToMaxFourLines(h.summary || "ترنيمة عربية مضافة في مكتبة المنصة."),
+      url: h.audioUrl || AUDIO_STREAMS_POOL[idx % AUDIO_STREAMS_POOL.length],
+      isCustom: true
+    }));
+    return customList;
   }
 
   let selectedMusicTrackId = "hymn_1";
@@ -1777,9 +1858,15 @@
       .trim();
   }
 
-  function playMusicTrack(trackId, autoPlay = true) {
+  function getTrackById(trackId) {
+    const customMatch = getAllHymnTracks().find(t => String(t.id) === String(trackId));
+    if (customMatch) return customMatch;
     const numPart = Number(String(trackId || "").replace(/\D+/g, "")) || 1;
-    const track = buildHymnTrackByNumber(numPart);
+    return buildHymnTrackByNumber(numPart);
+  }
+
+  function playMusicTrack(trackId, autoPlay = true) {
+    const track = getTrackById(trackId);
     selectedMusicTrackId = track.id;
 
     const titleEl = document.getElementById("tasbehaNowPlayingTitle");
@@ -1799,28 +1886,44 @@
     renderTasbehaSection();
   }
 
-  function searchHundredThousandHymns(queryRaw, catFilter, limit = 50) {
+  function searchHundredThousandHymns(queryRaw, catFilter, limit = 30) {
     const results = [];
+
+    // أولاً: الترانيم العربية المضافة من المستخدم في المنصة
+    const customTracks = getAllHymnTracks();
+    for (const cTrack of customTracks) {
+      if (results.length >= limit) break;
+      if (catFilter !== "الكل" && cTrack.category !== catFilter) continue;
+      if (!queryRaw) {
+        results.push(cTrack);
+      } else {
+        const hay = normalizeArabicMusicSearch(`${cTrack.title} ${cTrack.category} ${cTrack.theme} ${cTrack.summary}`);
+        if (hay.includes(queryRaw)) results.push(cTrack);
+      }
+    }
+
+    // ثانياً: البحث بالرقم المباشر في فهرس ١٠٠,٠٠٠
     const digitsOnly = queryRaw.replace(/\D+/g, "");
     if (digitsOnly) {
       const exactNum = Number(digitsOnly);
       if (exactNum >= 1 && exactNum <= TOTAL_HYMN_CATALOG_SIZE) {
         const exactTrack = buildHymnTrackByNumber(exactNum);
-        if (catFilter === "الكل" || exactTrack.category === catFilter) {
+        if ((catFilter === "الكل" || exactTrack.category === catFilter) && !results.some(r => r.id === exactTrack.id)) {
           results.push(exactTrack);
         }
       }
     }
 
+    // ثالثاً: فهرس الترانيم العربية والموسيقى والألحان
     for (let n = 1; n <= TOTAL_HYMN_CATALOG_SIZE && results.length < limit; n++) {
       const candidate = buildHymnTrackByNumber(n);
-      if (results.some(r => r.num === candidate.num)) continue;
+      if (results.some(r => r.id === candidate.id)) continue;
       if (catFilter !== "الكل" && candidate.category !== catFilter) continue;
 
       if (!queryRaw) {
         results.push(candidate);
       } else {
-        const hay = normalizeArabicMusicSearch(`${candidate.num} ${candidate.title} ${candidate.category} ${candidate.theme} ${candidate.style}`);
+        const hay = normalizeArabicMusicSearch(`${candidate.num} ${candidate.title} ${candidate.category} ${candidate.theme} ${candidate.style} ${candidate.summary}`);
         if (hay.includes(queryRaw)) {
           results.push(candidate);
         }
@@ -1830,17 +1933,55 @@
     return results;
   }
 
+  async function addCustomArabicHymn() {
+    const title = document.getElementById("newHymnTitle").value.trim();
+    const category = document.getElementById("newHymnCategory").value;
+    const verse = document.getElementById("newHymnVerse").value.trim();
+    const audioUrl = document.getElementById("newHymnAudioUrl").value.trim();
+    const summary = limitToMaxFourLines(document.getElementById("newHymnSummary").value.trim());
+
+    if (!title) {
+      alert("برجاء إدخال اسم الترنيمة أو المقطوعة.");
+      return;
+    }
+
+    const hymnObj = {
+      id: "hymn_custom_" + Date.now(),
+      title,
+      category,
+      verse,
+      summary,
+      audioUrl
+    };
+
+    try {
+      await sbFetch("messages", "", "POST", [{
+        sender: "ARABIC_HYMN",
+        text: JSON.stringify(hymnObj),
+        time: currentUser?.name || currentAdminName || "عضو"
+      }]);
+      document.getElementById("newHymnTitle").value = "";
+      document.getElementById("newHymnVerse").value = "";
+      document.getElementById("newHymnAudioUrl").value = "";
+      document.getElementById("newHymnSummary").value = "";
+      await pullFromCloud(false);
+      alert("✅ تم حفظ الترنيمة العربية بنجاح!");
+    } catch (err) {
+      alert("تعذر حفظ الترنيمة: " + err.message);
+    }
+  }
+
   function renderTasbehaSection() {
     const listEl = document.getElementById("tasbehaTracksList");
     const countBadge = document.getElementById("tasbehaCountBadge");
     const queryRaw = normalizeArabicMusicSearch(document.getElementById("tasbehaSearchInput")?.value || "");
     const catFilter = document.getElementById("tasbehaCategoryFilter")?.value || "الكل";
 
-    const filtered = searchHundredThousandHymns(queryRaw, catFilter, 50);
+    const filtered = searchHundredThousandHymns(queryRaw, catFilter, 25);
 
     if (countBadge) {
       countBadge.textContent = queryRaw
-        ? `معروض: ${filtered.length} ضمن ١٠٠,٠٠٠ ترنيمة وموسيقى`
+        ? `معروض: ${filtered.length} من نتائج البحث`
         : `الفهرس: ١٠٠,٠٠٠ ترنيمة وموسيقى (معروض ${filtered.length})`;
     }
 
@@ -1853,15 +1994,22 @@
 
     listEl.innerHTML = filtered.map(t => {
       const isSelected = String(t.id) === String(selectedMusicTrackId);
+      const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent("كلمات ترنيمة " + (t.theme || t.title))}`;
       return `
-        <div class="prayer-item" style="${isSelected ? 'border-color: var(--gold);' : ''}">
-          <div>
-            <strong>🎵 ${t.title}</strong>
-            <span class="badge badge-gold" style="margin-right:6px;">${t.category}</span>
+        <div class="hymn-card-box" style="${isSelected ? 'border-color: var(--gold);' : ''}">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong>🎵 ${t.title}</strong>
+              <span class="badge badge-gold" style="margin-right:6px;">${t.category}</span>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn ${isSelected ? 'btn-gold' : 'btn-primary'} btn-sm" onclick="playMusicTrack('${t.id}', true)">
+                ${isSelected ? '▶️ قيد التشغيل' : '▶️ استماع'}
+              </button>
+              <a href="${googleSearchUrl}" target="_blank" class="btn btn-dark btn-sm">🔍 بحث عن الكلمات في جوجل</a>
+            </div>
           </div>
-          <button class="btn ${isSelected ? 'btn-gold' : 'btn-primary'} btn-sm" onclick="playMusicTrack('${t.id}', true)">
-            ${isSelected ? '▶️ قيد التشغيل' : '▶️ تشغيل'}
-          </button>
+          <div class="hymn-summary-quote" style="white-space:pre-line;">${t.summary || ""}</div>
         </div>
       `;
     }).join("");
@@ -2832,8 +2980,8 @@
     const hiddenSenders = [
       "WC_CONTROL", "CUSTOM_Q", "TOPIC_CONTROL", "PASS_CONTROL",
       "GEMINI_KEY", "VERSE_CONTROL", "ANN_CONTROL", "CHRISTIAN_REEL",
-      "SLIDE_DECK", "WC_LOG", "QUIZ_SESSION_CFG", "QUIZ_SOLVER_LOG",
-      "QUESTION_90D_HISTORY"
+      "SLIDE_DECK", "ARABIC_HYMN", "WC_LOG", "QUIZ_SESSION_CFG",
+      "QUIZ_SOLVER_LOG", "QUESTION_90D_HISTORY"
     ];
     const visibleMsgs = churchState.messages.filter(m => !hiddenSenders.includes(m.sender));
     if (countBadge) {
@@ -4252,6 +4400,7 @@
       customQuestions: churchState.customQuestions,
       customReels: churchState.customReels,
       customSlides: churchState.customSlides,
+      customHymns: churchState.customHymns,
       wcSolverLogs: churchState.wcSolverLogs,
       quizSolverLogs,
       question90dHistory
@@ -4448,6 +4597,15 @@
       });
       churchState.customSlides = parsedSlides.reverse();
 
+      const parsedHymns = [];
+      msgRows.filter(m => m.sender === "ARABIC_HYMN").forEach(m => {
+        try {
+          const obj = JSON.parse(m.text);
+          if (obj && obj.title) parsedHymns.push(obj);
+        } catch (_) {}
+      });
+      churchState.customHymns = parsedHymns.reverse();
+
       const solverLogsMap = {};
       msgRows.filter(m => m.sender === "WC_LOG").forEach(m => {
         try {
@@ -4501,4 +4659,4 @@
   setInterval(() => pullFromCloud(false), 6000);
 </script>
 </body>
-  </html>
+</html>
