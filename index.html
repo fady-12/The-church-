@@ -244,7 +244,7 @@
 </div>
 
 <header>
-  <h1>✝️ الكنيسة الرسولية الأولى بالعزية</h1>
+  <h1>✝️ الكنيسة الرسولية الأولى بالعزية (النسخة المحدثة)</h1>
   <p>منصة المتابعة الروحية • الحضور والغياب • ١٠٠ سؤال مستقل • المسابقة مستقلة • كأس العالم • المميزات</p>
 </header>
 
@@ -312,7 +312,7 @@
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">⭐ مميزات منصة الكنيسة الرسولية الأولى بالعزية</h2>
-        <span class="badge badge-gold">إصدار متكامل</span>
+        <span class="badge badge-gold">إصدار محدث</span>
       </div>
       <p style="color:var(--muted); margin-top:8px; margin-bottom:14px;">
         كل الأدوات التي يحتاجها الخادم والعضو في مكان واحد بتجربة سريعة ومنظمة.
@@ -905,7 +905,7 @@
         <h2>🤖 مولّد الأسئلة الذكي (دروس + كأس العالم بأسئلة مختلفة عن ١٠٠ سؤال)</h2>
         <div class="form-group">
           <label>مفتاح Gemini API Key (اختياري — يُحفظ في قاعدة البيانات)</label>
-          <input type="password" id="geminiApiKeyInput" placeholder="AIzaSy..." />
+          <input type="password" id="geminiApiKeyInput" placeholder="أدخل مفتاح Gemini API الخاص بك..." />
         </div>
         <button class="btn btn-dark" onclick="saveGeminiApiKey()">🔑 حفظ مفتاح Gemini في قاعدة البيانات</button>
 
@@ -1137,7 +1137,7 @@
 
   /* ==================== نظام منع تكرار السؤال خلال 3 شهور (90 يوم) ==================== */
   const QUESTION_NO_REPEAT_MS = 90 * 24 * 60 * 60 * 1000;
-  const LOCAL_90D_HISTORY_KEY = "church_questions_90d_history_v1";
+  const LOCAL_90D_HISTORY_KEY = "church_questions_90d_history_v2";
 
   let question90dHistory = JSON.parse(localStorage.getItem(LOCAL_90D_HISTORY_KEY) || "{}");
   let synced90dRemoteIds = new Set();
@@ -4501,4 +4501,4 @@
   setInterval(() => pullFromCloud(false), 6000);
 </script>
 </body>
-</html>
+  </html>
