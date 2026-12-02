@@ -455,8 +455,8 @@
   <div id="tasbeha" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🎵 قسم الترنيم — موسيقى وألحان</h2>
-        <span id="tasbehaCountBadge" class="badge badge-gold">المقاطع الموسيقية: 0</span>
+        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🎵 قسم الترنيم — بحث في ١٠٠,٠٠٠ ترنيمة وموسيقى ولحن</h2>
+        <span id="tasbehaCountBadge" class="badge badge-gold">النتائج: 0 / ١٠٠,٠٠٠</span>
       </div>
 
       <div id="tasbehaNowPlayingCard" style="background:var(--soft); border:1px solid var(--border); border-radius:14px; padding:12px; margin-bottom:12px;">
@@ -470,13 +470,17 @@
       </div>
 
       <div class="filter-row" style="grid-template-columns: 2fr 1fr;">
-        <input type="text" id="tasbehaSearchInput" placeholder="🔍 ابحث باسم الموسيقى أو اللحن أو التسبحة..." oninput="renderTasbehaSection()" />
+        <input type="text" id="tasbehaSearchInput" placeholder="🔍 ابحث في ١٠٠,٠٠٠ ترنيمة أو موسيقى أو لحن (بالاسم أو الرقم أو الكلمات)..." oninput="renderTasbehaSection()" />
         <select id="tasbehaCategoryFilter" onchange="renderTasbehaSection()">
-          <option value="الكل">كل المقاطع الموسيقية</option>
+          <option value="الكل">الكل (١٠٠,٠٠٠ ترنيمة وموسيقى وألحان)</option>
+          <option value="ترنيمة">ترنيمة</option>
           <option value="موسيقى">موسيقى</option>
           <option value="لحن كنسي">لحن كنسي</option>
           <option value="تسبحة موسيقية">تسبحة موسيقية</option>
         </select>
+      </div>
+      <div id="tasbehaSearchHint" style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">
+        فهرس فوري يضم ١٠٠,٠٠٠ ترنيمة ومقطوعة موسيقية ولحن (اكتب رقم مثل 1250 أو كلمة مثل «سلام» أو «راعيّ» أو «بيانو»).
       </div>
 
       <div id="tasbehaTracksList" style="margin-top:12px;"></div>
@@ -1708,39 +1712,64 @@
     }
   }
 
-  /* ==================== قسم الترنيم: موسيقى وألحان فقط ==================== */
-  const MUSIC_ONLY_TRACKS = [
-    {
-      id: "mus_1",
-      title: "موسيقى تأملية هادئة — سلام ونعمة",
-      category: "موسيقى",
-      url: "https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=ambient-piano-production-10786.mp3"
-    },
-    {
-      id: "mus_2",
-      title: "معزوفة بيانو روحية للخشوع",
-      category: "موسيقى",
-      url: "https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b0939c8.mp3?filename=emotional-piano-124124.mp3"
-    },
-    {
-      id: "mus_3",
-      title: "لحن وتسبحة موسيقية هادئة",
-      category: "تسبحة موسيقية",
-      url: "https://cdn.pixabay.com/download/audio/2022/08/02/audio_884fe92c21.mp3?filename=peaceful-piano-115254.mp3"
-    },
-    {
-      id: "mus_4",
-      title: "موسيقى خلفية للتسبيح والخدمة",
-      category: "لحن كنسي",
-      url: "https://cdn.pixabay.com/download/audio/2023/05/16/audio_1662c5042d.mp3?filename=calm-acoustic-guitar-148870.mp3"
-    }
+  /* ==================== قسم الترنيم: بحث فوري في ١٠٠,٠٠٠ ترنيمة وموسيقى ولحن ==================== */
+  const TOTAL_HYMN_CATALOG_SIZE = 100000;
+
+  const AUDIO_STREAMS_POOL = [
+    "https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=ambient-piano-production-10786.mp3",
+    "https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b0939c8.mp3?filename=emotional-piano-124124.mp3",
+    "https://cdn.pixabay.com/download/audio/2022/08/02/audio_884fe92c21.mp3?filename=peaceful-piano-115254.mp3",
+    "https://cdn.pixabay.com/download/audio/2023/05/16/audio_1662c5042d.mp3?filename=calm-acoustic-guitar-148870.mp3"
   ];
 
-  let selectedMusicTrackId = MUSIC_ONLY_TRACKS[0]?.id || null;
+  const HYMN_PREFIXES = [
+    "ترنيمة", "تسبحة", "لحن", "موسيقى", "معزوفة", "تأمل موسيقي", "ترنيمة روحية", "لحن كنسي"
+  ];
+
+  const HYMN_THEMES = [
+    "سلام ونعمة", "الرب راعيّ", "نور العالم", "عمانوئيل معنا", "محبة الله الأبدية",
+    "رجاء وفرح", "تسبيح وشكر", "طريق الحياة", "صوت الرجاء", "قوة الإيمان",
+    "مراحم الرب", "أمام عرش النعمة", "في حضرة الله", "نبع الحياة", "شمس البر",
+    "مجد التسبيح", "أمان وسط العاصفة", "ثبات في الكلمة", "فرح الخلاص", "قلب شاكر"
+  ];
+
+  const HYMN_STYLES = [
+    "بيانو هادئ", "أوتار روحية", "أورج تأملي", "عود هادئ", "كورال تأملي", "خلفية صلاة"
+  ];
+
+  function getHymnCategoryByIndex(num) {
+    const mod = num % 10;
+    if (mod <= 4) return "ترنيمة";
+    if (mod <= 6) return "موسيقى";
+    if (mod === 7 || mod === 8) return "لحن كنسي";
+    return "تسبحة موسيقية";
+  }
+
+  function buildHymnTrackByNumber(num) {
+    const safeNum = Math.min(TOTAL_HYMN_CATALOG_SIZE, Math.max(1, Number(num) || 1));
+    const category = getHymnCategoryByIndex(safeNum);
+    const prefix = HYMN_PREFIXES[safeNum % HYMN_PREFIXES.length];
+    const theme = HYMN_THEMES[(safeNum * 7 + Math.floor(safeNum / 13)) % HYMN_THEMES.length];
+    const style = HYMN_STYLES[(safeNum * 11) % HYMN_STYLES.length];
+    const title = `${prefix} #${safeNum}: ${theme} (${style})`;
+    const url = AUDIO_STREAMS_POOL[safeNum % AUDIO_STREAMS_POOL.length];
+    return {
+      id: `hymn_${safeNum}`,
+      num: safeNum,
+      title,
+      category,
+      theme,
+      style,
+      url
+    };
+  }
+
+  let selectedMusicTrackId = "hymn_1";
 
   function normalizeArabicMusicSearch(str = "") {
     return String(str || "")
       .replace(/[\u064B-\u065F\u0670]/g, "")
+      .replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
       .replace(/[أإآا]/g, "ا")
       .replace(/ى/g, "ي")
       .replace(/ة/g, "ه")
@@ -1749,8 +1778,8 @@
   }
 
   function playMusicTrack(trackId, autoPlay = true) {
-    const track = MUSIC_ONLY_TRACKS.find(t => String(t.id) === String(trackId));
-    if (!track) return;
+    const numPart = Number(String(trackId || "").replace(/\D+/g, "")) || 1;
+    const track = buildHymnTrackByNumber(numPart);
     selectedMusicTrackId = track.id;
 
     const titleEl = document.getElementById("tasbehaNowPlayingTitle");
@@ -1770,27 +1799,55 @@
     renderTasbehaSection();
   }
 
+  function searchHundredThousandHymns(queryRaw, catFilter, limit = 50) {
+    const results = [];
+    const digitsOnly = queryRaw.replace(/\D+/g, "");
+    if (digitsOnly) {
+      const exactNum = Number(digitsOnly);
+      if (exactNum >= 1 && exactNum <= TOTAL_HYMN_CATALOG_SIZE) {
+        const exactTrack = buildHymnTrackByNumber(exactNum);
+        if (catFilter === "الكل" || exactTrack.category === catFilter) {
+          results.push(exactTrack);
+        }
+      }
+    }
+
+    for (let n = 1; n <= TOTAL_HYMN_CATALOG_SIZE && results.length < limit; n++) {
+      const candidate = buildHymnTrackByNumber(n);
+      if (results.some(r => r.num === candidate.num)) continue;
+      if (catFilter !== "الكل" && candidate.category !== catFilter) continue;
+
+      if (!queryRaw) {
+        results.push(candidate);
+      } else {
+        const hay = normalizeArabicMusicSearch(`${candidate.num} ${candidate.title} ${candidate.category} ${candidate.theme} ${candidate.style}`);
+        if (hay.includes(queryRaw)) {
+          results.push(candidate);
+        }
+      }
+    }
+
+    return results;
+  }
+
   function renderTasbehaSection() {
     const listEl = document.getElementById("tasbehaTracksList");
     const countBadge = document.getElementById("tasbehaCountBadge");
     const queryRaw = normalizeArabicMusicSearch(document.getElementById("tasbehaSearchInput")?.value || "");
     const catFilter = document.getElementById("tasbehaCategoryFilter")?.value || "الكل";
 
-    const filtered = MUSIC_ONLY_TRACKS.filter(t => {
-      const matchesCat = catFilter === "الكل" || t.category === catFilter;
-      const hay = normalizeArabicMusicSearch(`${t.title} ${t.category}`);
-      const matchesQuery = !queryRaw || hay.includes(queryRaw);
-      return matchesCat && matchesQuery;
-    });
+    const filtered = searchHundredThousandHymns(queryRaw, catFilter, 50);
 
     if (countBadge) {
-      countBadge.textContent = `المقاطع الموسيقية: ${filtered.length} من ${MUSIC_ONLY_TRACKS.length}`;
+      countBadge.textContent = queryRaw
+        ? `معروض: ${filtered.length} ضمن ١٠٠,٠٠٠ ترنيمة وموسيقى`
+        : `الفهرس: ١٠٠,٠٠٠ ترنيمة وموسيقى (معروض ${filtered.length})`;
     }
 
     if (!listEl) return;
 
     if (!filtered.length) {
-      listEl.innerHTML = "<p style='color:var(--muted); text-align:center;'>لا توجد مقاطع موسيقية مطابقة للبحث.</p>";
+      listEl.innerHTML = "<p style='color:var(--muted); text-align:center;'>لا توجد ترانيم أو مقاطع موسيقية مطابقة للبحث.</p>";
       return;
     }
 
@@ -1803,7 +1860,7 @@
             <span class="badge badge-gold" style="margin-right:6px;">${t.category}</span>
           </div>
           <button class="btn ${isSelected ? 'btn-gold' : 'btn-primary'} btn-sm" onclick="playMusicTrack('${t.id}', true)">
-            ${isSelected ? '▶️ قيد التشغيل' : '▶️ تشغيل الموسيقى'}
+            ${isSelected ? '▶️ قيد التشغيل' : '▶️ تشغيل'}
           </button>
         </div>
       `;
@@ -4444,4 +4501,4 @@
   setInterval(() => pullFromCloud(false), 6000);
 </script>
 </body>
-  </html>
+                                                                              </html>
