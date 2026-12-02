@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="r84XIlkn0rXdCZby-eZB_FANKx6DYwJOSHrX493YDJw" />
   <meta name="robots" content="index, follow" />
-  <meta name="description" content="الموقع الرسمي لمنصة الكنيسة الرسولية الأولى بالعزية (الكنيسه الرسوليه الاولي بالعزيه): صفحة ١٠٠ سؤال المستقلة، صفحة المسابقة المستقلة، بطولة كأس العالم، متابعة الحضور والغياب، الريلز، الشرائح، ومميزات المنصة." />
+  <meta name="description" content="الموقع الرسمي لمنصة الكنيسة الرسولية الأولى بالعزية (الكنيسه الرسوليه الاولي بالعزيه): صفحة ١٠٠ سؤال المستقلة، صفحة المسابقة المستقلة، بطولة كأس العالم، متابعة الحضور والغياب، الريلز، الشرائح، الموسيقى والتسابيح، ومميزات المنصة." />
   <link rel="canonical" href="https://fady-12.github.io/The-church-/" />
 
   <meta property="og:type" content="website" />
@@ -94,11 +94,11 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px; border: 1px solid var(--border);
     }
     @media (min-width: 760px) {
-      .tabs { grid-template-columns: repeat(11, 1fr); }
+      .tabs { grid-template-columns: repeat(12, 1fr); }
     }
     .tab-btn {
       border: none; background: transparent; padding: 9px 4px; border-radius: 10px;
-      font-weight: 700; font-size: 0.7rem; color: var(--muted); cursor: pointer; transition: 0.2s;
+      font-weight: 700; font-size: 0.68rem; color: var(--muted); cursor: pointer; transition: 0.2s;
     }
     .tab-btn.active { background: var(--primary); color: #fff; }
 
@@ -156,7 +156,6 @@
       background: #020617; border: 1px solid rgba(255,255,255,0.15);
       display: flex; align-items: center; justify-content: center; position: relative;
     }
-    .reel-media-frame iframe, .reel-media-frame video { width: 100%; height: 100%; border: none; object-fit: cover; }
     .reel-story-card {
       width: 100%; height: 100%; padding: 20px;
       background: radial-gradient(circle at top, #1e3a8a, #0f172a);
@@ -261,6 +260,7 @@
     <button class="tab-btn active" onclick="switchTab('register', this)">👤 العضوية</button>
     <button class="tab-btn" onclick="switchTab('features', this)">⭐ المميزات</button>
     <button class="tab-btn" onclick="switchTab('reels', this)">🎬 ريلز</button>
+    <button class="tab-btn" onclick="switchTab('tasbeha', this)">🎵 التسبحة</button>
     <button class="tab-btn" onclick="switchTab('slides', this)">🖼️ شرائح (PPT)</button>
     <button class="tab-btn" onclick="switchTab('quiz100', this)">💯 ١٠٠ سؤال</button>
     <button class="tab-btn" onclick="switchTab('quiz', this)">📖 المسابقة</button>
@@ -322,10 +322,10 @@
         <div class="prayer-item" style="flex-direction:column; align-items:flex-start; gap:6px;">
           <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
             <strong>💯 صفحة ١٠٠ سؤال المستقلة</strong>
-            <span class="badge badge-ok">ذكي ومتجدد</span>
+            <span class="badge badge-ok">بدون تكرار ٣ شهور</span>
           </div>
           <small style="color:var(--muted);">
-            ١٠٠ سؤال بمراحل صعوبة متعددة مع توليد ذكي وتغيير عشوائي لترتيب الاختيارات تلقائياً.
+            ١٠٠ سؤال بمراحل صعوبة متعددة مع منع تكرار السؤال نفسه خلال ٩٠ يوماً وخلط عشوائي لترتيب الاختيارات تلقائياً.
           </small>
         </div>
 
@@ -361,45 +361,45 @@
 
         <div class="prayer-item" style="flex-direction:column; align-items:flex-start; gap:6px;">
           <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
-            <strong>🎬 الريلز والشرائح والمساعد الذكي</strong>
-            <span class="badge badge-ok">محتوى متكامل</span>
+            <strong>🎬 ريلز داخلية وموسيقى وألحان</strong>
+            <span class="badge badge-ok">محتوى مباشر</span>
           </div>
           <small style="color:var(--muted);">
-            تصفح الريلز والمفضلة، عرض الشرائح، ومساعد ذكي للإجابة على مختلف الأسئلة.
+            ريلز داخلية مباشرة دون فتح روابط خارجية، وقسم موسيقى وألحان وتسابيح مع مشغل صوتي وبحث فوري.
           </small>
         </div>
 
         <div class="prayer-item" style="flex-direction:column; align-items:flex-start; gap:6px;">
           <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
-            <strong>💬 دردشة وطلبات صلاة</strong>
+            <strong>💬 دردشة وطلبات صلاة ومساعد ذكي</strong>
             <span class="badge badge-gold">تواصل مباشر</span>
           </div>
           <small style="color:var(--muted);">
-            مساحة للتفاعل اليومي وإرسال طلبات الصلاة للخادم بسهولة.
+            مساحة للتفاعل اليومي وإرسال طلبات الصلاة للخادم مع مساعد ذكي للإجابة على مختلف الأسئلة.
           </small>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 3. الريلز -->
+  <!-- 3. الريلز: عرض داخلي مباشر بدون فتح روابط -->
   <div id="reels" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🎬 ريلز وتفاسير (تصفح داخلي متواصل)</h2>
-        <span id="reelIndexBadge" class="badge badge-gold">ريل 1 من 1</span>
+        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🎬 ريلز مسيحية داخلية</h2>
+        <span id="reelIndexBadge" class="badge badge-gold">ريل 1 من 4</span>
       </div>
 
       <div class="filter-row" style="grid-template-columns: 2fr 1fr;">
         <select id="reelCategoryFilter" onchange="currentReelIdx = 0; renderReelsSection();">
-          <option value="الكل">كل التصنيفات (تفسير، تأمل، ميلاد، خدمة)</option>
+          <option value="الكل">كل التصنيفات المسيحية (تأمل، تفسير، خدمة، ميلاد)</option>
           <option value="المفضلة">⭐ المفضلة المحفوظة</option>
-          <option value="تفسير">تفسير كتابي</option>
           <option value="تأمل">تأمل روحي</option>
-          <option value="ميلاد">الميلاد</option>
-          <option value="خدمة">الخدمة والحياة المسيحية</option>
+          <option value="تفسير">تفسير وآيات</option>
+          <option value="خدمة">الخدمة والتشجيع</option>
+          <option value="ميلاد">تسابيح ورسائل</option>
         </select>
-        <button class="btn btn-gold btn-sm" id="favReelBtn" onclick="toggleFavoriteCurrentReel()">⭐ أضف للمفضلة</button>
+        <button class="btn btn-gold btn-sm" id="favReelBtn" onclick="toggleFavoriteCurrentReel()">☆ أضف للمفضلة</button>
       </div>
 
       <div class="reel-viewer-box" id="reelViewerBox">
@@ -407,7 +407,7 @@
           <div class="reel-progress-fill" id="reelProgressFill" style="width: 25%;"></div>
         </div>
         <div class="reel-media-frame" id="reelMediaFrame"></div>
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:6px;">
           <strong id="reelCurrentTitle" style="font-size:1.05rem;"></strong>
           <span id="reelCurrentCatBadge" class="badge badge-gold"></span>
         </div>
@@ -423,35 +423,67 @@
     </div>
 
     <div class="card">
-      <h2>➕ إضافة ريل أو تفسير داخل المتصفح</h2>
+      <h2>➕ إضافة ريل تأمل / آية مسيحية داخلية</h2>
       <div class="form-group">
-        <label>عنوان الريل / التفسير</label>
-        <input type="text" id="newReelTitle" placeholder="مثال: تفسير مزمور 23 - الرب راعي" />
+        <label>عنوان الريل المسيحي</label>
+        <input type="text" id="newReelTitle" placeholder="مثال: آية اليوم وتأمل قصير" />
       </div>
       <div class="grid-2">
         <div class="form-group">
           <label>التصنيف</label>
           <select id="newReelCategory">
-            <option value="تفسير">تفسير</option>
             <option value="تأمل">تأمل</option>
-            <option value="ميلاد">ميلاد</option>
+            <option value="تفسير">تفسير</option>
             <option value="خدمة">خدمة</option>
+            <option value="ميلاد">ميلاد</option>
           </select>
         </div>
         <div class="form-group">
-          <label>رابط فيديو (YouTube / Shorts / رابط فيديو مباشر MP4 - اختياري)</label>
-          <input type="url" id="newReelUrl" placeholder="https://www.youtube.com/shorts/... أو رابط .mp4" />
+          <label>شاهد كتابي أو آية مختصرة</label>
+          <input type="text" id="newReelVerseTag" placeholder="مثال: مزمور 23: 1 أو فيلبي 4: 13" />
         </div>
       </div>
       <div class="form-group">
-        <label>آية أو فكرة أو تفسير الريل</label>
-        <textarea id="newReelNotes" rows="2" placeholder="اكتب التفسير أو الفكرة التي تظهر داخل الريل..."></textarea>
+        <label>نص الريل أو التأمل الروحي</label>
+        <textarea id="newReelNotes" rows="3" placeholder="اكتب التأمل أو الفكرة أو الكلمات التي تُعرض داخل الريل..."></textarea>
       </div>
-      <button class="btn btn-success" onclick="addNewChristianReel()">💾 حفظ وإضافة الريل للتصفح</button>
+      <button class="btn btn-success" onclick="addNewChristianReel()">💾 حفظ وإضافة الريل الداخلي</button>
     </div>
   </div>
 
-  <!-- 4. الصور والعروض التقديمية -->
+  <!-- 4. قسم التسبحة والألحان: موسيقى وألحان فقط -->
+  <div id="tasbeha" class="section">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🎵 قسم الترنيم — موسيقى وألحان</h2>
+        <span id="tasbehaCountBadge" class="badge badge-gold">المقاطع الموسيقية: 0</span>
+      </div>
+
+      <div id="tasbehaNowPlayingCard" style="background:var(--soft); border:1px solid var(--border); border-radius:14px; padding:12px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong id="tasbehaNowPlayingTitle">اختر مقطعاً موسيقياً أو لحناً للاستماع</strong>
+          <span id="tasbehaNowPlayingCat" class="badge badge-gold">موسيقى</span>
+        </div>
+        <div id="tasbehaMainPlayerBox" style="margin-top:10px;">
+          <audio id="tasbehaMainAudio" controls style="width:100%;"></audio>
+        </div>
+      </div>
+
+      <div class="filter-row" style="grid-template-columns: 2fr 1fr;">
+        <input type="text" id="tasbehaSearchInput" placeholder="🔍 ابحث باسم الموسيقى أو اللحن أو التسبحة..." oninput="renderTasbehaSection()" />
+        <select id="tasbehaCategoryFilter" onchange="renderTasbehaSection()">
+          <option value="الكل">كل المقاطع الموسيقية</option>
+          <option value="موسيقى">موسيقى</option>
+          <option value="لحن كنسي">لحن كنسي</option>
+          <option value="تسبحة موسيقية">تسبحة موسيقية</option>
+        </select>
+      </div>
+
+      <div id="tasbehaTracksList" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- 5. الصور والعروض التقديمية -->
   <div id="slides" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
@@ -517,7 +549,7 @@
     </div>
   </div>
 
-  <!-- 5. صفحة ١٠٠ سؤال المستقلة بذاتها -->
+  <!-- 6. صفحة ١٠٠ سؤال المستقلة بذاتها -->
   <div id="quiz100" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -566,7 +598,7 @@
     </div>
   </div>
 
-  <!-- 6. قسم المسابقة المستقل بذاته -->
+  <!-- 7. قسم المسابقة المستقل بذاته -->
   <div id="quiz" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -671,7 +703,7 @@
     </div>
   </div>
 
-  <!-- 7. كأس العالم للكنيسة -->
+  <!-- 8. كأس العالم للكنيسة -->
   <div id="worldcup" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -736,7 +768,7 @@
     </div>
   </div>
 
-  <!-- 8. المساعد الذكي الشامل -->
+  <!-- 9. المساعد الذكي الشامل -->
   <div id="assistant" class="section">
     <div class="card">
       <h2>🤖 المساعد الذكي (اسأل في أي سؤال أو موضوع)</h2>
@@ -763,7 +795,7 @@
     </div>
   </div>
 
-  <!-- 9. المتصدرين -->
+  <!-- 10. المتصدرين -->
   <div id="leaderboard" class="section">
     <div class="card">
       <h2>🏆 لوحة المتصدرين</h2>
@@ -772,7 +804,7 @@
     </div>
   </div>
 
-  <!-- 10. الدردشة وطلبات الصلاة -->
+  <!-- 11. الدردشة وطلبات الصلاة -->
   <div id="chat" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
@@ -809,7 +841,7 @@
     </div>
   </div>
 
-  <!-- 11. لوحة تحكم الخادم وقائمة الخدام -->
+  <!-- 12. لوحة تحكم الخادم وقائمة الخدام -->
   <div id="admin" class="section">
     <div id="adminPassGateScreen" class="card">
       <h2>🔐 دخول لوحة الخادم وقائمة الخدام</h2>
@@ -1097,6 +1129,103 @@
 
   if (localStorage.getItem("church_dark_mode") === "1") {
     document.body.classList.add("dark");
+  }
+
+  /* ==================== نظام منع تكرار السؤال خلال 3 شهور (90 يوم) ==================== */
+  const QUESTION_NO_REPEAT_MS = 90 * 24 * 60 * 60 * 1000;
+  const LOCAL_90D_HISTORY_KEY = "church_questions_90d_history_v1";
+
+  let question90dHistory = JSON.parse(localStorage.getItem(LOCAL_90D_HISTORY_KEY) || "{}");
+  let synced90dRemoteIds = new Set();
+
+  function normalizeQuestionFingerprint(qText = "") {
+    return String(qText || "")
+      .replace(/^\[[^\]]+\]\s*/g, "")
+      .replace(/^\([^)]+\)\s*/g, "")
+      .replace(/^سؤال\s+كأس\s+العالم\s*#\d+\s*(\(إضافي\))?\s*:?\s*/gi, "")
+      .replace(/[\u064B-\u065F\u0670]/g, "")
+      .replace(/[أإآا]/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/ة/g, "ه")
+      .replace(/[^\p{L}\p{N}\s]/gu, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+  }
+
+  function saveLocal90dHistory() {
+    const now = Date.now();
+    const cleaned = {};
+    Object.entries(question90dHistory || {}).forEach(([fp, ts]) => {
+      if (fp && typeof ts === "number" && (now - ts) <= QUESTION_NO_REPEAT_MS) {
+        cleaned[fp] = ts;
+      }
+    });
+    question90dHistory = cleaned;
+    localStorage.setItem(LOCAL_90D_HISTORY_KEY, JSON.stringify(question90dHistory));
+  }
+
+  function isQuestionAskedInLast3Months(qText) {
+    saveLocal90dHistory();
+    const fp = normalizeQuestionFingerprint(qText);
+    if (!fp) return false;
+    const lastSeen = question90dHistory[fp];
+    return typeof lastSeen === "number" && (Date.now() - lastSeen) < QUESTION_NO_REPEAT_MS;
+  }
+
+  function getQuestionLastSeenTimestamp(qText) {
+    const fp = normalizeQuestionFingerprint(qText);
+    return typeof question90dHistory[fp] === "number" ? question90dHistory[fp] : 0;
+  }
+
+  async function markQuestionAskedFor3Months(qText) {
+    const fp = normalizeQuestionFingerprint(qText);
+    if (!fp) return;
+    const now = Date.now();
+    question90dHistory[fp] = now;
+    saveLocal90dHistory();
+
+    const syncKey = `${fp}_${Math.floor(now / (1000 * 60 * 60 * 24))}`;
+    if (synced90dRemoteIds.has(syncKey)) return;
+    synced90dRemoteIds.add(syncKey);
+
+    try {
+      await sbFetch("messages", "", "POST", [{
+        sender: "QUESTION_90D_HISTORY",
+        text: JSON.stringify({ fp, seenAt: now }),
+        time: todayKey
+      }]);
+    } catch (_) {}
+  }
+
+  function filterQuestionsNotIn3Months(pool = []) {
+    const seenInBatch = new Set();
+    const fresh = [];
+    const fallbackPool = [];
+
+    pool.forEach(item => {
+      const fp = normalizeQuestionFingerprint(item?.q || "");
+      if (!fp) return;
+      if (seenInBatch.has(fp)) return;
+      seenInBatch.add(fp);
+
+      if (!isQuestionAskedInLast3Months(item.q)) {
+        fresh.push(item);
+      } else {
+        fallbackPool.push(item);
+      }
+    });
+
+    if (fresh.length > 0) return fresh;
+    return fallbackPool.sort((a, b) => getQuestionLastSeenTimestamp(a.q) - getQuestionLastSeenTimestamp(b.q));
+  }
+
+  function pickNonRepeatingQuestionFromPool(pool = [], excludeText = "") {
+    const excludeFp = normalizeQuestionFingerprint(excludeText);
+    const candidates = pool.filter(item => normalizeQuestionFingerprint(item?.q || "") !== excludeFp);
+    const source = candidates.length > 0 ? candidates : pool;
+    const nonRepeating = filterQuestionsNotIn3Months(source);
+    return nonRepeating[0] || source[0] || null;
   }
 
   function shuffleArrayFisherYates(arr) {
@@ -1417,55 +1546,40 @@
     }
   }
 
-  /* ==================== الريلز ==================== */
+  /* ==================== الريلز: عرض داخلي مباشر بدون فتح روابط ==================== */
   const DEFAULT_CHRISTIAN_REELS = [
     {
-      id: "r1",
-      title: "تفسير مزمور 23: «الرب راعيّ فلا يعوزني شيء»",
-      category: "تفسير",
-      url: "",
-      notes: "الرب يعتني بكل احتياج روحي ومادي في حياتنا. عندما يكون هو الراعي، يهدينا إلى مياه الراحة ويعيد نفوسنا مهما اشتدت الظروف."
-    },
-    {
-      id: "r2",
-      title: "معنى الميلاد وعمانوئيل (متى 1: 23)",
-      category: "ميلاد",
-      url: "",
-      notes: "عمانوئيل يعني «الله معنا». رسالة الميلاد الحقيقي هي أن الله قريب من بيتك وقلبك وحاضر وسط كل خطواتك."
-    },
-    {
-      id: "r3",
-      title: "تأمل في يوحنا 15: الثبات في الكرمة",
+      id: "in_r1",
+      title: "تأمل في مزمور 23: «الرب راعيّ»",
       category: "تأمل",
-      url: "",
-      notes: "«اثْبُتُوا فِيَّ وَأَنَا أَيْضًا فِيكُمْ». الثمر الروحي الحقيقي يبدأ من علاقة يومية ثابتة مع المسيح في الصلاة والكلمة."
+      verseTag: "مزمور 23: 1",
+      notes: "عندما يكون الرب راعياً لحياتك، لا يتركك في قلق أو فراغ. يقودك في طريق السلام ويعيد نفسك مهما تعبت من الطريق."
     },
     {
-      id: "r4",
-      title: "رسالة خدمة وشباب: فرح وسلام في وسط اليوم",
+      id: "in_r2",
+      title: "قوة في المسيح لكل يوم",
       category: "خدمة",
-      url: "",
-      notes: "«اِفْرَحُوا فِي الرَّبِّ كُلَّ حِينٍ». الخدمة والشركة مع إخوتك في الكنيسة بتجدد طاقتك وبتخلي قلبك مليان رجاء."
+      verseTag: "فيلبي 4: 13",
+      notes: "«أَسْتَطِيعُ كُلَّ شَيْءٍ فِي الْمَسِيحِ الَّذِي يُقَوِّينِي». القوة الحقيقية ليست في ظروفك، بل في الذي يسندك كل لحظة."
+    },
+    {
+      id: "in_r3",
+      title: "عمانوئيل: الله معنا وسط كل خطوة",
+      category: "ميلاد",
+      verseTag: "متى 1: 23",
+      notes: "فرح الميلاد يبدأ عندما ندرك أن الله ليس بعيداً عنا، بل حاضر معنا ليمنحنا رجاءً وسلاماً ونوراً يبدد كل ظلمة."
+    },
+    {
+      id: "in_r4",
+      title: "الثبات في كلمة الله",
+      category: "تفسير",
+      verseTag: "يوحنا 15: 5",
+      notes: "«أَنَا الْكَرْمَةُ وَأَنْتُمُ الْأَغْصَانُ». الثمر الروحي والبركة ينموان عندما نبقى متصلين بالرب في الصلاة والكلمة."
     }
   ];
 
   let currentReelIdx = 0;
   let favoriteReelIds = JSON.parse(localStorage.getItem("church_fav_reels") || "[]");
-
-  function extractYouTubeEmbedUrl(url) {
-    if (!url) return "";
-    const shortsMatch = url.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{6,})/);
-    if (shortsMatch) return `https://www.youtube.com/embed/${shortsMatch[1]}?autoplay=0&rel=0`;
-    const watchMatch = url.match(/[?&]v=([a-zA-Z0-9_-]{6,})/);
-    if (watchMatch) return `https://www.youtube.com/embed/${watchMatch[1]}?autoplay=0&rel=0`;
-    const shortLink = url.match(/youtu\.be\/([a-zA-Z0-9_-]{6,})/);
-    if (shortLink) return `https://www.youtube.com/embed/${shortLink[1]}?autoplay=0&rel=0`;
-    return "";
-  }
-
-  function isDirectVideoFile(url) {
-    return /\.(mp4|webm|ogg)(\?.*)?$/i.test(url || "");
-  }
 
   function getFilteredReels() {
     const catFilter = document.getElementById("reelCategoryFilter")?.value || "الكل";
@@ -1527,21 +1641,15 @@
     catBadge.textContent = item.category;
     notesEl.textContent = item.notes || "";
 
-    const ytEmbed = extractYouTubeEmbedUrl(item.url);
-    if (ytEmbed) {
-      frame.innerHTML = `<iframe src="${ytEmbed}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-    } else if (isDirectVideoFile(item.url)) {
-      frame.innerHTML = `<video src="${item.url}" controls playsinline></video>`;
-    } else {
-      frame.innerHTML = `
-        <div class="reel-story-card">
-          <span class="badge badge-gold" style="align-self:center;">${item.category}</span>
-          <div style="font-size:1.12rem; font-weight:800; color:#fde68a;">${item.title}</div>
-          <div style="font-size:0.95rem; line-height:1.7; color:#f1f5f9;">${item.notes || ""}</div>
-          <div style="font-size:0.78rem; color:#94a3b8; margin-top:6px;">اضغط «الريل التالي» للتصفح داخل المنصة</div>
-        </div>
-      `;
-    }
+    frame.innerHTML = `
+      <div class="reel-story-card">
+        <span class="badge badge-gold" style="align-self:center;">${item.category}</span>
+        ${item.verseTag ? `<div style="font-size:0.9rem; font-weight:700; color:#93c5fd;">📖 ${item.verseTag}</div>` : ""}
+        <div style="font-size:1.12rem; font-weight:800; color:#fde68a;">${item.title}</div>
+        <div style="font-size:0.96rem; line-height:1.75; color:#f1f5f9; white-space:pre-line;">${item.notes || ""}</div>
+        <div style="font-size:0.78rem; color:#94a3b8; margin-top:6px;">تصفح داخلي مباشر • اضغط «الريل التالي»</div>
+      </div>
+    `;
 
     switcher.innerHTML = list.map((r, i) => `
       <button class="btn ${i === currentReelIdx ? 'btn-gold' : 'btn-dark'} btn-sm" onclick="currentReelIdx = ${i}; renderReelsSection();">
@@ -1567,19 +1675,19 @@
   async function addNewChristianReel() {
     const title = document.getElementById("newReelTitle").value.trim();
     const category = document.getElementById("newReelCategory").value;
-    const url = document.getElementById("newReelUrl").value.trim();
+    const verseTag = document.getElementById("newReelVerseTag")?.value.trim() || "";
     const notes = document.getElementById("newReelNotes").value.trim();
 
     if (!title && !notes) {
-      alert("برجاء إدخال عنوان الريل أو الشرح.");
+      alert("برجاء إدخال عنوان الريل أو نص التأمل.");
       return;
     }
 
     const payloadObj = {
-      id: "reel_" + Date.now(),
-      title: title || "ريل روحي وتفسير",
+      id: "in_reel_" + Date.now(),
+      title: title || "تأمل روحي داخلي",
       category,
-      url,
+      verseTag,
       notes
     };
 
@@ -1590,14 +1698,116 @@
         time: currentUser?.name || currentAdminName || "عضو"
       }]);
       document.getElementById("newReelTitle").value = "";
-      document.getElementById("newReelUrl").value = "";
+      if (document.getElementById("newReelVerseTag")) document.getElementById("newReelVerseTag").value = "";
       document.getElementById("newReelNotes").value = "";
       currentReelIdx = 0;
       await pullFromCloud(false);
-      alert("✅ تم إضافة الريل للتصفح الداخلي بنجاح!");
+      alert("✅ تم إضافة الريل الداخلي بنجاح!");
     } catch (err) {
       alert("تعذر حفظ الريل: " + err.message);
     }
+  }
+
+  /* ==================== قسم الترنيم: موسيقى وألحان فقط ==================== */
+  const MUSIC_ONLY_TRACKS = [
+    {
+      id: "mus_1",
+      title: "موسيقى تأملية هادئة — سلام ونعمة",
+      category: "موسيقى",
+      url: "https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=ambient-piano-production-10786.mp3"
+    },
+    {
+      id: "mus_2",
+      title: "معزوفة بيانو روحية للخشوع",
+      category: "موسيقى",
+      url: "https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b0939c8.mp3?filename=emotional-piano-124124.mp3"
+    },
+    {
+      id: "mus_3",
+      title: "لحن وتسبحة موسيقية هادئة",
+      category: "تسبحة موسيقية",
+      url: "https://cdn.pixabay.com/download/audio/2022/08/02/audio_884fe92c21.mp3?filename=peaceful-piano-115254.mp3"
+    },
+    {
+      id: "mus_4",
+      title: "موسيقى خلفية للتسبيح والخدمة",
+      category: "لحن كنسي",
+      url: "https://cdn.pixabay.com/download/audio/2023/05/16/audio_1662c5042d.mp3?filename=calm-acoustic-guitar-148870.mp3"
+    }
+  ];
+
+  let selectedMusicTrackId = MUSIC_ONLY_TRACKS[0]?.id || null;
+
+  function normalizeArabicMusicSearch(str = "") {
+    return String(str || "")
+      .replace(/[\u064B-\u065F\u0670]/g, "")
+      .replace(/[أإآا]/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/ة/g, "ه")
+      .toLowerCase()
+      .trim();
+  }
+
+  function playMusicTrack(trackId, autoPlay = true) {
+    const track = MUSIC_ONLY_TRACKS.find(t => String(t.id) === String(trackId));
+    if (!track) return;
+    selectedMusicTrackId = track.id;
+
+    const titleEl = document.getElementById("tasbehaNowPlayingTitle");
+    const catEl = document.getElementById("tasbehaNowPlayingCat");
+    const audioEl = document.getElementById("tasbehaMainAudio");
+
+    if (titleEl) titleEl.textContent = `🎶 ${track.title}`;
+    if (catEl) catEl.textContent = track.category;
+    if (audioEl && track.url) {
+      if (audioEl.src !== track.url) {
+        audioEl.src = track.url;
+      }
+      if (autoPlay) {
+        audioEl.play().catch(() => {});
+      }
+    }
+    renderTasbehaSection();
+  }
+
+  function renderTasbehaSection() {
+    const listEl = document.getElementById("tasbehaTracksList");
+    const countBadge = document.getElementById("tasbehaCountBadge");
+    const queryRaw = normalizeArabicMusicSearch(document.getElementById("tasbehaSearchInput")?.value || "");
+    const catFilter = document.getElementById("tasbehaCategoryFilter")?.value || "الكل";
+
+    const filtered = MUSIC_ONLY_TRACKS.filter(t => {
+      const matchesCat = catFilter === "الكل" || t.category === catFilter;
+      const hay = normalizeArabicMusicSearch(`${t.title} ${t.category}`);
+      const matchesQuery = !queryRaw || hay.includes(queryRaw);
+      return matchesCat && matchesQuery;
+    });
+
+    if (countBadge) {
+      countBadge.textContent = `المقاطع الموسيقية: ${filtered.length} من ${MUSIC_ONLY_TRACKS.length}`;
+    }
+
+    if (!listEl) return;
+
+    if (!filtered.length) {
+      listEl.innerHTML = "<p style='color:var(--muted); text-align:center;'>لا توجد مقاطع موسيقية مطابقة للبحث.</p>";
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(t => {
+      const isSelected = String(t.id) === String(selectedMusicTrackId);
+      return `
+        <div class="prayer-item" style="${isSelected ? 'border-color: var(--gold);' : ''}">
+          <div>
+            <strong>🎵 ${t.title}</strong>
+            <span class="badge badge-gold" style="margin-right:6px;">${t.category}</span>
+          </div>
+          <button class="btn ${isSelected ? 'btn-gold' : 'btn-primary'} btn-sm" onclick="playMusicTrack('${t.id}', true)">
+            ${isSelected ? '▶️ قيد التشغيل' : '▶️ تشغيل الموسيقى'}
+          </button>
+        </div>
+      `;
+    }).join("");
   }
 
   async function loginWithGoogleAccount() {
@@ -1975,9 +2185,11 @@
             for (const item of parsed) {
               if (collected.length >= safeCount) break;
               if (item && item.q && Array.isArray(item.opts) && item.opts.length >= 4) {
+                const candidateQ = `[كأس العالم • AI] ${String(item.q).trim()}`;
+                if (isQuestionAskedInLast3Months(candidateQ)) continue;
                 const randomized = randomizeAiQuestionOptions(item);
                 collected.push({
-                  q: `[كأس العالم • AI] ${randomized.q}`,
+                  q: candidateQ,
                   opts: randomized.opts.slice(0, 4),
                   a: Number(randomized.a) || 0
                 });
@@ -1989,9 +2201,9 @@
     }
 
     const rand = aiSeededRandom(Date.now() % 1000000);
-    const poolCopy = [...WORLD_CUP_AI_BANK];
+    const poolCopy = filterQuestionsNotIn3Months(WORLD_CUP_AI_BANK);
     while (collected.length < safeCount) {
-      const baseItem = poolCopy[Math.floor(rand() * poolCopy.length)];
+      const baseItem = poolCopy[Math.floor(rand() * poolCopy.length)] || WORLD_CUP_AI_BANK[0];
       const randomized = randomizeAiQuestionOptions(baseItem);
       collected.push({
         q: `[كأس العالم • تحدي #${collected.length + 1}] ${randomized.q}`,
@@ -2002,7 +2214,7 @@
 
     await saveQuestionsBatch(collected, "كأس العالم", "WORLDCUP", "wc_ai");
     if (statusEl) {
-      statusEl.textContent = `✅ تم توليد ${collected.length} أسئلة خاصة بكأس العالم (مختلفة عن الـ ١٠٠ سؤال) مع خلط الاختيارات!`;
+      statusEl.textContent = `✅ تم توليد ${collected.length} أسئلة خاصة بكأس العالم (بدون تكرار ٣ شهور) مع خلط الاختيارات!`;
     }
     await pullFromCloud(false);
   }
@@ -2017,7 +2229,8 @@
         try {
           const parsedCached = JSON.parse(cached);
           if (Array.isArray(parsedCached) && parsedCached.length > 0) {
-            dailyQuestions = parsedCached;
+            dailyQuestions = filterQuestionsNotIn3Months(parsedCached);
+            if (!dailyQuestions.length) dailyQuestions = parsedCached;
             renderQuiz100();
             return;
           }
@@ -2034,6 +2247,7 @@
           const batch = await fetchAiBatchForDailyQuiz(apiKey, dayIndex, b, 20);
           for (const item of batch) {
             if (collected.length >= 100) break;
+            if (isQuestionAskedInLast3Months(item.q)) continue;
             const shuffled = shuffleQuestionOptionsDeterministic(item, (dayIndex + 1) * 997 + collected.length * 31);
             collected.push({
               id: `ai_day_${dayIndex}_${collected.length}`,
@@ -2049,7 +2263,7 @@
       }
     }
 
-    const basePool = [...BIBLE_120_BANK, ...EXTRA_BIBLE_80_BANK, ...FULL_QUESTION_REWRITE_BANK];
+    const basePool = filterQuestionsNotIn3Months([...BIBLE_120_BANK, ...EXTRA_BIBLE_80_BANK, ...FULL_QUESTION_REWRITE_BANK]);
     let idxGuard = 0;
     while (collected.length < 100 && basePool.length > 0) {
       const slot = (dayIndex * 137 + idxGuard * 29) % basePool.length;
@@ -2088,6 +2302,7 @@
     const pool = getQuiz100Pool();
     if (current100QuestionIdx >= pool.length) current100QuestionIdx = 0;
     const qObj = pool[current100QuestionIdx];
+    if (qObj?.q) markQuestionAskedFor3Months(qObj.q);
 
     const badge = document.getElementById("q100StageBadge");
     if (badge) badge.textContent = `١٠٠ سؤال • ${stageMeta.badgeText}`;
@@ -2211,9 +2426,8 @@
     const pool = getQuiz100Pool();
     if (!pool.length) return;
     const currentItem = pool[current100QuestionIdx];
-    const currentCleanText = (currentItem?.q || "").replace(/^\([^)]+\)\s*/, "");
-    const basePool = [...BIBLE_120_BANK, ...EXTRA_BIBLE_80_BANK, ...FULL_QUESTION_REWRITE_BANK].filter(x => x.q !== currentCleanText);
-    const chosen = basePool[Math.floor(Math.random() * basePool.length)] || BIBLE_120_BANK[0];
+    const basePool = [...BIBLE_120_BANK, ...EXTRA_BIBLE_80_BANK, ...FULL_QUESTION_REWRITE_BANK];
+    const chosen = pickNonRepeatingQuestionFromPool(basePool, currentItem?.q || "") || BIBLE_120_BANK[0];
     const shuffled = shuffleQuestionOptionsDeterministic(chosen, Date.now());
     pool[current100QuestionIdx] = {
       ...currentItem,
@@ -2222,7 +2436,8 @@
       opts: shuffled.opts,
       a: shuffled.a
     };
-    document.getElementById("q100FeedbackBox").textContent = "🔄 تم استبدال السؤال بسؤال جديد بالكامل!";
+    markQuestionAskedFor3Months(pool[current100QuestionIdx].q);
+    document.getElementById("q100FeedbackBox").textContent = "🔄 تم استبدال السؤال بسؤال جديد لم يُسأل خلال ٣ شهور!";
     renderQuiz100();
   }
 
@@ -2560,7 +2775,8 @@
     const hiddenSenders = [
       "WC_CONTROL", "CUSTOM_Q", "TOPIC_CONTROL", "PASS_CONTROL",
       "GEMINI_KEY", "VERSE_CONTROL", "ANN_CONTROL", "CHRISTIAN_REEL",
-      "SLIDE_DECK", "WC_LOG", "QUIZ_SESSION_CFG", "QUIZ_SOLVER_LOG"
+      "SLIDE_DECK", "WC_LOG", "QUIZ_SESSION_CFG", "QUIZ_SOLVER_LOG",
+      "QUESTION_90D_HISTORY"
     ];
     const visibleMsgs = churchState.messages.filter(m => !hiddenSenders.includes(m.sender));
     if (countBadge) {
@@ -2784,9 +3000,8 @@
     const pool = getActiveQuizPool();
     if (!pool.length) return;
     const currentItem = pool[currentQuestionIdx];
-    const currentCleanText = (currentItem?.q || "").replace(/^\[[^\]]+\]\s*/, "");
-    const basePool = [...BIBLE_120_BANK, ...EXTRA_BIBLE_80_BANK, ...FULL_QUESTION_REWRITE_BANK].filter(x => x.q !== currentCleanText);
-    const chosen = basePool[Math.floor(Math.random() * basePool.length)] || BIBLE_120_BANK[0];
+    const basePool = [...BIBLE_120_BANK, ...EXTRA_BIBLE_80_BANK, ...FULL_QUESTION_REWRITE_BANK];
+    const chosen = pickNonRepeatingQuestionFromPool(basePool, currentItem?.q || "") || BIBLE_120_BANK[0];
     const shuffled = shuffleQuestionOptionsDeterministic(chosen, Date.now());
     pool[currentQuestionIdx] = {
       ...currentItem,
@@ -2795,7 +3010,8 @@
       opts: shuffled.opts,
       a: shuffled.a
     };
-    document.getElementById("quizFeedbackBox").textContent = "🔄 تم استبدال السؤال بسؤال جديد بالكامل!";
+    markQuestionAskedFor3Months(pool[currentQuestionIdx].q);
+    document.getElementById("quizFeedbackBox").textContent = "🔄 تم استبدال السؤال بسؤال جديد لم يُسأل خلال ٣ شهور!";
     renderQuiz();
   }
 
@@ -2893,6 +3109,7 @@
     const pool = getActiveQuizPool();
     if (currentQuestionIdx >= pool.length) currentQuestionIdx = 0;
     const qObj = pool[currentQuestionIdx];
+    if (qObj?.q) markQuestionAskedFor3Months(qObj.q);
 
     const badge = document.getElementById("activeTopicBadge");
     if (churchState.activeTopic && churchState.activeTopic !== "ALL_CUSTOM") {
@@ -3104,7 +3321,7 @@
 
   async function addExtraWorldCupBatch(batchCount = 10) {
     const currentTotal = getAllWorldCupQuestions().length;
-    const pool = [...WORLD_CUP_AI_BANK, ...BIBLE_120_BANK, ...EXTRA_BIBLE_80_BANK];
+    const pool = filterQuestionsNotIn3Months([...WORLD_CUP_AI_BANK, ...BIBLE_120_BANK, ...EXTRA_BIBLE_80_BANK]);
     const generated = [];
     for (let i = 0; i < batchCount; i++) {
       const src = pool[(currentTotal + i * 7) % pool.length];
@@ -3132,6 +3349,7 @@
       const qText = i === 0
         ? `ما الفكرة الرئيسية التي يركّز عليها درس «${cleanTopic}»؟`
         : tpl.q.replace(/\{topic\}/g, cleanTopic);
+      if (isQuestionAskedInLast3Months(qText)) continue;
       generated.push(randomizeAiQuestionOptions({
         q: qText,
         opts: tpl.opts.map(o => o.replace(/\{topic\}/g, cleanTopic)),
@@ -3157,7 +3375,7 @@
       await saveQuestionsBatch(generated, topic, target, "smart");
       churchState.activeTopic = topic;
       currentQuestionIdx = 0;
-      statusEl.textContent = `✅ تم توليد وإضافة ${generated.length} أسئلة ذكية عن درس «${topic}» مع خلط الاختيارات!`;
+      statusEl.textContent = `✅ تم توليد وإضافة ${generated.length} أسئلة ذكية عن درس «${topic}» (بدون تكرار ٣ شهور)!`;
       await pullFromCloud(false);
     } catch (err) {
       statusEl.textContent = "❌ خطأ: " + err.message;
@@ -3168,9 +3386,9 @@
     const target = document.getElementById("aiTargetSelect").value;
     const statusEl = document.getElementById("geminiStatusText");
     try {
-      const shuffledList = CHRISTMAS_7_QUESTIONS.map(randomizeAiQuestionOptions);
-      await saveQuestionsBatch(shuffledList, "الميلاد", target, "xmas7");
-      statusEl.textContent = "✅ تم إضافة 7 أسئلة جاهزة عن «الميلاد» مع خلط الاختيارات!";
+      const freshList = filterQuestionsNotIn3Months(CHRISTMAS_7_QUESTIONS).map(randomizeAiQuestionOptions);
+      await saveQuestionsBatch(freshList, "الميلاد", target, "xmas7");
+      statusEl.textContent = `✅ تم إضافة ${freshList.length} أسئلة عن «الميلاد» (بدون تكرار ٣ شهور)!`;
       await pullFromCloud(false);
     } catch (err) {
       statusEl.textContent = "❌ خطأ: " + err.message;
@@ -3219,11 +3437,11 @@
       const parsedArray = JSON.parse(cleanJson);
       if (!Array.isArray(parsedArray) || !parsedArray.length) throw new Error("لم يتم استلام أسئلة صالحة من Gemini");
 
-      const randomizedList = parsedArray.map(randomizeAiQuestionOptions);
+      const randomizedList = filterQuestionsNotIn3Months(parsedArray).map(randomizeAiQuestionOptions);
       await saveQuestionsBatch(randomizedList, topic, target, "ai");
       churchState.activeTopic = topic;
       currentQuestionIdx = 0;
-      statusEl.textContent = `✅ تم توليد وإضافة ${randomizedList.length} أسئلة عن درس «${topic}» مع خلط الاختيارات!`;
+      statusEl.textContent = `✅ تم توليد وإضافة ${randomizedList.length} أسئلة عن درس «${topic}» (بدون تكرار ٣ شهور)!`;
       await pullFromCloud(false);
     } catch (err) {
       statusEl.textContent = "❌ فشل التوليد: " + err.message;
@@ -3488,6 +3706,9 @@
     if (wcCurrentPageIdx >= totalPages) wcCurrentPageIdx = 0;
     const startIdx = wcCurrentPageIdx * pageSize;
     const slice = wcPool.slice(startIdx, startIdx + pageSize);
+    slice.forEach(item => {
+      if (item?.q) markQuestionAskedFor3Months(item.q);
+    });
 
     if (progBadge) {
       progBadge.textContent = `صفحة ${wcCurrentPageIdx + 1} من ${totalPages} (إجمالي ${wcPool.length} سؤال)`;
@@ -3975,7 +4196,8 @@
       customReels: churchState.customReels,
       customSlides: churchState.customSlides,
       wcSolverLogs: churchState.wcSolverLogs,
-      quizSolverLogs
+      quizSolverLogs,
+      question90dHistory
     };
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json;charset=utf-8;" });
     const a = document.createElement("a");
@@ -4060,7 +4282,7 @@
       const [membersRows, attRows, msgRows] = await Promise.all([
         sbFetch("members", "?order=points.desc"),
         sbFetch("attendance", ""),
-        sbFetch("messages", "?order=id.asc&limit=360")
+        sbFetch("messages", "?order=id.asc&limit=420")
       ]);
 
       churchState.members = membersRows.map(r => ({
@@ -4079,6 +4301,21 @@
       });
       churchState.attendance = attMap;
       churchState.messages = msgRows;
+
+      msgRows
+        .filter(m => m.sender === "QUESTION_90D_HISTORY")
+        .forEach(m => {
+          try {
+            const parsed = JSON.parse(m.text);
+            if (parsed && parsed.fp && typeof parsed.seenAt === "number") {
+              const prev = question90dHistory[parsed.fp] || 0;
+              if (parsed.seenAt > prev) {
+                question90dHistory[parsed.fp] = parsed.seenAt;
+              }
+            }
+          } catch (_) {}
+        });
+      saveLocal90dHistory();
 
       const passMsgs = msgRows.filter(m => m.sender === "PASS_CONTROL");
       if (passMsgs.length > 0) {
@@ -4184,6 +4421,7 @@
     renderDailyVerse();
     renderMemberProfileExtras();
     renderReelsSection();
+    renderTasbehaSection();
     renderSlidesSection();
     renderQuiz100();
     renderQuiz();
@@ -4197,7 +4435,11 @@
     renderAdminQuestionsManager();
   }
 
+  saveLocal90dHistory();
   generateDaily100QuestionsWithAI(false);
+  if (selectedMusicTrackId) {
+    playMusicTrack(selectedMusicTrackId, false);
+  }
   pullFromCloud(false);
   setInterval(() => pullFromCloud(false), 6000);
 </script>
