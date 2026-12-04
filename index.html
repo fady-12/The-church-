@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="r84XIlkn0rXdCZby-eZB_FANKx6DYwJOSHrX493YDJw" />
   <meta name="robots" content="index, follow" />
-  <meta name="description" content="الموقع الرسمي لمنصة الكنيسة الرسولية الأولى بالعزية (الكنيسه الرسوليه الاولي بالعزيه): ١٥٠ سؤال يومي مختلف بدون تكرار، صفحة المسابقة المستقلة، بطولة كأس العالم، متابعة الحضور والغياب، الريلز، الشرائح، الموسيقى والتسابيح والترانيم العربية، ومميزات المنصة." />
+  <meta name="description" content="الموقع الرسمي لمنصة الكنيسة الرسولية الأولى بالعزية: ١٥٠ سؤال يومي مختلف، صفحة المسابقة المستقلة، بطولة كأس العالم، ملف القضايا المتجددة والصور، متابعة الحضور والغياب، الشرائح، والمساعد الذكي." />
   <link rel="canonical" href="https://fady-12.github.io/The-church-/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="الكنيسة الرسولية الأولى بالعزية" />
   <meta property="og:url" content="https://fady-12.github.io/The-church-/" />
-  <meta property="og:title" content="الكنيسة الرسولية الأولى بالعزية | ١٥٠ سؤال يومي مختلف، المسابقة، كأس العالم والحضور" />
-  <meta property="og:description" content="منصة متكاملة للأعضاء والخدام تشمل ١٥٠ سؤال يومي مختلف بدون تكرار، المسابقة، كأس العالم، تسجيل الحضور والغياب، لوحة المتصدرين، والريلز." />
+  <meta property="og:title" content="الكنيسة الرسولية الأولى بالعزية | ١٥٠ سؤال يومي، المسابقة، كأس العالم والقضايا والحضور" />
+  <meta property="og:description" content="منصة متكاملة للأعضاء والخدام تشمل ١٥٠ سؤال يومي مختلف، المسابقة، كأس العالم، ملف القضايا والصور، تسجيل الحضور والغياب، ولوحة المتصدرين." />
 
-  <title>الكنيسة الرسولية الأولى بالعزية | ١٥٠ سؤال يومي، المسابقة، كأس العالم والحضور</title>
+  <title>الكنيسة الرسولية الأولى بالعزية | ١٥٠ سؤال يومي، المسابقة، كأس العالم والقضايا</title>
 
   <script type="application/ld+json">
   {
@@ -34,20 +34,21 @@
   <style>
     :root {
       --primary: #1e3a8a;
-      --primary-light: #3b82f6;
+      --primary-light: #2563eb;
+      --accent: #0f766e;
       --gold: #d97706;
       --gold-light: #fef3c7;
-      --bg: #f8fafc;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --success: #16a34a;
       --danger: #dc2626;
       --border: #e2e8f0;
-      --soft: #f1f5f9;
+      --soft: #f8fafc;
     }
     body.dark {
-      --bg: #0b1120;
+      --bg: #070d19;
       --card: #111827;
       --text: #f1f5f9;
       --muted: #94a3b8;
@@ -56,151 +57,194 @@
       --gold-light: #3b2606;
     }
     * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 90px; transition: background 0.25s, color 0.25s; }
-    header {
-      background: linear-gradient(135deg, var(--primary), #172554);
-      color: #fff; padding: 18px 16px; text-align: center;
-      border-bottom: 4px solid var(--gold); position: sticky; top: 0; z-index: 100;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.08), transparent 45%), var(--bg);
+      color: var(--text);
+      padding-bottom: 90px;
+      transition: background 0.25s, color 0.25s;
     }
-    header h1 { margin: 0; font-size: 1.3rem; font-weight: 800; }
-    header p { margin: 4px 0 0; font-size: 0.82rem; color: #cbd5e1; }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, var(--primary) 55%, #1d4ed8 100%);
+      color: #fff;
+      padding: 20px 16px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+    }
+    header h1 { margin: 0; font-size: 1.32rem; font-weight: 800; letter-spacing: -0.2px; }
+    header p { margin: 5px 0 0; font-size: 0.82rem; color: #dbeafe; }
     .sync-bar {
-      background: #0f172a; color: #e2e8f0; font-size: 0.76rem;
-      padding: 6px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      background: #090e1a;
+      color: #e2e8f0;
+      font-size: 0.76rem;
+      padding: 7px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .announcement-bar {
-      background: #1d4ed8; color: #fff; padding: 9px 14px; border-radius: 12px;
-      margin-bottom: 12px; font-size: 0.85rem; font-weight: 700; display: none;
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: none;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2);
     }
-    .badge { padding: 2px 8px; border-radius: 99px; font-weight: 700; font-size: 0.74rem; display: inline-block; }
+    .badge { padding: 3px 9px; border-radius: 99px; font-weight: 700; font-size: 0.74rem; display: inline-block; }
     .badge-ok { background: #166534; color: #dcfce7; }
     .badge-warn { background: #92400e; color: #fef3c7; }
     .badge-gold { background: #b45309; color: #fef3c7; }
     .badge-locked { background: #7f1d1d; color: #fee2e2; }
 
-    .container { max-width: 980px; margin: 14px auto; padding: 0 12px; }
+    .container { max-width: 1000px; margin: 14px auto; padding: 0 12px; }
     .verse-banner {
-      background: var(--gold-light); border: 1px solid var(--gold);
-      border-radius: 14px; padding: 12px 14px; margin-bottom: 14px;
-      display: flex; flex-direction: column; gap: 4px;
+      background: linear-gradient(135deg, var(--gold-light), var(--card));
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      border-right: 5px solid var(--gold);
+      border-radius: 16px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
     }
-    .verse-banner strong { color: var(--gold); font-size: 0.9rem; }
-    .verse-banner span { font-size: 0.86rem; }
+    .verse-banner strong { color: var(--gold); font-size: 0.92rem; }
+    .verse-banner span { font-size: 0.88rem; font-weight: 600; }
 
     .tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-      background: var(--card); padding: 8px; border-radius: 14px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px; border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      background: var(--card);
+      padding: 9px;
+      border-radius: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
     }
     @media (min-width: 760px) {
-      .tabs { grid-template-columns: repeat(13, 1fr); }
+      .tabs { grid-template-columns: repeat(10, 1fr); }
     }
     .tab-btn {
-      border: none; background: transparent; padding: 9px 4px; border-radius: 10px;
-      font-weight: 700; font-size: 0.68rem; color: var(--muted); cursor: pointer; transition: 0.2s;
+      border: 1px solid transparent;
+      background: var(--soft);
+      padding: 9px 5px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.72rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
-    .tab-btn.active { background: var(--primary); color: #fff; }
+    .tab-btn:hover { color: var(--text); border-color: var(--border); transform: translateY(-1px); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
 
     .card {
-      background: var(--card); border-radius: 16px; padding: 18px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.05); border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border);
       margin-bottom: 16px;
     }
-    .card h2 { margin-top: 0; font-size: 1.12rem; color: var(--primary-light); border-bottom: 2px solid var(--gold-light); padding-bottom: 8px; }
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.15rem;
+      color: var(--primary-light);
+      border-bottom: 2px solid var(--gold-light);
+      padding-bottom: 9px;
+    }
     body:not(.dark) .card h2 { color: var(--primary); }
     .form-group { margin-bottom: 12px; }
     label { display: block; font-weight: 700; font-size: 0.86rem; margin-bottom: 4px; }
     input, select, textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
-      border-radius: 10px; font-size: 0.92rem; background: var(--soft); color: var(--text);
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.92rem;
+      background: var(--soft);
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 650px) { .grid-2 { grid-template-columns: 1fr; } }
 
     .btn {
-      border: none; padding: 10px 14px; border-radius: 10px; font-weight: 700;
-      cursor: pointer; font-size: 0.88rem; display: inline-flex; align-items: center;
-      justify-content: center; gap: 6px; transition: 0.2s; width: 100%; margin-bottom: 6px; text-decoration: none;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+      width: 100%;
+      margin-bottom: 6px;
+      text-decoration: none;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-gold { background: var(--gold); color: #fff; }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
+    .btn:hover { transform: translateY(-1px); opacity: 0.96; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, #b45309, var(--gold)); color: #fff; }
+    .btn-success { background: linear-gradient(135deg, #15803d, var(--success)); color: #fff; }
+    .btn-danger { background: linear-gradient(135deg, #b91c1c, var(--danger)); color: #fff; }
     .btn-dark { background: #334155; color: #fff; }
     .btn-google { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; }
-    .btn-sm { padding: 6px 10px; font-size: 0.78rem; width: auto; margin-bottom: 0; }
+    .btn-sm { padding: 6px 11px; font-size: 0.78rem; width: auto; margin-bottom: 0; border-radius: 10px; }
 
     .section { display: none; }
-    .section.active { display: block; }
+    .section.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     .leader-item, .match-item, .prayer-item {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-      padding: 12px; border-radius: 12px; background: var(--soft);
+      padding: 12px; border-radius: 14px; background: var(--soft);
       margin-bottom: 10px; border: 1px solid var(--border);
     }
 
-    .hymn-card-box {
-      background: var(--soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 10px;
-    }
-    .hymn-summary-quote {
-      margin-top: 8px;
-      padding: 10px 12px;
-      border-right: 3px solid var(--gold);
-      background: var(--card);
-      border-radius: 8px;
-      font-size: 0.86rem;
-      line-height: 1.7;
-    }
-
-    .reel-viewer-box {
-      background: linear-gradient(155deg, #0f172a, #1e293b);
-      color: #ffffff; border: 2px solid var(--gold); border-radius: 18px;
-      padding: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-    }
-    .reel-progress-bar {
-      width: 100%; height: 5px; background: rgba(255,255,255,0.18);
-      border-radius: 99px; overflow: hidden; margin-bottom: 12px;
-    }
-    .reel-progress-fill { height: 100%; background: var(--gold); transition: width 0.25s; }
-    .reel-media-frame {
-      width: 100%; max-width: 440px; margin: 0 auto 12px;
-      aspect-ratio: 9 / 14; border-radius: 14px; overflow: hidden;
-      background: #020617; border: 1px solid rgba(255,255,255,0.15);
-      display: flex; align-items: center; justify-content: center; position: relative;
-    }
-    .reel-story-card {
-      width: 100%; height: 100%; padding: 20px;
-      background: radial-gradient(circle at top, #1e3a8a, #0f172a);
-      display: flex; flex-direction: column; justify-content: center; gap: 12px; text-align: center;
-    }
-    .reel-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-
     .slide-stage {
-      background: linear-gradient(145deg, #172554, #1e3a8a); color: #ffffff;
-      border: 3px solid var(--gold); border-radius: 18px; padding: 24px 20px;
+      background: linear-gradient(145deg, #0f172a, #1e3a8a); color: #ffffff;
+      border: 3px solid var(--gold); border-radius: 20px; padding: 24px 20px;
       min-height: 290px; display: flex; flex-direction: column; justify-content: space-between;
-      gap: 12px; position: relative; box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      gap: 12px; position: relative; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.2);
     }
     .slide-stage:fullscreen { border-radius: 0; padding: 48px; justify-content: center; }
     .slide-title { font-size: 1.3rem; font-weight: 800; color: #fde68a; margin: 0; }
     .slide-verse { background: rgba(255,255,255,0.12); padding: 10px 14px; border-radius: 12px; font-size: 0.92rem; font-weight: 700; }
-    .slide-body { font-size: 1rem; line-height: 1.7; white-space: pre-line; }
-    .slide-img { max-height: 220px; width: 100%; object-fit: contain; border-radius: 12px; background: rgba(0,0,0,0.25); }
+    .slide-body { font-size: 1rem; line-height: 1.75; white-space: pre-line; }
+    .slide-img { max-height: 230px; width: 100%; object-fit: cover; border-radius: 14px; background: rgba(0,0,0,0.25); }
 
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
     .gallery-card {
-      background: var(--soft); border: 1px solid var(--border); border-radius: 14px;
+      background: var(--soft); border: 1px solid var(--border); border-radius: 16px;
       padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
     }
-    .gallery-card img { width: 100%; height: 150px; object-fit: cover; border-radius: 10px; }
+    .gallery-card img { width: 100%; height: 155px; object-fit: cover; border-radius: 12px; }
 
     .leader-rank {
-      width: 32px; height: 32px; border-radius: 50%; background: var(--primary);
+      width: 34px; height: 34px; border-radius: 50%; background: var(--primary);
       color: #fff; display: flex; align-items: center; justify-content: center;
       font-weight: 800; margin-left: 10px; flex-shrink: 0;
     }
@@ -209,21 +253,22 @@
     .rank-3 { background: #b45309; color: #fff; }
 
     .quiz-option, .wc-option {
-      display: block; width: 100%; text-align: right; padding: 12px;
-      margin: 8px 0; border: 2px solid var(--border); border-radius: 12px;
+      display: block; width: 100%; text-align: right; padding: 12px 14px;
+      margin: 8px 0; border: 2px solid var(--border); border-radius: 14px;
       background: var(--soft); color: var(--text); font-weight: 600; cursor: pointer;
+      transition: all 0.16s ease;
     }
-    .quiz-option:hover, .wc-option:hover { border-color: var(--primary-light); }
+    .quiz-option:hover, .wc-option:hover { border-color: var(--primary-light); background: var(--card); }
     .quiz-option.correct, .wc-option.correct { background: #dcfce7; border-color: var(--success); color: #14532d; }
     .quiz-option.wrong, .wc-option.wrong { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
 
     .chat-box, .ai-box {
       height: 300px; overflow-y: auto; border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px; background: var(--soft); margin-bottom: 10px;
+      border-radius: 14px; padding: 12px; background: var(--soft); margin-bottom: 10px;
     }
     .msg {
-      background: var(--card); padding: 8px 12px; border-radius: 12px;
-      margin-bottom: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid var(--border);
+      background: var(--card); padding: 10px 12px; border-radius: 14px;
+      margin-bottom: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); border: 1px solid var(--border);
       white-space: pre-line;
     }
     .msg-meta { font-size: 0.75rem; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
@@ -238,23 +283,40 @@
     @media (max-width: 600px) {
       .stats-grid, .awards-grid { grid-template-columns: 1fr; }
     }
-    .stat-box, .award-box { background: var(--soft); padding: 12px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
+    .stat-box, .award-box { background: var(--soft); padding: 12px; border-radius: 14px; text-align: center; border: 1px solid var(--border); }
     .stat-box strong, .award-box strong { display: block; font-size: 1.15rem; color: var(--gold); margin-top: 4px; }
     .att-history-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .filter-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     @media (max-width: 650px) { .filter-row { grid-template-columns: 1fr; } }
     .locked-banner {
-      background: #7f1d1d; color: #fee2e2; padding: 14px; border-radius: 12px;
+      background: #7f1d1d; color: #fee2e2; padding: 14px; border-radius: 14px;
       font-weight: 700; text-align: center; margin: 10px 0;
     }
 
-    .case-paper-box {
+    .case-scene-banner {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 14px;
+      align-items: center;
       background: var(--soft);
       border: 1px solid var(--border);
       border-right: 4px solid var(--gold);
-      border-radius: 12px;
+      border-radius: 16px;
       padding: 12px 14px;
-      margin-bottom: 10px;
+      margin-top: 12px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 720px) {
+      .case-scene-banner { grid-template-columns: 1fr; }
+    }
+    .case-scene-photo {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .case-paper-box {
       line-height: 1.75;
       font-size: 0.9rem;
     }
@@ -267,16 +329,40 @@
     .case-challenge-card {
       background: var(--soft);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px;
       margin-bottom: 12px;
     }
     .case-vault-box {
       background: var(--soft);
       border: 2px dashed var(--gold);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px;
       margin-top: 10px;
+    }
+    .suspect-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .suspect-person-card {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.18s ease;
+    }
+    .suspect-person-card:hover { transform: translateY(-2px); }
+    .suspect-person-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
     }
   </style>
 </head>
@@ -292,8 +378,8 @@
 </div>
 
 <header>
-  <h1>✝️ الكنيسة الرسولية الأولى بالعزية (النسخة المحدثة)</h1>
-  <p>منصة المتابعة الروحية • الحضور والغياب • ١٥٠ سؤال يومي مختلف • المسابقة مستقلة • كأس العالم • الترانيم العربية</p>
+  <h1>✝️ الكنيسة الرسولية الأولى بالعزية</h1>
+  <p>منصة المتابعة الروحية • الحضور والغياب • ١٥٠ سؤال يومي مختلف • المسابقة مستقلة • كأس العالم • القضايا والصور</p>
 </header>
 
 <div class="container">
@@ -306,14 +392,11 @@
 
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('register', this)">👤 العضوية</button>
-    <button class="tab-btn" onclick="switchTab('features', this)">⭐ المميزات</button>
-    <button class="tab-btn" onclick="switchTab('reels', this)">🎬 ريلز</button>
-    <button class="tab-btn" onclick="switchTab('tasbeha', this)">🎵 الترانيم العربية</button>
-    <button class="tab-btn" onclick="switchTab('slides', this)">🖼️ شرائح (PPT)</button>
+    <button class="tab-btn" onclick="switchTab('slides', this)">🖼️ شرائح وصور</button>
     <button class="tab-btn" onclick="switchTab('quiz100', this)">💯 ١٥٠ سؤال</button>
     <button class="tab-btn" onclick="switchTab('quiz', this)">📖 المسابقة</button>
     <button class="tab-btn" onclick="switchTab('worldcup', this)">🌍 كأس العالم</button>
-    <button class="tab-btn" onclick="switchTab('casefile', this)">🕵️ القضية</button>
+    <button class="tab-btn" onclick="switchTab('casefile', this)">🕵️ القضايا</button>
     <button class="tab-btn" onclick="switchTab('assistant', this)">🤖 مساعد ذكي</button>
     <button class="tab-btn" onclick="switchTab('leaderboard', this)">🏆 المتصدرين</button>
     <button class="tab-btn" onclick="switchTab('chat', this)">💬 تواصل وصلاة</button>
@@ -356,225 +439,11 @@
     </div>
   </div>
 
-  <!-- 2. مميزات المنصة -->
-  <div id="features" class="section">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">⭐ مميزات منصة الكنيسة الرسولية الأولى بالعزية</h2>
-        <span class="badge badge-gold">إصدار محدث</span>
-      </div>
-      <p style="color:var(--muted); margin-top:8px; margin-bottom:14px;">
-        كل الأدوات التي يحتاجها الخادم والعضو في مكان واحد بتجربة سريعة ومنظمة.
-      </p>
-
-      <div class="grid-2">
-        <div class="prayer-item" style="flex-direction:column; align-items:flex-start; gap:6px;">
-          <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
-            <strong>💯 ١٥٠ سؤال يومي مختلف بدون تكرار</strong>
-            <span class="badge badge-ok">١٥٠ سؤال/يوم</span>
-          </div>
-          <small style="color:var(--muted);">
-            ١٥٠ سؤالاً مختلفاً كل يوم دون تكرار سؤال مكان آخر في اليوم نفسه، مع منع تكرار السؤال خلال ٩٠ يوماً وخلط عشوائي للاختيارات.
-          </small>
-        </div>
-
-        <div class="prayer-item" style="flex-direction:column; align-items:flex-start; gap:6px;">
-          <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
-            <strong>📖 صفحة المسابقة المستقلة</strong>
-            <span class="badge badge-gold">تحكم بالوقت والأعضاء</span>
-          </div>
-          <small style="color:var(--muted);">
-            تحديد مدة المسابقة بعدّاد تنازلي للجميع واستبعاد أو إعادة أي عضو بضغطة زر بواسطة الخادم.
-          </small>
-        </div>
-
-        <div class="prayer-item" style="flex-direction:column; align-items:flex-start; gap:6px;">
-          <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
-            <strong>🌍 بطولة كأس العالم بأسئلة مستقلة</strong>
-            <span class="badge badge-ok">تحدي المجموعات</span>
-          </div>
-          <small style="color:var(--muted);">
-            أسئلة مولّدة خصيصاً لكأس العالم مع متابعة النقاط والمواجهات.
-          </small>
-        </div>
-
-        <div class="prayer-item" style="flex-direction:column; align-items:flex-start; gap:6px;">
-          <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
-            <strong>📋 الحضور والغياب ولوحة المتصدرين</strong>
-            <span class="badge badge-gold">مزامنة فورية</span>
-          </div>
-          <small style="color:var(--muted);">
-            تسجيل الحضور والغياب، إدارة النقاط، تقارير الخدام والغائبين، وترتيب المتصدرين لحظياً.
-          </small>
-        </div>
-
-        <div class="prayer-item" style="flex-direction:column; align-items:flex-start; gap:6px;">
-          <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
-            <strong>🎵 مكتبة الترانيم العربية والموسيقى</strong>
-            <span class="badge badge-ok">بحث ومعاني</span>
-          </div>
-          <small style="color:var(--muted);">
-            فهرس عربي شامل للترانيم والموسيقى والألحان مع ملخص المعنى الروحي، استماع صوتي، وإضافة ترانيم جديدة.
-          </small>
-        </div>
-
-        <div class="prayer-item" style="flex-direction:column; align-items:flex-start; gap:6px;">
-          <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
-            <strong>💬 دردشة وطلبات صلاة ومساعد ذكي</strong>
-            <span class="badge badge-gold">تواصل مباشر</span>
-          </div>
-          <small style="color:var(--muted);">
-            مساحة للتفاعل اليومي وإرسال طلبات الصلاة للخادم مع مساعد ذكي للإجابة على مختلف الأسئلة.
-          </small>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3. الريلز: عرض داخلي مباشر بدون فتح روابط -->
-  <div id="reels" class="section">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🎬 ريلز مسيحية داخلية</h2>
-        <span id="reelIndexBadge" class="badge badge-gold">ريل 1 من 4</span>
-      </div>
-
-      <div class="filter-row" style="grid-template-columns: 2fr 1fr;">
-        <select id="reelCategoryFilter" onchange="currentReelIdx = 0; renderReelsSection();">
-          <option value="الكل">كل التصنيفات المسيحية (تأمل، تفسير، خدمة، ميلاد)</option>
-          <option value="المفضلة">⭐ المفضلة المحفوظة</option>
-          <option value="تأمل">تأمل روحي</option>
-          <option value="تفسير">تفسير وآيات</option>
-          <option value="خدمة">الخدمة والتشجيع</option>
-          <option value="ميلاد">تسابيح ورسائل</option>
-        </select>
-        <button class="btn btn-gold btn-sm" id="favReelBtn" onclick="toggleFavoriteCurrentReel()">☆ أضف للمفضلة</button>
-      </div>
-
-      <div class="reel-viewer-box" id="reelViewerBox">
-        <div class="reel-progress-bar">
-          <div class="reel-progress-fill" id="reelProgressFill" style="width: 25%;"></div>
-        </div>
-        <div class="reel-media-frame" id="reelMediaFrame"></div>
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:6px;">
-          <strong id="reelCurrentTitle" style="font-size:1.05rem;"></strong>
-          <span id="reelCurrentCatBadge" class="badge badge-gold"></span>
-        </div>
-        <p id="reelCurrentNotes" style="margin:8px 0 12px; font-size:0.9rem; color:#cbd5e1; line-height:1.6;"></p>
-
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-dark btn-sm" style="flex:1;" onclick="prevReel()">⬅️ الريل السابق</button>
-          <button class="btn btn-primary btn-sm" style="flex:1;" onclick="nextReel()">الريل التالي ➡️</button>
-        </div>
-
-        <div class="reel-pills" id="reelQuickSwitcher"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>➕ إضافة ريل تأمل / آية مسيحية داخلية</h2>
-      <div class="form-group">
-        <label>عنوان الريل المسيحي</label>
-        <input type="text" id="newReelTitle" placeholder="مثال: آية اليوم وتأمل قصير" />
-      </div>
-      <div class="grid-2">
-        <div class="form-group">
-          <label>التصنيف</label>
-          <select id="newReelCategory">
-            <option value="تأمل">تأمل</option>
-            <option value="تفسير">تفسير</option>
-            <option value="خدمة">خدمة</option>
-            <option value="ميلاد">ميلاد</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>شاهد كتابي أو آية مختصرة</label>
-          <input type="text" id="newReelVerseTag" placeholder="مثال: مزمور 23: 1 أو فيلبي 4: 13" />
-        </div>
-      </div>
-      <div class="form-group">
-        <label>نص الريل أو التأمل الروحي</label>
-        <textarea id="newReelNotes" rows="3" placeholder="اكتب التأمل أو الفكرة أو الكلمات التي تُعرض داخل الريل..."></textarea>
-      </div>
-      <button class="btn btn-success" onclick="addNewChristianReel()">💾 حفظ وإضافة الريل الداخلي</button>
-    </div>
-  </div>
-
-  <!-- 4. قسم الترانيم العربية والموسيقى والألحان -->
-  <div id="tasbeha" class="section">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🎵 مكتبة الترانيم العربية والموسيقى والألحان</h2>
-        <span id="tasbehaCountBadge" class="badge badge-gold">فهرس ١٠٠,٠٠٠ ترنيمة وموسيقى</span>
-      </div>
-
-      <div id="tasbehaNowPlayingCard" style="background:var(--soft); border:1px solid var(--border); border-radius:14px; padding:12px; margin-bottom:12px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <strong id="tasbehaNowPlayingTitle">اختر ترنيمة أو مقطعاً موسيقياً للاستماع</strong>
-          <span id="tasbehaNowPlayingCat" class="badge badge-gold">ترنيمة عربية</span>
-        </div>
-        <div id="tasbehaMainPlayerBox" style="margin-top:10px;">
-          <audio id="tasbehaMainAudio" controls style="width:100%;"></audio>
-        </div>
-      </div>
-
-      <div class="filter-row" style="grid-template-columns: 2fr 1fr;">
-        <input type="text" id="tasbehaSearchInput" placeholder="🔍 ابحث في الترانيم العربية (بالاسم أو الرقم أو المعنى أو النمط)..." oninput="renderTasbehaSection()" />
-        <select id="tasbehaCategoryFilter" onchange="renderTasbehaSection()">
-          <option value="الكل">الكل (ترانيم عربية، موسيقى، ألحان)</option>
-          <option value="ترنيمة عربية">ترنيمة عربية</option>
-          <option value="موسيقى">موسيقى</option>
-          <option value="لحن كنسي">لحن كنسي</option>
-          <option value="تسبحة موسيقية">تسبحة موسيقية</option>
-        </select>
-      </div>
-      <div id="tasbehaSearchHint" style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">
-        يعرض القسم ملخص المعنى الروحي والشاهد الكتابي ومقتطفاً قصيراً (حتى 4 أسطر) مع إمكانية البحث عن الكلمات الكاملة عبر بحث جوجل.
-      </div>
-
-      <div id="tasbehaTracksList" style="margin-top:12px;"></div>
-    </div>
-
-    <div class="card">
-      <h2>➕ إضافة ترنيمة عربية أو مقطع موسيقي جديد</h2>
-      <div class="grid-2">
-        <div class="form-group">
-          <label>اسم الترنيمة أو المقطوعة</label>
-          <input type="text" id="newHymnTitle" placeholder="مثال: ترنيمة نور وسط الظلام" />
-        </div>
-        <div class="form-group">
-          <label>التصنيف</label>
-          <select id="newHymnCategory">
-            <option value="ترنيمة عربية">ترنيمة عربية</option>
-            <option value="موسيقى">موسيقى</option>
-            <option value="لحن كنسي">لحن كنسي</option>
-            <option value="تسبحة موسيقية">تسبحة موسيقية</option>
-          </select>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="form-group">
-          <label>الشاهد الكتابي أو الفكرة الرئيسية</label>
-          <input type="text" id="newHymnVerse" placeholder="مثال: مزمور 27: 1 — الرجاء والأمان" />
-        </div>
-        <div class="form-group">
-          <label>رابط ملف صوتي MP3 (اختياري)</label>
-          <input type="url" id="newHymnAudioUrl" placeholder="https://example.com/hymn.mp3" />
-        </div>
-      </div>
-      <div class="form-group">
-        <label>ملخص المعنى الروحي أو مقتطف قصير (بحد أقصى 4 أسطر)</label>
-        <textarea id="newHymnSummary" rows="3" placeholder="اكتب ملخص معنى الترنيمة أو مقتطفاً قصيراً لا يتجاوز 4 أسطر..."></textarea>
-      </div>
-      <button class="btn btn-success" onclick="addCustomArabicHymn()">💾 حفظ الترنيمة في قاعدة البيانات</button>
-    </div>
-  </div>
-
-  <!-- 5. الصور والعروض التقديمية -->
+  <!-- 2. الصور والعروض التقديمية -->
   <div id="slides" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">📊 عارض الشرائح والعروض التقديمية (PowerPoint)</h2>
+        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">📊 عارض الشرائح والصور والعروض التقديمية</h2>
         <span id="slideCounterBadge" class="badge badge-gold">شريحة 1 من 1</span>
       </div>
 
@@ -598,7 +467,7 @@
     </div>
 
     <div class="card">
-      <h2>➕ إنشاء شريحة / صورة عرض تقديمي (مع توليد بالذكاء الاصطناعي)</h2>
+      <h2>➕ إنشاء شريحة / صورة عرض تقديمي</h2>
       <div class="grid-2">
         <div class="form-group">
           <label>عنوان الدرس أو موضوع الشريحة</label>
@@ -636,11 +505,11 @@
     </div>
   </div>
 
-  <!-- 6. صفحة ١٥٠ سؤال يومي مختلف بدون تكرار -->
+  <!-- 3. صفحة ١٥٠ سؤال يومي مختلف -->
   <div id="quiz100" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">💯 ١٥٠ سؤال يومي مختلف (مفيش سؤال زي التاني)</h2>
+        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">💯 ١٥٠ سؤال يومي مختلف</h2>
         <span id="q100StageBadge" class="badge badge-gold">١٥٠ سؤال يومياً • المرحلة 2: متوسط (+15 نقطة)</span>
       </div>
 
@@ -685,7 +554,7 @@
     </div>
   </div>
 
-  <!-- 7. قسم المسابقة المستقل بذاته -->
+  <!-- 4. قسم المسابقة المستقل بذاته -->
   <div id="quiz" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -790,7 +659,7 @@
     </div>
   </div>
 
-  <!-- 8. كأس العالم للكنيسة -->
+  <!-- 5. كأس العالم للكنيسة -->
   <div id="worldcup" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -855,40 +724,44 @@
     </div>
   </div>
 
-  <!-- 9. قسم القضية: ليلة انقطاع السيرفر -->
+  <!-- 6. قسم القضايا: قضايا متنوعة جديدة وصور لكل قضية والموقع -->
   <div id="casefile" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🕵️ قضية: ليلة انقطاع السيرفر</h2>
-        <span id="caseStatusBadge" class="badge badge-gold">القضية مستمرة • سرية حتى طلب الإجابات</span>
-      </div>
-      <p style="color:var(--muted); font-size:0.86rem; margin-top:8px;">
-        تُعرض ٣ ألعاب يومية متجددة لتفكيك الخيوط دون كشف اسم القاتل مبكراً — وتُفتح الإجابات والحل الكامل فقط عندما تطلب الإجابات أو تفتح الخزنة.
-      </p>
-
-      <div class="case-paper-box">
-        <strong>📄 ملخص المحضر وسجل الدخول والطب الشرعي:</strong><br/>
-        • الضحية: مروان الشهاوي — وقت الوفاة المقدر: 11:10 م – 11:15 م بسم سريع المفعول (مرتبط بمكعب ثلج في مشروب بارد، لا دليل على تسمم القهوة).<br/>
-        • سجل الباب (باب 4) والانقطاع: 10:50 مروان دخول • 10:55 طارق دخول بحقيبة ظهر • 11:02 طارق خروج بدون حقيبة • 11:10 سلمى دخول • 11:12 انقطاع الكهرباء • 11:16 عودة الكهرباء • 11:18 سلمى خروج • 11:20 كريم دخول سريع • 11:44 كتابة سطر برمجي تلقائي على جهاز مروان • 11:46 قفل الباب ببطاقة مروان من الداخل.<br/>
-        • الأدلة: كوب قهوة مكسور مع أثر ثلج ذائب، صورة مقطوعة (E1) لشخص بسترة زرقاء في سلة المهملات.
-      </div>
-
-      <div class="grid-2">
-        <div class="case-paper-box" style="margin-bottom:0;">
-          <strong>👤 طارق (مطور برمجيات):</strong> ادعى أنه صالح مروان وأعطاه هارد ديسك وشرب معه قهوة وغادر 11:02.
-        </div>
-        <div class="case-paper-box" style="margin-bottom:0;">
-          <strong>👤 سلمى:</strong> قالت إنها دخلت لأخذ أوراق وقت انقطاع النور وخبطت الكوب.
+        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;" id="caseMainTitle">🕵️ قضية #1: المخطوطة المفقودة في دير الوادي</h2>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <span id="caseCounterBadge" class="badge badge-gold">القضية #1 • عداد غير محدود</span>
+          <span id="caseServantAnswerBadge" class="badge badge-warn">🔒 الإجابات مخفية حتى طلب فتحها أو دخول الخادم</span>
         </div>
       </div>
-      <div class="case-paper-box" style="margin-top:10px;">
-        <strong>👤 كريم:</strong> قال إنه مرّ على عجل للتأكد من عودة السيرفرات بعد الانقطاع.
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px;">
+        <button class="btn btn-dark btn-sm" onclick="prevCaseNumber()">⬅️ القضية السابقة</button>
+        <button class="btn btn-primary btn-sm" onclick="nextCaseNumber()">القضية التالية ➡️</button>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <input type="number" id="jumpCaseNumberInput" min="1" placeholder="رقم القضية..." style="width:120px; padding:6px 8px;" onkeydown="if(event.key==='Enter') jumpToCaseNumber()" />
+          <button class="btn btn-gold btn-sm" onclick="jumpToCaseNumber()">انتقال</button>
+        </div>
       </div>
+
+      <div class="case-scene-banner">
+        <img id="caseLocationPhoto" class="case-scene-photo" alt="صورة موقع القضية" loading="lazy" />
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+            <strong id="caseLocationCaption" style="color:var(--gold); font-size:0.95rem;">📍 موقع الحدث</strong>
+            <span class="badge badge-ok">ملف تحقيق مصوّر</span>
+          </div>
+          <div class="case-paper-box" id="caseBriefingBox"></div>
+        </div>
+      </div>
+
+      <h3 style="margin:12px 0 6px; font-size:1rem; color:var(--gold);">🖼️ صور شخصيات القضية:</h3>
+      <div class="suspect-cards-grid" id="caseSuspectsPhotosGrid"></div>
     </div>
 
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🎮 ٣ ألعاب يومية في القضية</h2>
+        <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🎮 ٣ ألعاب يومية في هذه القضية</h2>
         <span id="caseDayBadge" class="badge badge-ok">اليوم 1 (3 ألعاب)</span>
       </div>
 
@@ -909,15 +782,10 @@
     </div>
 
     <div class="card">
-      <h2>🗳️ تصويت الاتهام وخزنة الإجابات (تُفتح عند طلب الإجابات)</h2>
+      <h2>🗳️ تصويت الاتهام وخزنة الإجابات</h2>
       <div class="form-group">
         <label>اختر المشتبه به الذي تصوّت ضده:</label>
-        <select id="caseSuspectVoteSelect">
-          <option value="">-- اختر المشتبه به --</option>
-          <option value="طارق">طارق (مطور برمجيات)</option>
-          <option value="سلمى">سلمى</option>
-          <option value="كريم">كريم</option>
-        </select>
+        <select id="caseSuspectVoteSelect"></select>
       </div>
       <div class="form-group">
         <label>سبب اتهامك أو ملخص استنتاجك من الأدلة</label>
@@ -928,19 +796,15 @@
 
       <div class="case-vault-box" id="caseAnswersVaultBox">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <strong>🔐 خزنة الإجابات والقاتل</strong>
+          <strong id="caseVaultHeaderTitle">🔐 خزنة الإجابات والقاتل</strong>
           <button class="btn btn-gold btn-sm" id="toggleCaseVaultBtn" onclick="toggleCaseAnswersVault()">فتح الإجابات</button>
         </div>
-        <div id="caseAnswersContent" style="display:none; margin-top:10px; line-height:1.8;">
-          <p style="margin:6px 0;"><strong>🕵️ القاتل الحقيقي:</strong> <strong>طارق</strong>.</p>
-          <p style="margin:6px 0;"><strong>❄️ لغز الثلج والقهوة:</strong> السم لم يكن في القهوة التي شربها طارق، بل وُضع في مكعب ثلج داخل مشروب بارد وتوافق مع الكوب المكسور وأثر الثلج الذائب ووقت الوفاة (11:10 – 11:15 م).</p>
-          <p style="margin:6px 0;"><strong>⏱️ تناقض التوقيت والسكربت:</strong> الوفاة وقعت قبل 11:15 م، بينما سُجل أمر/سكربت على الجهاز الساعة 11:44 م وقفل الباب ببطاقة مروان الساعة 11:46 م، كما دخل طارق بحقيبة ظهر الساعة 10:55 م وخرج بدونها الساعة 11:02 م وارتبطت الصورة المقطوعة (E1) بملف الأدلة.</p>
-        </div>
+        <div id="caseAnswersContent" style="display:none; margin-top:10px; line-height:1.8;"></div>
       </div>
     </div>
   </div>
 
-  <!-- 10. المساعد الذكي الشامل -->
+  <!-- 7. المساعد الذكي الشامل -->
   <div id="assistant" class="section">
     <div class="card">
       <h2>🤖 المساعد الذكي (اسأل في أي سؤال أو موضوع)</h2>
@@ -967,7 +831,7 @@
     </div>
   </div>
 
-  <!-- 11. المتصدرين -->
+  <!-- 8. المتصدرين -->
   <div id="leaderboard" class="section">
     <div class="card">
       <h2>🏆 لوحة المتصدرين</h2>
@@ -976,7 +840,7 @@
     </div>
   </div>
 
-  <!-- 12. الدردشة وطلبات الصلاة -->
+  <!-- 9. الدردشة وطلبات الصلاة -->
   <div id="chat" class="section">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
@@ -1013,12 +877,12 @@
     </div>
   </div>
 
-  <!-- 13. لوحة تحكم الخادم وقائمة الخدام -->
+  <!-- 10. لوحة تحكم الخادم وقائمة الخدام -->
   <div id="admin" class="section">
     <div id="adminPassGateScreen" class="card">
       <h2>🔐 دخول لوحة الخادم وقائمة الخدام</h2>
       <p style="color:var(--muted); font-size:0.86rem; margin-top:0;">
-        أدخل كلمة السر المحفوظة في قاعدة البيانات لفتح قائمة الخدام ولوحة التحكم. (الافتراضية المبدئية: <strong>1234</strong>)
+        أدخل كلمة السر المحفوظة في قاعدة البيانات لفتح قائمة الخدام ولوحة التحكم وإجابات القضايا. (الافتراضية المبدئية: <strong>1234</strong>)
       </p>
       <div class="form-group">
         <label>كلمة سر الخادم</label>
@@ -1029,6 +893,14 @@
     </div>
 
     <div id="adminDashboard" style="display:none;">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🕵️ إجابات وحلول القضايا للخادم</h2>
+          <button class="btn btn-primary btn-sm" onclick="switchTab('casefile', document.querySelectorAll('.tab-btn')[5])">فتح تبويب القضايا</button>
+        </div>
+        <div id="servantCasesAnswerSheet" style="margin-top:10px;"></div>
+      </div>
+
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🔑 تغيير كلمة سر الخادم من داخل اللوحة</h2>
@@ -1232,7 +1104,7 @@
             <option value="ثانوي">ثانوي</option>
             <option value="شباب وجامعة">شباب وجامعة</option>
             <option value="خدام">خدام</option>
-            <option value="عام">عام</option>
+            <option value="عام">اجتماع عام</option>
           </select>
           <select id="adminStatusFilter" onchange="renderAdminTable()">
             <option value="الكل">الكل (حاضر/غائب)</option>
@@ -1275,9 +1147,7 @@
     messages: [],
     wcOpen: false,
     customQuestions: [],
-    customReels: [],
     customSlides: [],
-    customHymns: [],
     wcSolverLogs: {},
     activeTopic: "ALL_CUSTOM",
     geminiApiKey: "",
@@ -1305,64 +1175,232 @@
     document.body.classList.add("dark");
   }
 
-  /* ==================== قسم القضية: 3 ألعاب يومية مستمرة ==================== */
-  const CASE_DAILY_SETS = {
-    1: [
-      {
-        title: "اللعبة 1: لغز التوقيت المكسور",
-        prompt: "رتّب الأحداث التالية من الأقدم للأحدث، وحدد أي حدث يبدو متناقضاً زمنياً مع الوفاة المقدرة (11:10 – 11:15 م): دخول طارق بحقيبة (10:55) • انقطاع الكهرباء (11:12) • كتابة أمر على الجهاز (11:44) • قفل الباب ببطاقة مروان من الداخل (11:46).",
-        placeholder: "اكتب ترتيبك والحدث المتناقض..."
-      },
-      {
-        title: "اللعبة 2: تحدي الكوب والثلج",
-        prompt: "لماذا لا تكفي فرضية أن السم كان في القهوة وحدها؟ اذكر سببين منطقيين يعتمدان على الكوب المكسور وأثر الثلج الذائب وشرب طارق للقهوة.",
-        placeholder: "اكتب سببين منطقيين من الأدلة..."
-      },
-      {
-        title: "اللعبة 3: بصمة السكربت والملف المحذوف",
-        prompt: "ما الربط المنطقي بين انقطاع التيار الكهربائي (11:12 – 11:16 م)، السطر البرمجي (11:44 م)، والصورة المقطوعة (E1) في سلة المهملات؟",
-        placeholder: "اكتب تحليلك لربط الأدلة..."
-      }
-    ],
-    2: [
-      {
-        title: "اللعبة 1: حقيبة الظهر وحجة الهارد ديسك",
-        prompt: "طارق دخل الساعة 10:55 ومعه حقيبة ظهر وخرج الساعة 11:02 بدونها. ما السؤال الحاسم الذي يجب توجيهه لطارق حول الحقيبة ووقت الزيارة؟",
-        placeholder: "اكتب سؤالك الاستجوابي لطارق..."
-      },
-      {
-        title: "اللعبة 2: اختبار شهادة سلمى وكريم",
-        prompt: "قارن بين رواية سلمى (دخولها أثناء انقطاع النور وخبط الكوب) ومرور كريم السريع (11:20 م): أيهما يرتبط مباشرة بوقت الوفاة أو مسرح الجريمة؟",
-        placeholder: "اكتب مقارنتك بين الشهادتين..."
-      },
-      {
-        title: "اللعبة 3: قفل الباب من الداخل الساعة 11:46",
-        prompt: "إذا كان مروان قد توفي قبل 11:15 م، فما الاحتمالات الممكنة لكيفية تسجيل استخدام بطاقته من الداخل الساعة 11:46 م؟",
-        placeholder: "اكتب احتمالاتك التقنية والواقعية..."
-      }
-    ],
-    3: [
-      {
-        title: "اللعبة 1: فرز الأدلة الزائفة من الحقيقية",
-        prompt: "اختر دليلاً واحداً قد يشتت المحققين ودليلاً محورياً يكشف حقيقة ما حدث داخل المكتب.",
-        placeholder: "حدّد الدليل المشتت والدليل المحوري..."
-      },
-      {
-        title: "اللعبة 2: إعادة بناء الدقائق الأربع للانقطاع",
-        prompt: "ماذا حدث بين 11:12 م و11:16 م خلال انقطاع التيار الكهربائي عن الطابق الأخير؟",
-        placeholder: "اكتب تصورك للدقائق الأربع..."
-      },
-      {
-        title: "اللعبة 3: كلمة التحقيق قبل إعلان الاسم",
-        prompt: "اكتب خلاصة التحقيق في سطرين تربط بين الدافع والقدرة التقنية والأدلة المادية.",
-        placeholder: "اكتب خلاصة التحقيق..."
-      }
-    ]
-  };
+  /* ==================== صور بورتريه ومواقع ورسومات داخلية ==================== */
+  function createPortraitSvgDataUrl(label, bgStart, bgEnd, accentColor, hairStyle = "short") {
+    const hairShape = hairStyle === "long"
+      ? `<path d="M122 86 C122 42, 198 42, 198 86 L204 132 L116 132 Z" fill="#1e293b"/>`
+      : `<path d="M124 76 C126 44, 194 44, 196 76 C182 56, 138 56, 124 76 Z" fill="#1e293b"/>`;
 
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${bgStart}"/>
+          <stop offset="100%" stop-color="${bgEnd}"/>
+        </linearGradient>
+      </defs>
+      <rect width="320" height="240" fill="url(#g)"/>
+      <circle cx="268" cy="42" r="54" fill="#ffffff" opacity="0.06"/>
+      <circle cx="52" cy="198" r="68" fill="#ffffff" opacity="0.05"/>
+      ${hairShape}
+      <circle cx="160" cy="88" r="34" fill="#fde68a"/>
+      <circle cx="148" cy="84" r="3.5" fill="#0f172a"/>
+      <circle cx="172" cy="84" r="3.5" fill="#0f172a"/>
+      <path d="M151 99 Q160 106 169 99" stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M82 216 C82 152, 238 152, 238 216 Z" fill="#f8fafc" opacity="0.95"/>
+      <rect x="20" y="14" width="280" height="30" rx="15" fill="${accentColor}"/>
+      <text x="160" y="34" text-anchor="middle" fill="#ffffff" font-family="Cairo, Arial, sans-serif" font-size="13.5" font-weight="bold">${label}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
+
+  function createLocationSceneDataUrl(placeTitle, bgStart, bgEnd, badgeColor) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="440" height="240" viewBox="0 0 440 240">
+      <defs>
+        <linearGradient id="sc" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${bgStart}"/>
+          <stop offset="100%" stop-color="${bgEnd}"/>
+        </linearGradient>
+      </defs>
+      <rect width="440" height="240" fill="url(#sc)"/>
+      <path d="M0 176 Q110 154 220 176 T440 176 L440 240 L0 240 Z" fill="#0f172a" opacity="0.35"/>
+      <rect x="65" y="88" width="120" height="72" rx="8" fill="#ffffff" opacity="0.16"/>
+      <polygon points="56,90 125,46 194,90" fill="#fde68a" opacity="0.3"/>
+      <rect x="245" y="102" width="130" height="58" rx="8" fill="#ffffff" opacity="0.14"/>
+      <rect x="24" y="16" width="392" height="32" rx="16" fill="${badgeColor}"/>
+      <text x="220" y="37" text-anchor="middle" fill="#ffffff" font-family="Cairo, Arial, sans-serif" font-size="14" font-weight="bold">${placeTitle}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
+
+  /* ==================== قسم القضايا: قضايا جديدة متنوعة وغير محطوطة + صور لكل قضية ==================== */
+  const UNSEEN_CASES_CATALOG = [
+    {
+      title: "المخطوطة المفقودة في دير الوادي",
+      locationCaption: "📍 مكتبة دير الوادي — الساعة 09:30 مساءً",
+      locationPhoto: createLocationSceneDataUrl("موقع الحدث: مكتبة دير الوادي", "#0f766e", "#0f172a", "#d97706"),
+      briefing: "• القصة: اختفت صفحة مخطوطة قديمة محفوظة داخل صندوق خشبي قبل عرضها الصباحي.<br/>• الوقائع: رامي تفقد الصندوق الساعة 08:40 • ليلى راجعت الفهرس الساعة 09:05 • انطفأت إضاءة الممر 09:12 لمدة 4 دقائق • مرّ كرم الساعة 09:20 حاملاً ملفاً ورقياً.<br/>• الملاحظة: وُجدت بقايا حبر أزرق على حافة طاولة القراءة بينما أقلام المكتبة حمراء وسوداء.",
+      suspects: [
+        { name: "رامي", role: "أمين الأرشيف — فحص الصندوق 08:40", photo: createPortraitSvgDataUrl("رامي • أمين الأرشيف", "#1e3a8a", "#0f172a", "#2563eb", "short") },
+        { name: "ليلى", role: "باحثة نصوص — راجعت الفهرس 09:05", photo: createPortraitSvgDataUrl("ليلى • باحثة نصوص", "#4c1d95", "#1e1b4b", "#9333ea", "long") },
+        { name: "كرم", role: "متطوع — مرّ الساعة 09:20 بملف", photo: createPortraitSvgDataUrl("كرم • متطوع", "#065f46", "#064e3b", "#059669", "short") }
+      ],
+      culprit: "ليلى",
+      answerSummary:
+        "• المشتبه به الأقرب: <strong>ليلى</strong>.<br/>" +
+        "• الربط بالأدلة: تزامن مراجعتها للفهرس مع انقطاع الإضاءة ووجود أثر الحبر الأزرق المرتبط بدفتر ملاحظاتها."
+    },
+    {
+      title: "رسالة الفجر على الساحل",
+      locationCaption: "📍 رصيف الميناء الشرقي — الساعة 05:15 فجراً",
+      locationPhoto: createLocationSceneDataUrl("موقع الحدث: رصيف الميناء الشرقي", "#1e3a8a", "#090e1a", "#0f766e"),
+      briefing: "• القصة: العثور على مظروف مغلق قرب قارب الصيانة عند الفجر دون بصمات واضحة.<br/>• الوقائع: وصلت مريم الساعة 04:50 • غادر نادر الساعة 05:02 • تبيّن أن ساعة الحائط في الكشك متوقفة عند 04:40 بسبب نفاد البطارية.<br/>• الملاحظة: المظروف جاف تماماً رغم رذاذ البحر الكثيف بعد الساعة 05:00.",
+      suspects: [
+        { name: "مريم", role: "منسقة الرحلة — وصلت 04:50", photo: createPortraitSvgDataUrl("مريم • منسقة الرحلة", "#831843", "#1f1235", "#db2777", "long") },
+        { name: "نادر", role: "مسؤول القارب — غادر 05:02", photo: createPortraitSvgDataUrl("نادر • مسؤول القارب", "#334155", "#0f172a", "#d97706", "short") }
+      ],
+      culprit: "نادر",
+      answerSummary:
+        "• المشتبه به الأقرب: <strong>نادر</strong>.<br/>" +
+        "• الربط بالأدلة: جفاف المظروف يشير إلى وضعه قبل اشتداد رذاذ الفجر، ومغادرته كانت قبل بدء التجمع الرسمي."
+    },
+    {
+      title: "لغز مفاتيح القاعة الشرقية",
+      locationCaption: "📍 القاعة الشرقية وباب المخزن — الساعة 07:40 مساءً",
+      locationPhoto: createLocationSceneDataUrl("موقع الحدث: القاعة الشرقية", "#7c2d12", "#0f172a", "#ea580c"),
+      briefing: "• القصة: فُتح باب المخزن دون كسر القفل رغم وجود المفتاح الرئيسي في مكتب الإدارة.<br/>• الوقائع: أغلق هاني الباب الساعة 07:00 • دخلت سارة لإحضار مكبر صوت 07:15 • لاحظ باسم أن نافذة التهوية الخلفية غير مغلقة بإحكام.<br/>• الملاحظة: سُجّل خروج مبكر لسارة الساعة 07:22.",
+      suspects: [
+        { name: "هاني", role: "مسؤول التجهيز — أغلق 07:00", photo: createPortraitSvgDataUrl("هاني • مسؤول التجهيز", "#1e3a8a", "#0f172a", "#0284c7", "short") },
+        { name: "سارة", role: "منظمة اللقاء — دخلت 07:15", photo: createPortraitSvgDataUrl("سارة • منظمة اللقاء", "#581c87", "#0f172a", "#a855f7", "long") },
+        { name: "باسم", role: "فني الصوت — لاحظ النافذة", photo: createPortraitSvgDataUrl("باسم • فني الصوت", "#065f46", "#0f172a", "#10b981", "short") }
+      ],
+      culprit: "سارة",
+      answerSummary:
+        "• المشتبه به الأقرب: <strong>سارة</strong>.<br/>" +
+        "• الربط بالأدلة: دخولها المباشر وتوقيت خروجها يتطابقان مع الفترة الزمنية لفتح المخزن."
+    },
+    {
+      title: "دفتر الحسابات الممزق في غرفة الاجتماعات",
+      locationCaption: "📍 غرفة الاجتماعات الطابق الثاني — الساعة 06:20 مساءً",
+      locationPhoto: createLocationSceneDataUrl("موقع الحدث: غرفة الاجتماعات", "#1e3a8a", "#111827", "#2563eb"),
+      briefing: "• القصة: العثور على ورقة ممزقة من سجل المصروفات داخل سلة جانبية بعد انتهاء الجلسة.<br/>• الوقائع: حضر أدهم وهدى وطلال الجلسة • غادر طلال أولاً • بقي أدهم لتنظيم الأوراق.<br/>• الملاحظة: نصف الورقة وُجد في السلة ونصفها الآخر في حقيبة المراجعة.",
+      suspects: [
+        { name: "أدهم", role: "منظم الأوراق — بقي أخيراً", photo: createPortraitSvgDataUrl("أدهم • منظم الأوراق", "#334155", "#0f172a", "#d97706", "short") },
+        { name: "هدى", role: "مراجعة السجل", photo: createPortraitSvgDataUrl("هدى • مراجعة السجل", "#4c1d95", "#0f172a", "#7c3aed", "long") },
+        { name: "طلال", role: "غادر مبكراً", photo: createPortraitSvgDataUrl("طلال • عضو الجلسة", "#065f46", "#0f172a", "#16a34a", "short") }
+      ],
+      culprit: "أدهم",
+      answerSummary:
+        "• المشتبه به الأقرب: <strong>أدهم</strong>.<br/>" +
+        "• الربط بالأدلة: بقاؤه الأخير في الغرفة يفسر وجود نصف الورقة في السلة ونصفها الآخر قرب ملفات المراجعة."
+    }
+  ];
+
+  function buildUnlimitedCaseByNumber(caseNumRaw) {
+    const num = Math.max(1, Number(caseNumRaw) || 1);
+    const tpl = UNSEEN_CASES_CATALOG[(num - 1) % UNSEEN_CASES_CATALOG.length];
+    const cycleSuffix = num > UNSEEN_CASES_CATALOG.length ? ` (نسخة #${num})` : "";
+    const palette = ["#1e3a8a", "#4c1d95", "#065f46", "#7c2d12"];
+    const accents = ["#2563eb", "#9333ea", "#059669", "#ea580c"];
+
+    const suspectsWithPhotos = tpl.suspects.map((s, i) => ({
+      name: s.name,
+      role: s.role,
+      photo: num <= UNSEEN_CASES_CATALOG.length
+        ? s.photo
+        : createPortraitSvgDataUrl(
+            `${s.name} • #${num}`,
+            palette[(i + num) % palette.length],
+            "#0f172a",
+            accents[(i + num) % accents.length],
+            i % 2 === 1 ? "long" : "short"
+          )
+    }));
+
+    return {
+      caseNumber: num,
+      title: `${tpl.title}${cycleSuffix}`,
+      locationCaption: `${tpl.locationCaption} • ملف #${num}`,
+      locationPhoto: num <= UNSEEN_CASES_CATALOG.length
+        ? tpl.locationPhoto
+        : createLocationSceneDataUrl(`${tpl.title} #${num}`, palette[num % palette.length], "#090e1a", accents[num % accents.length]),
+      briefing: `${tpl.briefing}<br/>• رقم القضية التسلسلي: <strong>القضية #${num}</strong> (عداد قضايا غير محدود).`,
+      suspects: suspectsWithPhotos,
+      culprit: tpl.culprit,
+      answerSummary: `• المشتبه به الرئيسي في القضية #${num}: <strong>${tpl.culprit}</strong>.<br/>${tpl.answerSummary}`,
+      days: {
+        1: [
+          {
+            title: `القضية #${num} — اللعبة 1: ترتيب الوقائع`,
+            prompt: `رتّب تسلسل الأحداث في «${tpl.title}» وحدد اللحظة التي تستحق التدقيق أولاً.`,
+            placeholder: "اكتب ترتيب الأحداث واللحظة الأهم..."
+          },
+          {
+            title: `القضية #${num} — اللعبة 2: قراءة القرائن`,
+            prompt: `كيف تفسّر الملاحظة المسجلة في موقع الحدث دون الاعتماد على التخمين؟`,
+            placeholder: "اكتب تحليلك للقرينة..."
+          },
+          {
+            title: `القضية #${num} — اللعبة 3: ربط الشخصيات`,
+            prompt: `أي شخصية يرتبط تحركها مباشرة بالتوقيت المذكور في المحضر؟`,
+            placeholder: "اكتب اسم الشخصية وسبب الربط..."
+          }
+        ],
+        2: [
+          {
+            title: `القضية #${num} — اللعبة 1: سؤال المواجهة`,
+            prompt: `لو كنت المحقق في القضية #${num}، ما السؤال المباشر الذي ستطرحه على (${tpl.culprit})؟`,
+            placeholder: "اكتب سؤالك المباشر..."
+          },
+          {
+            title: `القضية #${num} — اللعبة 2: فحص الأعذار`,
+            prompt: `ما النقطة التي تحتاج إلى تحقق إضافي في إفادات بقية الموجودين؟`,
+            placeholder: "اكتب ما تحتاج للتحقق منه..."
+          },
+          {
+            title: `القضية #${num} — اللعبة 3: دليل الحسم`,
+            prompt: `لخّص الدليل الذي يرجّح كفة استنتاجك في جملة واحدة واضحة.`,
+            placeholder: "اكتب دليل الحسم..."
+          }
+        ],
+        3: [
+          {
+            title: `القضية #${num} — اللعبة 1: مراجعة الملف`,
+            prompt: `أعد سرد القصة باختصار مع إبراز نقطة التحول الرئيسية.`,
+            placeholder: "اكتب ملخصك ونقطة التحول..."
+          },
+          {
+            title: `القضية #${num} — اللعبة 2: الخطوة الوقائية`,
+            prompt: `ما الإجراء العملي الذي يمنع تكرار مثل هذا الموقف مستقبلاً؟`,
+            placeholder: "اكتب الإجراء المقترح..."
+          },
+          {
+            title: `القضية #${num} — اللعبة 3: القرار النهائي`,
+            prompt: `اكتب قرارك النهائي في القضية #${num} قبل فتح خزنة الإجابات.`,
+            placeholder: "اكتب قرارك النهائي..."
+          }
+        ]
+      }
+    };
+  }
+
+  let activeCaseNumber = Math.max(1, Number(localStorage.getItem("church_active_case_num") || "1") || 1);
   let activeCaseDay = Number(localStorage.getItem("church_case_day") || "1") || 1;
   let savedCaseAnswers = JSON.parse(localStorage.getItem("church_case_answers_" + todayKey) || "{}");
   let caseAnswersVaultOpen = false;
+
+  function setActiveCaseNumber(num) {
+    activeCaseNumber = Math.max(1, Number(num) || 1);
+    localStorage.setItem("church_active_case_num", String(activeCaseNumber));
+    caseAnswersVaultOpen = isAdminUnlocked;
+    renderCaseSection();
+  }
+
+  function nextCaseNumber() {
+    setActiveCaseNumber(activeCaseNumber + 1);
+  }
+
+  function prevCaseNumber() {
+    setActiveCaseNumber(Math.max(1, activeCaseNumber - 1));
+  }
+
+  function jumpToCaseNumber() {
+    const val = Number(document.getElementById("jumpCaseNumberInput")?.value || 0);
+    if (!val || val < 1) {
+      alert("أدخل رقم قضية صحيح (1 فأكثر).");
+      return;
+    }
+    setActiveCaseNumber(val);
+  }
 
   function selectCaseDay(dayNum) {
     activeCaseDay = [1, 2, 3].includes(Number(dayNum)) ? Number(dayNum) : 1;
@@ -1374,42 +1412,120 @@
     selectCaseDay((activeCaseDay % 3) + 1);
   }
 
-  function updateCaseGameAnswer(dayNum, gameIdx, val) {
-    if (!savedCaseAnswers[dayNum]) savedCaseAnswers[dayNum] = {};
-    savedCaseAnswers[dayNum][gameIdx] = val;
+  function updateCaseGameAnswer(caseNum, dayNum, gameIdx, val) {
+    if (!savedCaseAnswers[caseNum]) savedCaseAnswers[caseNum] = {};
+    if (!savedCaseAnswers[caseNum][dayNum]) savedCaseAnswers[caseNum][dayNum] = {};
+    savedCaseAnswers[caseNum][dayNum][gameIdx] = val;
     localStorage.setItem("church_case_answers_" + todayKey, JSON.stringify(savedCaseAnswers));
   }
 
+  function renderServantCaseAnswersSheet() {
+    const box = document.getElementById("servantCasesAnswerSheet");
+    if (!box) return;
+    const currentCase = buildUnlimitedCaseByNumber(activeCaseNumber);
+    const nextCase = buildUnlimitedCaseByNumber(activeCaseNumber + 1);
+
+    box.innerHTML = `
+      <div class="case-challenge-card" style="margin-bottom:10px;">
+        <strong>🔑 إجابات القضية الحالية (#${currentCase.caseNumber}: ${currentCase.title}):</strong><br/>
+        <div class="case-paper-box" style="margin-top:6px;">${currentCase.answerSummary}</div>
+      </div>
+      <div class="case-challenge-card" style="margin-bottom:0;">
+        <strong>📌 إجابات القضية التالية (#${nextCase.caseNumber}: ${nextCase.title}):</strong><br/>
+        <div class="case-paper-box" style="margin-top:6px;">${nextCase.answerSummary}</div>
+      </div>
+    `;
+  }
+
   function renderCaseSection() {
+    const caseObj = buildUnlimitedCaseByNumber(activeCaseNumber);
+    const titleEl = document.getElementById("caseMainTitle");
+    const counterBadge = document.getElementById("caseCounterBadge");
+    const servantBadge = document.getElementById("caseServantAnswerBadge");
+    const locPhoto = document.getElementById("caseLocationPhoto");
+    const locCaption = document.getElementById("caseLocationCaption");
+    const briefingEl = document.getElementById("caseBriefingBox");
+    const photosGrid = document.getElementById("caseSuspectsPhotosGrid");
+    const voteSelect = document.getElementById("caseSuspectVoteSelect");
     const dayBadge = document.getElementById("caseDayBadge");
     const container = document.getElementById("caseDailyGamesContainer");
+    const vaultHeader = document.getElementById("caseVaultHeaderTitle");
+    const vaultContent = document.getElementById("caseAnswersContent");
+    const toggleBtn = document.getElementById("toggleCaseVaultBtn");
+
     if (!container) return;
+
+    if (titleEl) titleEl.textContent = `🕵️ قضية #${caseObj.caseNumber}: ${caseObj.title}`;
+    if (counterBadge) counterBadge.textContent = `القضية #${caseObj.caseNumber} • عداد غير محدود`;
+    if (locPhoto) {
+      locPhoto.src = caseObj.locationPhoto;
+      locPhoto.alt = caseObj.locationCaption || caseObj.title;
+    }
+    if (locCaption) locCaption.textContent = caseObj.locationCaption || "📍 موقع القضية";
+    if (briefingEl) briefingEl.innerHTML = caseObj.briefing;
+
+    if (servantBadge) {
+      if (isAdminUnlocked) {
+        servantBadge.className = "badge badge-ok";
+        servantBadge.textContent = "🛡️ إجابات القضية ظاهرة للخادم";
+      } else {
+        servantBadge.className = "badge badge-warn";
+        servantBadge.textContent = "🔒 الإجابات مخفية حتى طلب فتحها أو دخول الخادم";
+      }
+    }
+
+    if (photosGrid) {
+      photosGrid.innerHTML = caseObj.suspects.map(p => `
+        <div class="suspect-person-card">
+          <img src="${p.photo}" alt="${p.name}" loading="lazy" />
+          <div style="font-weight:800; font-size:0.9rem;">${p.name}</div>
+          <div style="font-size:0.78rem; color:var(--muted);">${p.role}</div>
+        </div>
+      `).join("");
+    }
+
+    if (voteSelect) {
+      voteSelect.innerHTML = `<option value="">-- اختر المشتبه به --</option>` + caseObj.suspects.map(s =>
+        `<option value="${s.name}">${s.name} — ${s.role}</option>`
+      ).join("");
+    }
 
     [1, 2, 3].forEach(d => {
       const btn = document.getElementById("caseDayBtn" + d);
       if (btn) btn.className = `btn ${d === activeCaseDay ? "btn-gold" : "btn-dark"} btn-sm`;
     });
 
-    if (dayBadge) {
-      dayBadge.textContent = `اليوم ${activeCaseDay} (3 ألعاب)`;
-    }
+    if (dayBadge) dayBadge.textContent = `اليوم ${activeCaseDay} (3 ألعاب)`;
 
-    const games = CASE_DAILY_SETS[activeCaseDay] || CASE_DAILY_SETS[1];
+    const games = caseObj.days[activeCaseDay] || caseObj.days[1];
     container.innerHTML = games.map((g, idx) => {
-      const prevVal = savedCaseAnswers?.[activeCaseDay]?.[idx] || "";
+      const prevVal = savedCaseAnswers?.[caseObj.caseNumber]?.[activeCaseDay]?.[idx] || "";
       return `
         <div class="case-challenge-card">
           <div style="font-weight:800; color:var(--gold); margin-bottom:6px;">${g.title}</div>
           <div style="font-size:0.9rem; line-height:1.7; margin-bottom:8px;">${g.prompt}</div>
-          <textarea rows="2" placeholder="${g.placeholder}" oninput="updateCaseGameAnswer(${activeCaseDay}, ${idx}, this.value)">${prevVal}</textarea>
+          <textarea rows="2" placeholder="${g.placeholder}" oninput="updateCaseGameAnswer(${caseObj.caseNumber}, ${activeCaseDay}, ${idx}, this.value)">${prevVal}</textarea>
         </div>
       `;
     }).join("");
+
+    const shouldShowVault = isAdminUnlocked || caseAnswersVaultOpen;
+    if (vaultHeader) vaultHeader.textContent = `🔐 خزنة إجابات القضية #${caseObj.caseNumber}`;
+    if (vaultContent) {
+      vaultContent.innerHTML = caseObj.answerSummary;
+      vaultContent.style.display = shouldShowVault ? "block" : "none";
+    }
+    if (toggleBtn) {
+      toggleBtn.textContent = shouldShowVault ? "إخفاء الإجابات" : "فتح الإجابات";
+    }
+
+    if (isAdminUnlocked) renderServantCaseAnswersSheet();
   }
 
   async function submitCaseDayAttempt() {
-    const games = CASE_DAILY_SETS[activeCaseDay] || CASE_DAILY_SETS[1];
-    const dayAns = savedCaseAnswers[activeCaseDay] || {};
+    const caseObj = buildUnlimitedCaseByNumber(activeCaseNumber);
+    const games = caseObj.days[activeCaseDay] || caseObj.days[1];
+    const dayAns = savedCaseAnswers?.[caseObj.caseNumber]?.[activeCaseDay] || {};
     const filledCount = games.filter((_, idx) => String(dayAns[idx] || "").trim().length > 0).length;
 
     const fb = document.getElementById("caseAttemptFeedback");
@@ -1419,7 +1535,7 @@
     }
 
     const senderName = currentUser ? currentUser.name : "محقق من الكنيسة";
-    const summaryText = `[قضية ليلة انقطاع السيرفر - اليوم ${activeCaseDay}] (${filledCount}/3 ألعاب) • ` +
+    const summaryText = `[قضية #${caseObj.caseNumber} - اليوم ${activeCaseDay}] (${filledCount}/3 ألعاب) • ` +
       games.map((g, idx) => `${g.title}: ${String(dayAns[idx] || "لم يُجب").trim()}`).join(" | ");
 
     try {
@@ -1441,24 +1557,18 @@
     }
 
     if (fb) {
-      fb.textContent = `✅ تم حفظ محاولاتك في اليوم ${activeCaseDay} (${filledCount} من 3 ألعاب) وإضافة +10 نقاط!`;
+      fb.textContent = `✅ تم حفظ محاولاتك في القضية #${caseObj.caseNumber} (اليوم ${activeCaseDay}: ${filledCount}/3 ألعاب) وإضافة +10 نقاط!`;
     }
   }
 
   function requestCaseAnswersNow() {
     caseAnswersVaultOpen = true;
-    const contentEl = document.getElementById("caseAnswersContent");
-    const toggleBtn = document.getElementById("toggleCaseVaultBtn");
-    if (contentEl) contentEl.style.display = "block";
-    if (toggleBtn) toggleBtn.textContent = "إخفاء الإجابات";
+    renderCaseSection();
   }
 
   function toggleCaseAnswersVault() {
     caseAnswersVaultOpen = !caseAnswersVaultOpen;
-    const contentEl = document.getElementById("caseAnswersContent");
-    const toggleBtn = document.getElementById("toggleCaseVaultBtn");
-    if (contentEl) contentEl.style.display = caseAnswersVaultOpen ? "block" : "none";
-    if (toggleBtn) toggleBtn.textContent = caseAnswersVaultOpen ? "إخفاء الإجابات" : "فتح الإجابات";
+    renderCaseSection();
   }
 
   async function submitCaseSuspectVote() {
@@ -1475,20 +1585,20 @@
     try {
       await sbFetch("messages", "", "POST", [{
         sender: `⚖️ صوت (${voter})`,
-        text: `تصويت ضد: ${suspect}${reason ? " — السبب: " + reason : ""}`,
+        text: `[قضية #${activeCaseNumber}] تصويت ضد: ${suspect}${reason ? " — السبب: " + reason : ""}`,
         time: todayKey
       }]);
     } catch (_) {}
 
     if (statusEl) {
       statusEl.style.color = "var(--success)";
-      statusEl.textContent = `✅ تم تسجيل صوتك ضد (${suspect}). اضغط «فتح الإجابات» متى شئت لمعرفة النتيجة الكاملة.`;
+      statusEl.textContent = `✅ تم تسجيل صوتك ضد (${suspect}) في القضية #${activeCaseNumber}.`;
     }
   }
 
   /* ==================== نظام منع تكرار السؤال خلال 3 شهور (90 يوم) ==================== */
   const QUESTION_NO_REPEAT_MS = 90 * 24 * 60 * 60 * 1000;
-  const LOCAL_90D_HISTORY_KEY = "church_questions_90d_history_v2";
+  const LOCAL_90D_HISTORY_KEY = "church_questions_90d_history_v3";
 
   let question90dHistory = JSON.parse(localStorage.getItem(LOCAL_90D_HISTORY_KEY) || "{}");
   let synced90dRemoteIds = new Set();
@@ -1629,6 +1739,7 @@
     if (isAdminUnlocked) {
       gateEl.style.display = "none";
       dashEl.style.display = "block";
+      renderServantCaseAnswersSheet();
     } else {
       gateEl.style.display = "block";
       dashEl.style.display = "none";
@@ -1717,22 +1828,22 @@
     };
   }
 
-  /* ==================== الشرائح ==================== */
+  /* ==================== الشرائح وصور المعرض ==================== */
   const DEFAULT_SLIDES = [
     {
       id: "s1",
       title: "الشريحة 1: شركة حقيقية مع المسيح",
       verse: "«لِأَنَّهُ حَيْثُمَا اجْتَمَعَ اثْنَانِ أَوْ ثَلَاثَةٌ بِاسْمِي، فَهُنَاكَ أَكُونُ فِي وَسَطِهِمْ» (متى 18: 20)",
-      body: "• اللقاء الروحي والخدمة ليست مجرد حضور شكلي، بل شركة حية مع الرب.\n• ننمي معاً في كلمة الله، الصلاة، والمحبة الأخوية.",
-      img: "",
+      body: "• اللقاء الروحي والخدمة شركة حية وبناء متبادل.\n• ننمي معاً في كلمة الله، الصلاة، والمحبة الأخوية.",
+      img: createLocationSceneDataUrl("معرض الكنيسة • لقاء الشركة والمحبة", "#1e3a8a", "#0f172a", "#d97706"),
       fileUrl: ""
     },
     {
       id: "s2",
       title: "الشريحة 2: رسالة الميلاد وعمانوئيل",
       verse: "«هُوَذَا الْعَذْرَاءُ تَحْبَلُ وَتَلِدُ ابْنًا، وَيَدْعُونَ اسْمَهُ عِمَّانُوئِيلَ» (متى 1: 23)",
-      body: "• الله لم يتركنا وحدنا بل أتى إلينا ليقيم وسطنا.\n• فرح الميلاد الحقيقي يبدأ عندما نفتح له قلوبنا.",
-      img: "",
+      body: "• الله قريب منا في كل تفاصيل حياتنا اليومية.\n• فرح الميلاد الحقيقي يثمر سلاماً ونوراً في محيطنا.",
+      img: createLocationSceneDataUrl("معرض الكنيسة • نور وفرح الميلاد", "#0f766e", "#090e1a", "#2563eb"),
       fileUrl: ""
     }
   ];
@@ -1901,416 +2012,6 @@
     }
   }
 
-  /* ==================== الريلز: عرض داخلي مباشر بدون فتح روابط ==================== */
-  const DEFAULT_CHRISTIAN_REELS = [
-    {
-      id: "in_r1",
-      title: "تأمل في مزمور 23: «الرب راعيّ»",
-      category: "تأمل",
-      verseTag: "مزمور 23: 1",
-      notes: "عندما يكون الرب راعياً لحياتك، لا يتركك في قلق أو فراغ. يقودك في طريق السلام ويعيد نفسك مهما تعبت من الطريق."
-    },
-    {
-      id: "in_r2",
-      title: "قوة في المسيح لكل يوم",
-      category: "خدمة",
-      verseTag: "فيلبي 4: 13",
-      notes: "«أَسْتَطِيعُ كُلَّ شَيْءٍ فِي الْمَسِيحِ الَّذِي يُقَوِّينِي». القوة الحقيقية ليست في ظروفك، بل في الذي يسندك كل لحظة."
-    },
-    {
-      id: "in_r3",
-      title: "عمانوئيل: الله معنا وسط كل خطوة",
-      category: "ميلاد",
-      verseTag: "متى 1: 23",
-      notes: "فرح الميلاد يبدأ عندما ندرك أن الله ليس بعيداً عنا، بل حاضر معنا ليمنحنا رجاءً وسلاماً ونوراً يبدد كل ظلمة."
-    },
-    {
-      id: "in_r4",
-      title: "الثبات في كلمة الله",
-      category: "تفسير",
-      verseTag: "يوحنا 15: 5",
-      notes: "«أَنَا الْكَرْمَةُ وَأَنْتُمُ الْأَغْصَانُ». الثمر الروحي والبركة ينموان عندما نبقى متصلين بالرب في الصلاة والكلمة."
-    }
-  ];
-
-  let currentReelIdx = 0;
-  let favoriteReelIds = JSON.parse(localStorage.getItem("church_fav_reels") || "[]");
-
-  function getFilteredReels() {
-    const catFilter = document.getElementById("reelCategoryFilter")?.value || "الكل";
-    const allReels = [...churchState.customReels, ...DEFAULT_CHRISTIAN_REELS];
-    if (catFilter === "المفضلة") {
-      return allReels.filter(r => favoriteReelIds.includes(r.id));
-    }
-    return allReels.filter(r => catFilter === "الكل" || r.category === catFilter);
-  }
-
-  function toggleFavoriteCurrentReel() {
-    const list = getFilteredReels();
-    if (!list.length) return;
-    const item = list[currentReelIdx];
-    if (!item) return;
-
-    if (favoriteReelIds.includes(item.id)) {
-      favoriteReelIds = favoriteReelIds.filter(id => id !== item.id);
-    } else {
-      favoriteReelIds.push(item.id);
-    }
-    localStorage.setItem("church_fav_reels", JSON.stringify(favoriteReelIds));
-    renderReelsSection();
-  }
-
-  function renderReelsSection() {
-    const list = getFilteredReels();
-    const frame = document.getElementById("reelMediaFrame");
-    const badge = document.getElementById("reelIndexBadge");
-    const fill = document.getElementById("reelProgressFill");
-    const titleEl = document.getElementById("reelCurrentTitle");
-    const catBadge = document.getElementById("reelCurrentCatBadge");
-    const notesEl = document.getElementById("reelCurrentNotes");
-    const switcher = document.getElementById("reelQuickSwitcher");
-    const favBtn = document.getElementById("favReelBtn");
-
-    if (!frame) return;
-
-    if (!list.length) {
-      badge.textContent = "ريل 0 من 0";
-      fill.style.width = "0%";
-      frame.innerHTML = `<div class="reel-story-card"><div>لا توجد ريلز في هذا التصنيف حالياً.</div></div>`;
-      titleEl.textContent = "";
-      catBadge.textContent = "";
-      notesEl.textContent = "";
-      switcher.innerHTML = "";
-      return;
-    }
-
-    if (currentReelIdx >= list.length) currentReelIdx = 0;
-    const item = list[currentReelIdx];
-
-    const isFav = favoriteReelIds.includes(item.id);
-    if (favBtn) favBtn.textContent = isFav ? "⭐ محفوظ في المفضلة" : "☆ أضف للمفضلة";
-
-    badge.textContent = `ريل ${currentReelIdx + 1} من ${list.length}`;
-    fill.style.width = `${Math.round(((currentReelIdx + 1) / list.length) * 100)}%`;
-    titleEl.textContent = item.title;
-    catBadge.textContent = item.category;
-    notesEl.textContent = item.notes || "";
-
-    frame.innerHTML = `
-      <div class="reel-story-card">
-        <span class="badge badge-gold" style="align-self:center;">${item.category}</span>
-        ${item.verseTag ? `<div style="font-size:0.9rem; font-weight:700; color:#93c5fd;">📖 ${item.verseTag}</div>` : ""}
-        <div style="font-size:1.12rem; font-weight:800; color:#fde68a;">${item.title}</div>
-        <div style="font-size:0.96rem; line-height:1.75; color:#f1f5f9; white-space:pre-line;">${item.notes || ""}</div>
-        <div style="font-size:0.78rem; color:#94a3b8; margin-top:6px;">تصفح داخلي مباشر • اضغط «الريل التالي»</div>
-      </div>
-    `;
-
-    switcher.innerHTML = list.map((r, i) => `
-      <button class="btn ${i === currentReelIdx ? 'btn-gold' : 'btn-dark'} btn-sm" onclick="currentReelIdx = ${i}; renderReelsSection();">
-        ${i + 1}
-      </button>
-    `).join("");
-  }
-
-  function nextReel() {
-    const list = getFilteredReels();
-    if (!list.length) return;
-    currentReelIdx = (currentReelIdx + 1) % list.length;
-    renderReelsSection();
-  }
-
-  function prevReel() {
-    const list = getFilteredReels();
-    if (!list.length) return;
-    currentReelIdx = (currentReelIdx - 1 + list.length) % list.length;
-    renderReelsSection();
-  }
-
-  async function addNewChristianReel() {
-    const title = document.getElementById("newReelTitle").value.trim();
-    const category = document.getElementById("newReelCategory").value;
-    const verseTag = document.getElementById("newReelVerseTag")?.value.trim() || "";
-    const notes = document.getElementById("newReelNotes").value.trim();
-
-    if (!title && !notes) {
-      alert("برجاء إدخال عنوان الريل أو نص التأمل.");
-      return;
-    }
-
-    const payloadObj = {
-      id: "in_reel_" + Date.now(),
-      title: title || "تأمل روحي داخلي",
-      category,
-      verseTag,
-      notes
-    };
-
-    try {
-      await sbFetch("messages", "", "POST", [{
-        sender: "CHRISTIAN_REEL",
-        text: JSON.stringify(payloadObj),
-        time: currentUser?.name || currentAdminName || "عضو"
-      }]);
-      document.getElementById("newReelTitle").value = "";
-      if (document.getElementById("newReelVerseTag")) document.getElementById("newReelVerseTag").value = "";
-      document.getElementById("newReelNotes").value = "";
-      currentReelIdx = 0;
-      await pullFromCloud(false);
-      alert("✅ تم إضافة الريل الداخلي بنجاح!");
-    } catch (err) {
-      alert("تعذر حفظ الريل: " + err.message);
-    }
-  }
-
-  /* ==================== قسم الترانيم العربية والموسيقى والألحان ==================== */
-  const TOTAL_HYMN_CATALOG_SIZE = 100000;
-
-  const AUDIO_STREAMS_POOL = [
-    "https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=ambient-piano-production-10786.mp3",
-    "https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b0939c8.mp3?filename=emotional-piano-124124.mp3",
-    "https://cdn.pixabay.com/download/audio/2022/08/02/audio_884fe92c21.mp3?filename=peaceful-piano-115254.mp3",
-    "https://cdn.pixabay.com/download/audio/2023/05/16/audio_1662c5042d.mp3?filename=calm-acoustic-guitar-148870.mp3"
-  ];
-
-  const HYMN_PREFIXES = [
-    "ترنيمة عربية", "تسبحة عربية", "لحن كنسي عربي", "موسيقى روحية", "معزوفة عربية", "تأمل موسيقي", "ترنيمة تسبيح", "لحن صلاة"
-  ];
-
-  const HYMN_THEMES = [
-    "سلام ونعمة", "الرب راعيّ", "نور العالم", "عمانوئيل معنا", "محبة الله الأبدية",
-    "رجاء وفرح", "تسبيح وشكر", "طريق الحياة", "صوت الرجاء", "قوة الإيمان",
-    "مراحم الرب", "أمام عرش النعمة", "في حضرة الله", "نبع الحياة", "شمس البر",
-    "مجد التسبيح", "أمان وسط العاصفة", "ثبات في الكلمة", "فرح الخلاص", "قلب شاكر"
-  ];
-
-  const HYMN_STYLES = [
-    "بيانو عربي هادئ", "أوتار روحية", "أورج تأملي", "عود هادئ", "كورال عربي", "خلفية صلاة"
-  ];
-
-  function getHymnCategoryByIndex(num) {
-    const mod = num % 10;
-    if (mod <= 5) return "ترنيمة عربية";
-    if (mod <= 7) return "موسيقى";
-    if (mod === 8) return "لحن كنسي";
-    return "تسبحة موسيقية";
-  }
-
-  function limitToMaxFourLines(text = "") {
-    return String(text || "")
-      .split(/\r?\n/)
-      .map(line => line.trim())
-      .filter(Boolean)
-      .slice(0, 4)
-      .join("\n");
-  }
-
-  function buildHymnTrackByNumber(num) {
-    const safeNum = Math.min(TOTAL_HYMN_CATALOG_SIZE, Math.max(1, Number(num) || 1));
-    const category = getHymnCategoryByIndex(safeNum);
-    const prefix = HYMN_PREFIXES[safeNum % HYMN_PREFIXES.length];
-    const theme = HYMN_THEMES[(safeNum * 7 + Math.floor(safeNum / 13)) % HYMN_THEMES.length];
-    const style = HYMN_STYLES[(safeNum * 11) % HYMN_STYLES.length];
-    const title = `${prefix} #${safeNum}: ${theme} (${style})`;
-    const url = AUDIO_STREAMS_POOL[safeNum % AUDIO_STREAMS_POOL.length];
-    const summary = limitToMaxFourLines(
-      `موضوع الترنيمة: «${theme}» بأسلوب ${style}.\nرسالة روحية تركز على الطمأنينة والاتكال على الله في كل الظروف.\nللاطلاع على الكلمات الكاملة المرخصة، يمكنك البحث باسم «${theme}» في جوجل.`
-    );
-    return {
-      id: `hymn_${safeNum}`,
-      num: safeNum,
-      title,
-      category,
-      theme,
-      style,
-      summary,
-      url,
-      isCustom: false
-    };
-  }
-
-  function getAllHymnTracks() {
-    const customList = (churchState.customHymns || []).map((h, idx) => ({
-      id: h.id || `custom_hymn_${idx}`,
-      num: idx + 1,
-      title: h.title || "ترنيمة عربية مضافة",
-      category: h.category || "ترنيمة عربية",
-      theme: h.verse || "تأمل روحي",
-      style: "إضافة المنصة",
-      summary: limitToMaxFourLines(h.summary || "ترنيمة عربية مضافة في مكتبة المنصة."),
-      url: h.audioUrl || AUDIO_STREAMS_POOL[idx % AUDIO_STREAMS_POOL.length],
-      isCustom: true
-    }));
-    return customList;
-  }
-
-  let selectedMusicTrackId = "hymn_1";
-
-  function normalizeArabicMusicSearch(str = "") {
-    return String(str || "")
-      .replace(/[\u064B-\u065F\u0670]/g, "")
-      .replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
-      .replace(/[أإآا]/g, "ا")
-      .replace(/ى/g, "ي")
-      .replace(/ة/g, "ه")
-      .toLowerCase()
-      .trim();
-  }
-
-  function getTrackById(trackId) {
-    const customMatch = getAllHymnTracks().find(t => String(t.id) === String(trackId));
-    if (customMatch) return customMatch;
-    const numPart = Number(String(trackId || "").replace(/\D+/g, "")) || 1;
-    return buildHymnTrackByNumber(numPart);
-  }
-
-  function playMusicTrack(trackId, autoPlay = true) {
-    const track = getTrackById(trackId);
-    selectedMusicTrackId = track.id;
-
-    const titleEl = document.getElementById("tasbehaNowPlayingTitle");
-    const catEl = document.getElementById("tasbehaNowPlayingCat");
-    const audioEl = document.getElementById("tasbehaMainAudio");
-
-    if (titleEl) titleEl.textContent = `🎶 ${track.title}`;
-    if (catEl) catEl.textContent = track.category;
-    if (audioEl && track.url) {
-      if (audioEl.src !== track.url) {
-        audioEl.src = track.url;
-      }
-      if (autoPlay) {
-        audioEl.play().catch(() => {});
-      }
-    }
-    renderTasbehaSection();
-  }
-
-  function searchHundredThousandHymns(queryRaw, catFilter, limit = 30) {
-    const results = [];
-
-    const customTracks = getAllHymnTracks();
-    for (const cTrack of customTracks) {
-      if (results.length >= limit) break;
-      if (catFilter !== "الكل" && cTrack.category !== catFilter) continue;
-      if (!queryRaw) {
-        results.push(cTrack);
-      } else {
-        const hay = normalizeArabicMusicSearch(`${cTrack.title} ${cTrack.category} ${cTrack.theme} ${cTrack.summary}`);
-        if (hay.includes(queryRaw)) results.push(cTrack);
-      }
-    }
-
-    const digitsOnly = queryRaw.replace(/\D+/g, "");
-    if (digitsOnly) {
-      const exactNum = Number(digitsOnly);
-      if (exactNum >= 1 && exactNum <= TOTAL_HYMN_CATALOG_SIZE) {
-        const exactTrack = buildHymnTrackByNumber(exactNum);
-        if ((catFilter === "الكل" || exactTrack.category === catFilter) && !results.some(r => r.id === exactTrack.id)) {
-          results.push(exactTrack);
-        }
-      }
-    }
-
-    for (let n = 1; n <= TOTAL_HYMN_CATALOG_SIZE && results.length < limit; n++) {
-      const candidate = buildHymnTrackByNumber(n);
-      if (results.some(r => r.id === candidate.id)) continue;
-      if (catFilter !== "الكل" && candidate.category !== catFilter) continue;
-
-      if (!queryRaw) {
-        results.push(candidate);
-      } else {
-        const hay = normalizeArabicMusicSearch(`${candidate.num} ${candidate.title} ${candidate.category} ${candidate.theme} ${candidate.style} ${candidate.summary}`);
-        if (hay.includes(queryRaw)) {
-          results.push(candidate);
-        }
-      }
-    }
-
-    return results;
-  }
-
-  async function addCustomArabicHymn() {
-    const title = document.getElementById("newHymnTitle").value.trim();
-    const category = document.getElementById("newHymnCategory").value;
-    const verse = document.getElementById("newHymnVerse").value.trim();
-    const audioUrl = document.getElementById("newHymnAudioUrl").value.trim();
-    const summary = limitToMaxFourLines(document.getElementById("newHymnSummary").value.trim());
-
-    if (!title) {
-      alert("برجاء إدخال اسم الترنيمة أو المقطوعة.");
-      return;
-    }
-
-    const hymnObj = {
-      id: "hymn_custom_" + Date.now(),
-      title,
-      category,
-      verse,
-      summary,
-      audioUrl
-    };
-
-    try {
-      await sbFetch("messages", "", "POST", [{
-        sender: "ARABIC_HYMN",
-        text: JSON.stringify(hymnObj),
-        time: currentUser?.name || currentAdminName || "عضو"
-      }]);
-      document.getElementById("newHymnTitle").value = "";
-      document.getElementById("newHymnVerse").value = "";
-      document.getElementById("newHymnAudioUrl").value = "";
-      document.getElementById("newHymnSummary").value = "";
-      await pullFromCloud(false);
-      alert("✅ تم حفظ الترنيمة العربية بنجاح!");
-    } catch (err) {
-      alert("تعذر حفظ الترنيمة: " + err.message);
-    }
-  }
-
-  function renderTasbehaSection() {
-    const listEl = document.getElementById("tasbehaTracksList");
-    const countBadge = document.getElementById("tasbehaCountBadge");
-    const queryRaw = normalizeArabicMusicSearch(document.getElementById("tasbehaSearchInput")?.value || "");
-    const catFilter = document.getElementById("tasbehaCategoryFilter")?.value || "الكل";
-
-    const filtered = searchHundredThousandHymns(queryRaw, catFilter, 25);
-
-    if (countBadge) {
-      countBadge.textContent = queryRaw
-        ? `معروض: ${filtered.length} من نتائج البحث`
-        : `الفهرس: ١٠٠,٠٠٠ ترنيمة وموسيقى (معروض ${filtered.length})`;
-    }
-
-    if (!listEl) return;
-
-    if (!filtered.length) {
-      listEl.innerHTML = "<p style='color:var(--muted); text-align:center;'>لا توجد ترانيم أو مقاطع موسيقية مطابقة للبحث.</p>";
-      return;
-    }
-
-    listEl.innerHTML = filtered.map(t => {
-      const isSelected = String(t.id) === String(selectedMusicTrackId);
-      const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent("كلمات ترنيمة " + (t.theme || t.title))}`;
-      return `
-        <div class="hymn-card-box" style="${isSelected ? 'border-color: var(--gold);' : ''}">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div>
-              <strong>🎵 ${t.title}</strong>
-              <span class="badge badge-gold" style="margin-right:6px;">${t.category}</span>
-            </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn ${isSelected ? 'btn-gold' : 'btn-primary'} btn-sm" onclick="playMusicTrack('${t.id}', true)">
-                ${isSelected ? '▶️ قيد التشغيل' : '▶️ استماع'}
-              </button>
-              <a href="${googleSearchUrl}" target="_blank" class="btn btn-dark btn-sm">🔍 بحث عن الكلمات في جوجل</a>
-            </div>
-          </div>
-          <div class="hymn-summary-quote" style="white-space:pre-line;">${t.summary || ""}</div>
-        </div>
-      `;
-    }).join("");
-  }
-
   async function loginWithGoogleAccount() {
     const googleNameOrEmail = prompt("أدخل اسمك أو بريدك على حساب جوجل (مثال: Fady Safwat أو fady@gmail.com):");
     if (!googleNameOrEmail || !googleNameOrEmail.trim()) return;
@@ -2353,7 +2054,7 @@
     }
   }
 
-  /* ==================== الأسئلة والبنوك (١٥٠ سؤال يومي مختلف بدون تكرار) ==================== */
+  /* ==================== الأسئلة والبنوك المتنوعة الجديدة ==================== */
   let savedProgress = JSON.parse(localStorage.getItem("church_quiz_progress_" + todayKey) || '{"idx":0,"answered":[],"correctCount":0,"bonusAwarded":false,"mistakes":[]}');
   if (!Array.isArray(savedProgress.answered)) savedProgress.answered = [];
   if (!Array.isArray(savedProgress.mistakes)) savedProgress.mistakes = [];
@@ -2389,10 +2090,10 @@
 
   function classifyQuestionDifficultyStage(qText = "") {
     const t = String(qText);
-    if (/(\d+|أصحاح|رسالة|لماذا|كيف|الخصي|أفتيخوس|ترتيوس|اللاودكية|ملكي صادق|مسيح الرب|أبولّوس)/.test(t)) {
+    if (/(\d+|أصحاح|رسالة|مخطوطة|أوراق|أربعة|سبعة|عشرة)/.test(t)) {
       return "hard";
     }
-    if (/(سفر|مدينة|نهر|جبل|معجزة|معنى|أول|آخر|كم عدد)/.test(t)) {
+    if (/(مدينة|نهر|جبل|ساحل|رحلة|معنى|لقب|مكان)/.test(t)) {
       return "medium";
     }
     return "easy";
@@ -2458,64 +2159,69 @@
   }
 
   const CHRISTMAS_7_QUESTIONS = [
-    { q: "في أي مدينة وُلد السيد المسيح بحسب النبوءة وإنجيل لوقا؟", opts: ["الناصرة", "بيت لحم", "أورشليم", "كفرناحوم"], a: 1 },
-    { q: "من هو الملاك الذي بشّر العذراء مريم بميلاد يسوع؟", opts: ["ميخائيل", "جبرائيل", "رافائيل", "أوريئيل"], a: 1 },
-    { q: "ما معنى اسم «عمانوئيل» المذكور في متى 1: 23؟", opts: ["الله معنا", "الله يخلص", "راعي الشعب", "نور العالم"], a: 0 },
-    { q: "إلى أي بلد هربت العائلة المقدسة بأمر الملاك خوفاً من هيرودس؟", opts: ["مصر", "سوريا", "لبنان", "الأردن"], a: 0 },
-    { q: "ما الهدايا الثلاث التي قدمها المجوس للسيد المسيح؟", opts: ["ذهب ولبان ومر", "فضة وبخور وطيب", "ذهب وعسل وزيت", "لؤلؤ وذهب ومر"], a: 0 },
-    { q: "لمن ظهر ملاك الرب أولاً ليعلن بشرى الميلاد العظيم في الحقول؟", opts: ["لرعاة الغنم", "للكتبة والفريسيين", "للكهنة", "لتجار المدينة"], a: 0 },
-    { q: "ما اسم الشيخ البار الذي حمل الطفل يسوع في الهيكل وسبّح الله؟", opts: ["سمعان الشيخ", "زكريا", "حنانيا", "نيقوديموس"], a: 0 }
+    { q: "ما المكان الذي شهد ميلاد يسوع بعد تعذر وجود مكان في النزل؟", opts: ["مزود في بيت لحم", "ساحة أورشليم", "ميناء يافا", "جبل الزيتون"], a: 0 },
+    { q: "من الذي تلقى بشارة الميلاد أولاً بحسب إنجيل لوقا؟", opts: ["العذراء مريم", "مرتا", "رفقة", "راحيل"], a: 0 },
+    { q: "ماذا يعبّر عنه اسم «عمانوئيل» في نص الإنجيل؟", opts: ["حضور الله معنا", "نهاية الرحلة", "طلب الكنز", "قانون الصوم"], a: 0 },
+    { q: "إلى أي اتجاه جغرافي انتقلت العائلة في رحلة الأمان المعروفة؟", opts: ["إلى مصر", "إلى بابل", "إلى نينوى", "إلى روما"], a: 0 },
+    { q: "ما التقدمة التي ترمز إلى الملكوت ضمن هدايا المجوس؟", opts: ["الذهب", "القمح", "النحاس", "الصوف"], a: 0 },
+    { q: "من هم أول من سمعوا ترنيم الملائكة ليلة الميلاد؟", opts: ["الرعاة الساهرون", "الحراس على السور", "البحارة", "الصيادون"], a: 0 },
+    { q: "من هو الشيخ الذي انتظر الخلاص وبارك الطفل في الهيكل؟", opts: ["سمعان", "إيليا", "عوبديا", "ناحوم"], a: 0 }
   ];
 
   const SMART_TOPIC_TEMPLATES = [
-    { q: "ما المحور الروحي الأساسي في موضوع «{topic}» بحسب الكتاب المقدس؟", opts: ["إعلان محبة الله وخلاصه", "المجد الذاتي", "الخصام والمنافسة", "الكبرياء"], a: 0 },
-    { q: "كيف نطبّق درس «{topic}» في حياتنا اليومية وسط الناس؟", opts: ["بالأمانة والمحبة والخدمة", "بالانعزال والغضب", "بإهمال كلمة الله", "بالاتكال على الذات فقط"], a: 0 },
-    { q: "ما الصفة التي تعين المؤمن ليعيش في «{topic}» بثبات؟", opts: ["الصلاة وقراءة الكتاب المقدس", "القلق المستمر", "التشكيك الدائم", "الاستهانة بالنعمة"], a: 0 },
-    { q: "ما ثمرة السلوك بحسب روح درس «{topic}» في خدمة الكنيسة؟", opts: ["بنيان الجسد ووحدة المؤمنين", "الانقسام", "الفتور الروحي", "المصلحة الشخصية"], a: 0 },
-    { q: "من الذي يعطينا القوة والنعمة لنحيا في «{topic}»؟", opts: ["الرب يسوع المسيح والروح القدس", "قوتنا البشرية وحدها", "الظروف المحيطة", "الحظ"], a: 0 },
-    { q: "ما موقف المؤمن الحقيقي تجاه تعاليم «{topic}»؟", opts: ["الطاعة والفرح والعمل بالكلمة", "التأجيل الدائم", "الجدال بلا فائدة", "النسيان"], a: 0 },
-    { q: "كيف يؤثر درس «{topic}» على علاقتنا بالله وبالآخرين؟", opts: ["يقربنا من الله ويجعلنا بركة للغير", "يزيد قساوة القلب", "يبعدنا عن الشركة", "يسبب التذمر"], a: 0 }
+    { q: "ما الرسالة العملية التي يقدّمها محور «{topic}» في الحياة اليومية؟", opts: ["بناء علاقة صادقة وأمانة عملية", "المنافسة الشكلية", "الاندفاع بلا روية", "تأجيل المسؤولية"], a: 0 },
+    { q: "كيف يظهر أثر «{topic}» في تعاملنا مع من حولنا؟", opts: ["بالاحترام والتشجيع والصدق", "بالحدة والانغلاق", "بتجاهل الآخرين", "بالكلام بلا فعل"], a: 0 },
+    { q: "ما الخطوة الأولى لتعميق فهم «{topic}»؟", opts: ["القراءة المتأنية والتأمل الهادئ", "التسرع في الحكم", "الاكتفاء بالعناوين فقط", "الجدال المستمر"], a: 0 },
+    { q: "ما الذي يقوّي ثباتنا في موضوع «{topic}» وقت الضغوط؟", opts: ["الصلاة والثقة في رعاية الله", "القلق المفرط", "الاعتماد على النفس فقط", "التراجع"], a: 0 },
+    { q: "كيف نشارك ثمر «{topic}» داخل المجموعة والخدمة؟", opts: ["بالقدوة الحسنة والعمل الجماعي", "بالانفراد بالرأي", "بإثارة الخلافات", "بالانسحاب"], a: 0 },
+    { q: "ما العلامة الواضحة على استيعاب درس «{topic}»؟", opts: ["تغيير السلوك نحو الأفضل", "حفظ الكلمات فقط", "تبرير الأخطاء", "الفتور"], a: 0 },
+    { q: "بماذا نختم تأملنا في «{topic}»؟", opts: ["بالشكر والالتزام العملي", "بالملل", "بالشكوى", "بالنسيان"], a: 0 }
   ];
 
-  const BIBLE_120_BANK = [
-    { q: "من هو النبي الذي ابتلعه الحوت ثلاثة أيام؟", opts: ["يونان", "إيليا", "أرميا", "دانيال"], a: 0 },
-    { q: "كم عدد تلاميذ السيد المسيح؟", opts: ["7", "10", "12", "70"], a: 2 },
-    { q: "في أي مدينة وُلد السيد المسيح؟", opts: ["الناصرة", "بيت لحم", "أورشليم", "أريحا"], a: 1 },
-    { q: "من هو أول شهيد في المسيحية؟", opts: ["بطرس", "بولس", "إسطفانوس", "يعقوب"], a: 2 },
-    { q: "كم يوماً صام السيد المسيح في البرية؟", opts: ["20 يوماً", "30 يوماً", "40 يوماً", "50 يوماً"], a: 2 },
-    { q: "من الذي بنى الفلك بأمر الله؟", opts: ["إبراهيم", "نوح", "موسى", "داود"], a: 1 },
-    { q: "ما هو أقصر أصحاح في الكتاب المقدس؟", opts: ["مزمور 117", "مزمور 23", "مزمور 1", "مزمور 150"], a: 0 },
-    { q: "من هو الملك الذي هزم جليات الجبار؟", opts: ["شاول", "سليمان", "داود", "حزقيا"], a: 2 },
-    { q: "كم عدد أسفار الكتاب المقدس كاملة؟", opts: ["66 سفراً", "73 سفراً", "39 سفراً", "27 سفراً"], a: 0 },
-    { q: "من الذي كتب أكثر رسائل العهد الجديد؟", opts: ["بطرس الرسول", "يوحنا الحبيب", "بولس الرسول", "لوقا البشير"], a: 2 }
+  const FRESH_DIVERSE_QUESTIONS_BANK = [
+    { q: "ما النهر الذي عبره بنو إسرائيل للدخول إلى أرض الموعد؟", opts: ["نهر الأردن", "نهر الفرات", "نهر دجلة", "نهر النيل"], a: 0 },
+    { q: "من هو القائد الذي خلف موسى في قيادة الشعب؟", opts: ["يشوع بن نون", "جدعون", "شمشون", "باراق"], a: 0 },
+    { q: "ما الجبل الذي تلقى عليه موسى الوصايا العشر؟", opts: ["جبل سيناء", "جبل الكرمل", "جبل طابور", "جبل حرمون"], a: 0 },
+    { q: "من هو النبي الذي تحدى أنبياء البعل على جبل الكرمل؟", opts: ["إيليا", "إشعياء", "حزقيال", "ملاخي"], a: 0 },
+    { q: "في أي مدينة وُلد بولس الرسول قبل أن يصبح مبشراً للأمم؟", opts: ["طرسوس", "أفسس", "فيلبي", "غلاطية"], a: 0 },
+    { q: "من هي المرأة الحكيمة التي أوقفت غضب داود تجاه نابال؟", opts: ["أبيجايل", "أستير", "راعوث", "ديبورة"], a: 0 },
+    { q: "من هو الشاب الذي سقط من الطابق الثالث أثناء وعظ بولس في ترواس؟", opts: ["أفتيخوس", "تيموثاوس", "تيطس", "سيلا"], a: 0 },
+    { q: "ما اسم الميناء الذي أبحر منه بولس متجهاً نحو روما؟", opts: ["قيصرية", "صور", "صيدا", "عكا"], a: 0 },
+    { q: "من هو الملك الذي طلب حكمة وفهماً ليحكم شعبه بعدل؟", opts: ["سليمان", "رحبعام", "يهوشافاط", "يوآش"], a: 0 },
+    { q: "ما اسم السفر الذي يضم أمثالاً وحكماً عملية للحياة اليومية؟", opts: ["سفر الأمثال", "سفر اللاويين", "سفر العدد", "سفر نحميا"], a: 0 },
+    { q: "من هو النبي الذي رُمي في جب الأسود وبقي محفوظاً بقدرة الله؟", opts: ["دانيال", "عاموس", "هوشع", "يوئيل"], a: 0 },
+    { q: "ما اسم رفيق بولس الذي رافقه في رحلته الأولى قبل أن ينفصلا مؤقتاً؟", opts: ["مرقس", "لوقا", "أبولّوس", "أكبر"], a: 0 },
+    { q: "في أي جزيرة نُفي يوحنا الرائي حين كتب سفر الرؤيا؟", opts: ["بطمس", "قبرص", "كريت", "رودس"], a: 0 },
+    { q: "من هو الخادم الذي عمّد الخصي الحبشي على الطريق؟", opts: ["فيلبس", "أندراوس", "متى", "توما"], a: 0 },
+    { q: "ما اسم التلميذ الذي شك أولاً ثم اعترف بقيامة الرب؟", opts: ["توما", "يعقوب", "يهوذا", "سيمون"], a: 0 }
   ];
 
-  const EXTRA_BIBLE_80_BANK = [
-    { q: "ما جنسية الأبرص الوحيد الذي عاد ليشكر السيد المسيح؟", opts: ["يهودي", "سامري", "روماني", "يوناني"], a: 1 },
-    { q: "من هي المرأة التي مسحت قدمي السيد المسيح بالطيب ومسحتهما بشعرها؟", opts: ["مريم أخت لعازر", "مرثا", "سالومة", "سوسنة"], a: 0 },
-    { q: "كم عدد أيام الخليقة التي خلق فيها الله العالم؟", opts: ["5 أيام", "6 أيام", "7 أيام", "10 أيام"], a: 1 },
-    { q: "ماذا خلق الله في اليوم الأول؟", opts: ["الشمس والقمر", "النور", "الإنسان", "الحيوانات"], a: 1 },
-    { q: "ما اسم أول رجل وأول امرأة خلقهما الله؟", opts: ["آدم وحواء", "إبراهيم وسارة", "إسحاق ورفقة", "يعقوب وراحيل"], a: 0 },
-    { q: "من هما ابنا آدم وحواء الأولان؟", opts: ["قايين وهابيل", "شيث وأنوش", "سام وحام", "عيسو ويعقوب"], a: 0 },
-    { q: "كم سنة عاش متوشالح أطول إنسان عمراً في الكتاب المقدس؟", opts: ["900 سنة", "969 سنة", "930 سنة", "850 سنة"], a: 1 },
-    { q: "ما العلامة التي وضعها الله في السماء عهداً بعدم إهلاك الأرض بالطوفان؟", opts: ["نجمة", "قوس قزح", "سحابة", "حمامة"], a: 1 },
-    { q: "ما الطائر الذي أرسله نوح وعاد وفي منقاره ورقة زيتون؟", opts: ["غراب", "حمامة", "نسر", "عصفور"], a: 1 },
-    { q: "من هو أبو الآباء الذي دعاه الله ليخرج من أرضه؟", opts: ["نوح", "إبراهيم", "إسحاق", "يعقوب"], a: 1 }
+  const EXTRA_FRESH_QUESTIONS_BANK = [
+    { q: "ما اسم السفر الذي يروي قصة إعادة بناء سور أورشليم؟", opts: ["سفر نحميا", "سفر عزرا", "سفر أستير", "سفر راعوث"], a: 0 },
+    { q: "من هي الفتاة التي أصبحت ملكة وأنقذت شعبها من خطر داهم؟", opts: ["أستير", "راعوث", "نعمي", "حنة"], a: 0 },
+    { q: "ما اسم الحقل الذي عملت فيه راعوث لجمع السنابل؟", opts: ["حقل بوعز", "وادي قدرون", "سهل مجدو", "برية يهوذا"], a: 0 },
+    { q: "من هو القاضي الذي هزم المديانيين بثلاثمئة رجل ومشاعل وأبواق؟", opts: ["جدعون", "عوثنيئيل", "إيلون", "عبدون"], a: 0 },
+    { q: "ما اسم المدينة التي سقطت أسوارها بعد الدوران حولها سبعة أيام؟", opts: ["أريحا", "شكيم", "حبرون", "بئر سبع"], a: 0 },
+    { q: "من هو النبي الذي أُرسل إلى نينوى فدعا أهلها للتوبة؟", opts: ["يونان", "صفنيا", "حجي", "زكريا"], a: 0 },
+    { q: "ما اسم التلميذ الذي دعا نثنائيل ليرى يسوع تحت التينة؟", opts: ["فيلبس", "بطرس", "يوحنا", "مرتا"], a: 0 },
+    { q: "في أي قرية أقام يسوع عرساً حوّل فيه الماء إلى خمر؟", opts: ["قانا الجليل", "بيت عنيا", "نايين", "جدارا"], a: 0 },
+    { q: "من هو الرجل الغني القصير الذي تسلّق شجرة جميز ليرى يسوع؟", opts: ["زكا", "نيقوديموس", "يوسف الرامي", "برنابا"], a: 0 },
+    { q: "من الذي طلب جسد يسوع ليدفنه في قبر جديد منحوت في الصخر؟", opts: ["يوسف الرامي", "غمالائيل", "حنانيا", "أغابوس"], a: 0 }
   ];
 
-  const FULL_QUESTION_REWRITE_BANK = [
-    { q: "ما السفر الكتابي الذي يبدأ بقصة خلق السماوات والأرض وينتهي بوفاة يوسف في مصر؟", opts: ["سفر التكوين", "سفر الخروج", "سفر التثنية", "سفر يشوع"], a: 0 },
-    { q: "من هو النبي الذي دُعي إلى خدمة الله وهو شاب صغير في زمن عالي الكاهن؟", opts: ["صموئيل", "إشعياء", "دانيال", "إرميا"], a: 0 },
-    { q: "في أي مدينة وُجدت الكنيسة التي أرسلت بولس وبرنابا في رحلتهما التبشيرية الأولى؟", opts: ["أنطاكية", "أثينا", "كوروثوس", "تسالونيكي"], a: 0 },
-    { q: "ما هو المعنى الروحي للقب «عمانوئيل» الذي ورد في إنجيل متى؟", opts: ["الله معنا", "نور العالم", "خبز الحياة", "الراعي الصالح"], a: 0 },
-    { q: "من الذي صام أربعين يوماً وأربعين ليلة في البرية قبل أن يبدأ خدمته العلنية؟", opts: ["السيد المسيح", "بولس الرسول", "بطرس الرسول", "يوحنا المعمدان"], a: 0 }
+  const REWRITE_FRESH_BANK = [
+    { q: "ما المعنى الأساسي للوصية العظمى في الإنجيل؟", opts: ["محبة الله ومحبة القريب", "كثرة الطقوس فقط", "الانعزال التام", "البحث عن الشهرة"], a: 0 },
+    { q: "ما الصفة التي تميّز البناء الثابت على الصخر في مثل يسوع؟", opts: ["سماع الكلمة والعمل بها", "بناء سريع بلا أساس", "الاعتماد على المظاهر", "تجاهل العواصف"], a: 0 },
+    { q: "ما الدور الذي يصفه الإنجيل للمؤمنين كـ «نور العالم»؟", opts: ["إظهار الأعمال الحسنة وتمجيد الله", "إصدار الأحكام على الناس", "إخفاء الحق", "الخصام"], a: 0 },
+    { q: "ما قيمة الأمانة في «القليل» بحسب تعليم الكتاب؟", opts: ["تؤهل الإنسان لمسؤوليات أكبر", "تقلل من قيمة العمل", "تُغني عن الاجتهاد", "تقتصر على المال فقط"], a: 0 },
+    { q: "كيف تعالج المحبة الحقيقية الخلافات بين الإخوة؟", opts: ["بالتسامح والحوار الهادئ وبناء السلام", "بتصعيد الخلاف", "بقطع العلاقات", "بالشماتة"], a: 0 }
   ];
 
   const WORLD_CUP_AI_BANK = [
     {
       q: "في بطولة كأس العالم للكنيسة، كيف تُحسب نقاط كل منتخب؟",
       opts: [
-        "من مجموع نقاط أعضاء المنتخب + نقاط أيام الحضور",
+        "من مجموع نقاط أعضاء المنتخب + نقاط الحضور",
         "من عدد الأعضاء المسجلين فقط دون حضور",
         "من نتيجة مباراة واحدة في النهائي فقط",
         "بالتساوي بين جميع المنتخبات يومياً"
@@ -2590,7 +2296,7 @@
   ];
 
   const DEFAULT_WC_50_QUESTIONS = Array.from({ length: 50 }, (_, idx) => {
-    const base = [...BIBLE_120_BANK, ...EXTRA_BIBLE_80_BANK][idx % (BIBLE_120_BANK.length + EXTRA_BIBLE_80_BANK.length)];
+    const base = [...FRESH_DIVERSE_QUESTIONS_BANK, ...EXTRA_FRESH_QUESTIONS_BANK][idx % (FRESH_DIVERSE_QUESTIONS_BANK.length + EXTRA_FRESH_QUESTIONS_BANK.length)];
     return {
       id: `wc_base_${idx + 1}`,
       topic: "كأس العالم",
@@ -2750,7 +2456,7 @@
   async function generateDaily100QuestionsWithAI(forceRefresh = false) {
     const targetCount = DAILY_UNIQUE_QUESTIONS_TARGET;
     const dayIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
-    const cacheKey = `church_ai_daily_150_${todayKey}`;
+    const cacheKey = `church_ai_daily_150_v3_${todayKey}`;
 
     if (!forceRefresh) {
       const cached = localStorage.getItem(cacheKey);
@@ -2804,7 +2510,7 @@
       }
     }
 
-    const basePool = filterQuestionsNotIn3Months([...BIBLE_120_BANK, ...EXTRA_BIBLE_80_BANK, ...FULL_QUESTION_REWRITE_BANK]);
+    const basePool = filterQuestionsNotIn3Months([...FRESH_DIVERSE_QUESTIONS_BANK, ...EXTRA_FRESH_QUESTIONS_BANK, ...REWRITE_FRESH_BANK]);
     for (let i = 0; i < basePool.length && collected.length < targetCount; i++) {
       const slot = (dayIndex * 137 + i * 29) % basePool.length;
       tryPushUniqueQuestion(basePool[slot]);
@@ -2989,8 +2695,8 @@
         .filter((_, idx) => idx !== current100QuestionIdx)
         .map(item => normalizeQuestionFingerprint(item?.q || ""))
     );
-    const basePool = [...BIBLE_120_BANK, ...EXTRA_BIBLE_80_BANK, ...FULL_QUESTION_REWRITE_BANK];
-    const chosen = pickNonRepeatingQuestionFromPool(basePool, currentItem?.q || "") || BIBLE_120_BANK[0];
+    const basePool = [...FRESH_DIVERSE_QUESTIONS_BANK, ...EXTRA_FRESH_QUESTIONS_BANK, ...REWRITE_FRESH_BANK];
+    const chosen = pickNonRepeatingQuestionFromPool(basePool, currentItem?.q || "") || FRESH_DIVERSE_QUESTIONS_BANK[0];
     let candidateTitle = `(سؤال جديد بالكامل #${current100QuestionIdx + 1}) ${chosen.q}`;
     let guard = 1;
     while (existingFingerprints.has(normalizeQuestionFingerprint(candidateTitle)) && guard < 50) {
@@ -3005,7 +2711,7 @@
       opts: shuffled.opts,
       a: shuffled.a
     };
-    localStorage.setItem(`church_ai_daily_150_${todayKey}`, JSON.stringify(dailyQuestions));
+    localStorage.setItem(`church_ai_daily_150_v3_${todayKey}`, JSON.stringify(dailyQuestions));
     markQuestionAskedFor3Months(pool[current100QuestionIdx].q);
     document.getElementById("q100FeedbackBox").textContent = "🔄 تم استبدال السؤال بسؤال جديد مختلف تماماً!";
     renderQuiz100();
@@ -3301,7 +3007,7 @@
 
   function getTodayChatQuestion() {
     const dayIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
-    const basePool = [...BIBLE_120_BANK, ...EXTRA_BIBLE_80_BANK, ...FULL_QUESTION_REWRITE_BANK];
+    const basePool = [...FRESH_DIVERSE_QUESTIONS_BANK, ...EXTRA_FRESH_QUESTIONS_BANK, ...REWRITE_FRESH_BANK];
     const extraSeededQ = basePool[dayIndex % basePool.length]?.q || "";
     const promptQ = DAILY_CHAT_QUESTIONS[dayIndex % DAILY_CHAT_QUESTIONS.length];
     return `${promptQ}\n💡 سؤال معرفي لليوم: ${extraSeededQ}`;
@@ -3344,8 +3050,8 @@
 
     const hiddenSenders = [
       "WC_CONTROL", "CUSTOM_Q", "TOPIC_CONTROL", "PASS_CONTROL",
-      "GEMINI_KEY", "VERSE_CONTROL", "ANN_CONTROL", "CHRISTIAN_REEL",
-      "SLIDE_DECK", "ARABIC_HYMN", "WC_LOG", "QUIZ_SESSION_CFG",
+      "GEMINI_KEY", "VERSE_CONTROL", "ANN_CONTROL",
+      "SLIDE_DECK", "WC_LOG", "QUIZ_SESSION_CFG",
       "QUIZ_SOLVER_LOG", "QUESTION_90D_HISTORY"
     ];
     const visibleMsgs = churchState.messages.filter(m => !hiddenSenders.includes(m.sender));
@@ -3570,8 +3276,8 @@
     const pool = getActiveQuizPool();
     if (!pool.length) return;
     const currentItem = pool[currentQuestionIdx];
-    const basePool = [...BIBLE_120_BANK, ...EXTRA_BIBLE_80_BANK, ...FULL_QUESTION_REWRITE_BANK];
-    const chosen = pickNonRepeatingQuestionFromPool(basePool, currentItem?.q || "") || BIBLE_120_BANK[0];
+    const basePool = [...FRESH_DIVERSE_QUESTIONS_BANK, ...EXTRA_FRESH_QUESTIONS_BANK, ...REWRITE_FRESH_BANK];
+    const chosen = pickNonRepeatingQuestionFromPool(basePool, currentItem?.q || "") || FRESH_DIVERSE_QUESTIONS_BANK[0];
     const shuffled = shuffleQuestionOptionsDeterministic(chosen, Date.now());
     pool[currentQuestionIdx] = {
       ...currentItem,
@@ -3891,7 +3597,7 @@
 
   async function addExtraWorldCupBatch(batchCount = 10) {
     const currentTotal = getAllWorldCupQuestions().length;
-    const pool = filterQuestionsNotIn3Months([...WORLD_CUP_AI_BANK, ...BIBLE_120_BANK, ...EXTRA_BIBLE_80_BANK]);
+    const pool = filterQuestionsNotIn3Months([...WORLD_CUP_AI_BANK, ...FRESH_DIVERSE_QUESTIONS_BANK, ...EXTRA_FRESH_QUESTIONS_BANK]);
     const generated = [];
     for (let i = 0; i < batchCount; i++) {
       const src = pool[(currentTotal + i * 7) % pool.length];
@@ -4889,102 +4595,74 @@
       churchState.messages = msgRows;
       churchState.wcOpen = false;
       churchState.customQuestions = [];
-      churchState.customReels = [];
       churchState.customSlides = [];
-      churchState.customHymns = [];
       churchState.wcSolverLogs = {};
       quizSolverLogs = {};
       churchState.activeTopic = "ALL_CUSTOM";
       churchState.customVerse = "";
       churchState.announcement = "";
+      churchState.servantPassword = localStorage.getItem("church_servant_pass_fallback") || "1234";
 
       msgRows.forEach(m => {
-        if (m.sender === "WC_CONTROL") churchState.wcOpen = (m.text === "OPEN");
-        if (m.sender === "TOPIC_CONTROL") churchState.activeTopic = m.text || "ALL_CUSTOM";
-        if (m.sender === "PASS_CONTROL" && m.text) {
+        if (m.sender === "WC_CONTROL") {
+          churchState.wcOpen = m.text === "OPEN";
+        } else if (m.sender === "TOPIC_CONTROL") {
+          churchState.activeTopic = m.text || "ALL_CUSTOM";
+        } else if (m.sender === "PASS_CONTROL" && m.text) {
           churchState.servantPassword = m.text;
           localStorage.setItem("church_servant_pass_fallback", m.text);
-        }
-        if (m.sender === "GEMINI_KEY" && m.text) churchState.geminiApiKey = m.text;
-        if (m.sender === "VERSE_CONTROL" && m.text) churchState.customVerse = m.text;
-        if (m.sender === "ANN_CONTROL") churchState.announcement = m.text || "";
-
-        if (m.sender === "CUSTOM_Q") {
-          try {
-            const parsedQ = JSON.parse(m.text);
-            if (parsedQ && parsedQ.q && Array.isArray(parsedQ.opts)) {
-              churchState.customQuestions.push(parsedQ);
-            }
-          } catch (_) {}
-        }
-
-        if (m.sender === "CHRISTIAN_REEL") {
-          try {
-            const parsedReel = JSON.parse(m.text);
-            if (parsedReel && (parsedReel.title || parsedReel.notes)) {
-              churchState.customReels.push(parsedReel);
-            }
-          } catch (_) {}
-        }
-
-        if (m.sender === "SLIDE_DECK") {
+        } else if (m.sender === "GEMINI_KEY" && m.text) {
+          churchState.geminiApiKey = m.text;
+        } else if (m.sender === "VERSE_CONTROL" && m.text) {
+          churchState.customVerse = m.text;
+        } else if (m.sender === "ANN_CONTROL") {
+          churchState.announcement = m.text || "";
+        } else if (m.sender === "SLIDE_DECK") {
           try {
             const parsedSlide = JSON.parse(m.text);
             if (parsedSlide && (parsedSlide.title || parsedSlide.body || parsedSlide.img || parsedSlide.fileUrl)) {
-              churchState.customSlides.push(parsedSlide);
+              churchState.customSlides.unshift(parsedSlide);
             }
           } catch (_) {}
-        }
-
-        if (m.sender === "ARABIC_HYMN") {
+        } else if (m.sender === "WC_LOG") {
           try {
-            const parsedHymn = JSON.parse(m.text);
-            if (parsedHymn && parsedHymn.title) {
-              churchState.customHymns.push(parsedHymn);
+            const logObj = JSON.parse(m.text);
+            if (logObj && logObj.memberId) {
+              churchState.wcSolverLogs[logObj.memberId] = logObj;
             }
           } catch (_) {}
-        }
-
-        if (m.sender === "WC_LOG") {
+        } else if (m.sender === "QUIZ_SOLVER_LOG") {
           try {
-            const parsedLog = JSON.parse(m.text);
-            if (parsedLog && parsedLog.memberId) {
-              churchState.wcSolverLogs[parsedLog.memberId] = parsedLog;
+            const qLog = JSON.parse(m.text);
+            if (qLog && qLog.memberId) {
+              quizSolverLogs[qLog.memberId] = qLog;
             }
           } catch (_) {}
-        }
-
-        if (m.sender === "QUIZ_SOLVER_LOG") {
+        } else if (m.sender === "QUIZ_SESSION_CFG") {
           try {
-            const parsedQLog = JSON.parse(m.text);
-            if (parsedQLog && parsedQLog.memberId) {
-              quizSolverLogs[parsedQLog.memberId] = parsedQLog;
-            }
-          } catch (_) {}
-        }
-
-        if (m.sender === "QUIZ_SESSION_CFG") {
-          try {
-            const parsedCfg = JSON.parse(m.text);
-            if (parsedCfg) {
+            const cfgObj = JSON.parse(m.text);
+            if (cfgObj) {
               quizSessionConfig = {
-                endTime: Number(parsedCfg.endTime) || 0,
-                excludedMemberIds: Array.isArray(parsedCfg.excludedMemberIds) ? parsedCfg.excludedMemberIds : []
+                endTime: Number(cfgObj.endTime) || 0,
+                excludedMemberIds: Array.isArray(cfgObj.excludedMemberIds) ? cfgObj.excludedMemberIds : []
               };
             }
           } catch (_) {}
-        }
-
-        if (m.sender === "QUESTION_90D_HISTORY") {
+        } else if (m.sender === "QUESTION_90D_HISTORY") {
           try {
-            const parsedHist = JSON.parse(m.text);
-            if (parsedHist && parsedHist.fp && typeof parsedHist.seenAt === "number") {
-              if ((Date.now() - parsedHist.seenAt) <= QUESTION_NO_REPEAT_MS) {
-                const prevTs = question90dHistory[parsedHist.fp] || 0;
-                if (parsedHist.seenAt > prevTs) {
-                  question90dHistory[parsedHist.fp] = parsedHist.seenAt;
-                }
+            const histObj = JSON.parse(m.text);
+            if (histObj && histObj.fp && typeof histObj.seenAt === "number") {
+              const prevTs = question90dHistory[histObj.fp] || 0;
+              if (histObj.seenAt > prevTs) {
+                question90dHistory[histObj.fp] = histObj.seenAt;
               }
+            }
+          } catch (_) {}
+        } else if (m.sender === "CUSTOM_Q") {
+          try {
+            const qObj = JSON.parse(m.text);
+            if (qObj && qObj.q && Array.isArray(qObj.opts)) {
+              churchState.customQuestions.push(qObj);
             }
           } catch (_) {}
         }
@@ -4993,21 +4671,21 @@
       saveLocal90dHistory();
       await ensureTodayChatQuestionPosted();
 
-      document.getElementById("syncStatus").textContent = "✅ متصل بقاعدة البيانات (مزامنة فورية)";
+      document.getElementById("syncStatus").innerHTML = "🟢 متصل ومزامَن مع قاعدة البيانات";
       document.getElementById("lastSyncTime").textContent = "آخر تحديث: " + new Date().toLocaleTimeString("ar-EG");
       renderAll();
-      if (showAlert) alert("✅ تم تحديث البيانات من قاعدة البيانات!");
+      if (showAlert) alert("✅ تم تحديث البيانات من قاعدة البيانات بنجاح!");
     } catch (err) {
-      document.getElementById("syncStatus").textContent = "⚠️ تعذر الاتصال بقاعدة البيانات";
-      if (showAlert) alert("خطأ أثناء المزامنة:\n" + err.message);
+      document.getElementById("syncStatus").innerHTML = "🔴 خطأ اتصال بقاعدة البيانات";
+      console.error(err);
+      if (showAlert) alert("تعذر الاتصال بقاعدة البيانات:\n" + err.message);
     }
   }
 
   function renderAll() {
+    renderAdminGateState();
     renderDailyVerse();
     renderMemberProfileExtras();
-    renderReelsSection();
-    renderTasbehaSection();
     renderSlidesSection();
     renderQuiz100();
     renderQuiz();
@@ -5019,7 +4697,7 @@
   }
 
   pullFromCloud(false);
-  setInterval(() => pullFromCloud(false), 12000);
+  setInterval(() => pullFromCloud(false), 15000);
 </script>
 </body>
 </html>
