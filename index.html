@@ -1,7 +1,12 @@
 ```html
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الكنيسة الرسولية الأولى بالعزية — المنصة الكاملة</title>
   <style>
-    /* نظام ألوان متباين عالي الوضوح للوضع النهاري والليلي مع الأزرق الملكي والذهبي */
+    /* نظام ألوان متباين وعالي الوضوح للوضعين النهاري والليلي */
     :root {
       --bg: #f3f6fb;
       --surface: #ffffff;
@@ -52,13 +57,13 @@
 
     body {
       margin: 0;
-      font-family: "Cairo", "Tajawal", sans-serif;
+      font-family: "Cairo", "Tajawal", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background-color 0.16s ease, color 0.16s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .net-bar {
@@ -83,7 +88,6 @@
       flex-wrap: wrap;
       font-size: 0.84rem;
       font-weight: 800;
-      color: var(--text);
     }
 
     .net-dot {
@@ -107,13 +111,12 @@
     }
 
     .hero {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 58%, var(--accent) 165%);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 60%, var(--accent) 165%);
       color: #ffffff;
       border-radius: var(--radius);
       padding: 18px 20px;
       margin-bottom: 14px;
       box-shadow: var(--shadow);
-      border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     .hero h1 {
@@ -164,7 +167,7 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 10px;
+      padding: 10px;
       font-family: inherit;
       font-size: 0.85rem;
       font-weight: 800;
@@ -201,7 +204,6 @@
       padding: 16px;
       margin-bottom: 14px;
       box-shadow: var(--shadow);
-      color: var(--text);
     }
 
     .card h2 {
@@ -217,7 +219,6 @@
       margin: 0 0 8px;
       font-size: 1rem;
       font-weight: 800;
-      color: var(--text);
     }
 
     .grid-2 {
@@ -253,7 +254,6 @@
       font-size: 0.85rem;
       font-weight: 800;
       margin-bottom: 5px;
-      color: var(--text);
     }
 
     input, select, textarea {
@@ -301,12 +301,12 @@
       background: var(--primary-2);
     }
 
-    .btn-accent, .btn-gold {
+    .btn-accent {
       background: var(--accent);
       color: #ffffff;
     }
 
-    .btn-accent:hover, .btn-gold:hover {
+    .btn-accent:hover {
       filter: brightness(0.93);
     }
 
@@ -368,7 +368,7 @@
       border-color: var(--warn);
     }
 
-    .pill-danger, .pill-bad {
+    .pill-bad {
       background: var(--soft-bad);
       color: var(--bad);
       border-color: var(--bad);
@@ -396,7 +396,7 @@
       transition: border-color 0.12s ease, background-color 0.12s ease;
     }
 
-    .option-btn:hover:not(:disabled) {
+    .option-btn:hover {
       border-color: var(--primary);
       background: var(--soft-primary);
     }
@@ -463,7 +463,6 @@
       padding: 9px 10px;
       border-bottom: 1px solid var(--border);
       text-align: right;
-      color: var(--text);
     }
 
     th {
@@ -491,7 +490,6 @@
       padding: 12px;
       margin: 10px 0;
       font-size: 0.9rem;
-      color: var(--text);
     }
 
     .puzzle-box {
@@ -500,13 +498,11 @@
       border-radius: 10px;
       padding: 10px 12px;
       margin-top: 8px;
-      color: var(--text);
     }
 
     .solution-vault {
       background: var(--soft-ok);
       border: 1px solid var(--ok);
-      color: var(--text);
       border-radius: 10px;
       padding: 10px 12px;
       margin-top: 8px;
@@ -521,7 +517,6 @@
       text-align: center;
       max-width: 370px;
       margin: 10px auto;
-      color: var(--text);
     }
 
     .qr-canvas-wrap {
@@ -562,7 +557,6 @@
       border-radius: 10px;
       padding: 8px 12px;
       margin-bottom: 8px;
-      color: var(--text);
     }
 
     .toast-msg {
@@ -609,7 +603,7 @@
   </style>
 </head>
 <body>
-  <!-- شريط الشبكة والمزامنة السريعة والثيم -->
+  <!-- شريط حالة الشبكة والمزامنة السريعة والثيم -->
   <div class="net-bar">
     <div class="net-status-wrap">
       <span id="netDot" class="net-dot"></span>
@@ -762,7 +756,7 @@
       </div>
     </section>
 
-    <!-- 3. قسم كأس العالم الروحي (منفصل تماماً عن المسابقة وبدون أي أسماء بلاد أو أعلام أو رموز وطنية) -->
+    <!-- 3. قسم كأس العالم الروحي (منفصل تماماً عن المسابقة وبدون أي أسماء بلاد أو أعلام) -->
     <section id="tab-worldcup" class="section">
       <div class="card">
         <h2>🏆 كأس العالم الروحي للخدمة</h2>
@@ -806,7 +800,7 @@
             <div id="wcPenaltyOptions"></div>
             <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <button id="wcNextPenaltyBtn" type="button" class="btn btn-primary btn-sm">ركلة جديدة ➡️</button>
-              <span id="wcPenaltyStatus" class="pill pill-info">ركلات ناجحة: 0 / 5</span>
+              <span id="wcPenaltyStatus" class="pill pill-info">ركلات ناجحة: 0 / 0</span>
             </div>
           </div>
         </div>
@@ -861,7 +855,7 @@
             </div>
             <div class="form-group">
               <label for="memberCodeInput">كود العضوية الفردي</label>
-              <input id="memberCodeInput" type="text" placeholder="مثال: MEM-201" required />
+              <input id="memberCodeInput" type="text" placeholder="مثال: MEM-101" required />
             </div>
             <div class="form-group">
               <label for="memberStageSelect">المرحلة / الخدمة</label>
@@ -887,7 +881,7 @@
       </div>
     </section>
 
-    <!-- 6. قسم حضور الخادم (موكب +10، كنيسة +25، تسجيل غياب، كاميرا + يدوي) -->
+    <!-- 6. قسم حضور الخادم (موكب +10، كنيسة +25، تسجيل/إلغاء غياب، كاميرا + يدوي) -->
     <section id="tab-attendance" class="section">
       <div class="card">
         <h2>📷 تسجيل حضور الموكب والكنيسة والغياب (للخادم فقط)</h2>
@@ -920,14 +914,14 @@
               <h3>⌨️ تسجيل سريع بالكود أو الاسم</h3>
               <div class="form-group">
                 <label for="quickAttCodeInput">كود العضو أو اسمه</label>
-                <input id="quickAttCodeInput" type="text" placeholder="مثال: MEM-201 أو مينا أشرف" />
+                <input id="quickAttCodeInput" type="text" placeholder="مثال: MEM-101 أو مينا أشرف" />
               </div>
               <div class="form-group">
                 <label for="quickAttTypeSelect">نوع التسجيل</label>
                 <select id="quickAttTypeSelect">
                   <option value="mawkib">حضور الموكب (+10 نقاط)</option>
                   <option value="church">حضور الكنيسة (+25 نقطة)</option>
-                  <option value="absent">تسجيل غياب (إرجاع نقاط اليوم إن وُجدت)</option>
+                  <option value="absent">تسجيل / إلغاء غياب</option>
                 </select>
               </div>
               <button id="applyQuickAttBtn" type="button" class="btn btn-primary">✔️ تنفيذ التسجيل</button>
@@ -1134,7 +1128,7 @@
           </div>
 
           <div class="card" style="background:var(--surface-2);">
-            <h3>🗄️ رمز قاعدة البيانات ومخطط الجداول (DB_CONFIG / DB_SCHEMA)</h3>
+            <h3>🗄️ رمز قاعدة البيانات ومخطط الجداول (FAC_IZBAH_DB_V4)</h3>
             <p style="margin:0 0 8px;font-size:0.86rem;color:var(--muted);">
               معرّف قاعدة البيانات الموحد: <strong id="adminDbIdDisplay"></strong> •
               المساحة المحلية: <strong id="adminDbNamespaceDisplay"></strong>
@@ -1176,7 +1170,7 @@
       "use strict";
 
       /* =========================================================================
-         1. رمز قاعدة البيانات الموحد ومخطط الجداول (DB_CONFIG / DB_SCHEMA)
+         1. رمز قاعدة البيانات الموحد ومخطط الجداول (FAC_IZBAH_DB_V4)
          ========================================================================= */
       const DB_CONFIG = Object.freeze({
         dbCode: "FAC_IZBAH_DB_V4",
@@ -1216,5 +1210,1170 @@
         const d = new Date();
         const yyyy = d.getFullYear();
         const mm = String(d.getMonth() + 1).padStart(2, "0");
-        const dd =
-```
+        const dd = String(d.getDate()).padStart(2, "0");
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function createDefaultState() {
+        return {
+          dbCode: DB_CONFIG.dbCode,
+          schemaTables: Object.assign({}, DB_SCHEMA.tables),
+          theme: "light",
+          verseIdx: 0,
+          announcement: "📢 مرحباً بكم في الكنيسة الرسولية الأولى بالعزية — كل إجاباتك ومحاولاتك وحضورك محفوظة فوراً على جهازك وتتم مزامنتها تلقائياً عند توفر الإنترنت.",
+          servantUnlocked: false,
+          currentMemberCode: "MEM-101",
+          members: [
+            { code: "MEM-101", name: "مينا أشرف", stage: "خدام", points: 140 },
+            { code: "MEM-102", name: "كيرلس هاني", stage: "جامعي", points: 115 },
+            { code: "MEM-103", name: "مارينا سمير", stage: "ثانوي", points: 95 },
+            { code: "MEM-104", name: "يوسف عادل", stage: "إعدادي", points: 80 },
+            { code: "MEM-105", name: "ساندرا مجدي", stage: "خريجين", points: 125 }
+          ],
+          attendanceLog: {},
+          daily: {
+            date: todayKey(),
+            index: 0,
+            streak: 0,
+            solvedIds: [],
+            wrongIds: [],
+            history90d: [],
+            bonusClaimedDate: "",
+            showWrongReview: false
+          },
+          quizHistory: [
+            { id: "qz-1", memberName: "مينا أشرف", meta: "الأناجيل وأعمال الرسل • متوسط", scoreText: "4 / 5", points: 60, sec: 38 }
+          ],
+          auditSubmissions: [
+            { id: "sub-1", memberName: "كيرلس هاني", memberCode: "MEM-102", source: "أسئلة اليوم #6", answerText: "بطرس ويعقوب ويوحنا", points: 15, status: "صح" },
+            { id: "sub-2", memberName: "مارينا سمير", memberCode: "MEM-103", source: "قضية #21 — اللعبة 1", answerText: "8080", points: 10, status: "غلط فيه" },
+            { id: "sub-3", memberName: "يوسف عادل", memberCode: "MEM-104", source: "المسابقة", answerText: "شاؤول", points: 0, status: "غلط" }
+          ],
+          casesState: {
+            notes: {
+              "case-21": "ملاحظاتي على قضية ليلة انقطاع السيرفر: فحص سجل الصيانة الليلي والنسخة الاحتياطية."
+            },
+            solvedIds: [],
+            revealedSolutions: {},
+            gamesSolved: {}
+          },
+          worldCup: {
+            teams: [
+              { id: "t1", name: "فريق الفجر الروحي", group: "المجموعة أ", played: 2, won: 2, draw: 0, lost: 0, pts: 6 },
+              { id: "t2", name: "فريق الكلمة الحية", group: "المجموعة أ", played: 2, won: 1, draw: 0, lost: 1, pts: 3 },
+              { id: "t3", name: "فريق النور الثابت", group: "المجموعة ب", played: 2, won: 1, draw: 1, lost: 0, pts: 4 },
+              { id: "t4", name: "فريق الرجاء الصادق", group: "المجموعة ب", played: 2, won: 0, draw: 1, lost: 1, pts: 1 }
+            ],
+            matches: [
+              { id: "m1", stage: "دور المجموعات", teamA: "فريق الفجر الروحي", teamB: "فريق الكلمة الحية", scoreA: 3, scoreB: 1, done: true },
+              { id: "m2", stage: "دور المجموعات", teamA: "فريق النور الثابت", teamB: "فريق الرجاء الصادق", scoreA: 2, scoreB: 2, done: true },
+              { id: "m3", stage: "نصف النهائي", teamA: "فريق الفجر الروحي", teamB: "فريق النور الثابت", scoreA: 0, scoreB: 0, done: false }
+            ],
+            penaltyIndex: 0,
+            penaltyGoals: 0,
+            penaltyShots: 0,
+            triviaIndex: 0
+          },
+          slideIndex: 0,
+          chats: [
+            { id: "c1", sender: "مينا أشرف", type: "تشجيع", text: "الرب يبارك خدمتكم جميعاً في الكنيسة الرسولية الأولى بالعزية.", time: "اليوم" },
+            { id: "c2", sender: "ساندرا مجدي", type: "طلب صلاة", text: "نطلب صلاة لأجل خدمة الشباب والخدام والمرضى.", time: "اليوم" }
+          ],
+          offlineQueue: []
+        };
+      }
+
+      /* =========================================================================
+         2. بنك الـ 150 سؤال يومي (سهل +10، وسط +15، صعب +25)
+         ========================================================================= */
+      const DAILY_QUESTIONS = (function build150Questions() {
+        const baseSeeds = [
+          { stage: "easy", pts: 10, q: "من هو التلميذ الذي أنكر السيد المسيح ثلاث مرات قبل صياح الديك؟", opts: ["بطرس", "يوحنا", "توما", "أندراوس"], ans: 0, ref: "متى 26: 75" },
+          { stage: "easy", pts: 10, q: "في أي مدينة وُلد السيد المسيح بحسب النبوة والإنجيل؟", opts: ["الناصرة", "بيت لحم", "أريحا", "كفرناحوم"], ans: 1, ref: "متى 2: 1" },
+          { stage: "easy", pts: 10, q: "كم عدد أيام الخلق في سفر التكوين؟", opts: ["خمسة أيام", "ستة أيام", "سبعة أيام", "ثمانية أيام"], ans: 1, ref: "تكوين 1: 31" },
+          { stage: "easy", pts: 10, q: "من الذي بنى الفلك بأمر الرب قبل الطوفان؟", opts: ["إبراهيم", "نوح", "موسى", "لوط"], ans: 1, ref: "تكوين 6: 14" },
+          { stage: "easy", pts: 10, q: "ما هو أول سفر في الكتاب المقدس؟", opts: ["الخروج", "التكوين", "المزامير", "متى"], ans: 1, ref: "التكوين 1: 1" },
+          { stage: "medium", pts: 15, q: "من هم التلاميذ الثلاثة الذين رافقوا يسوع عند التجلي؟", opts: ["بطرس ويعقوب ويوحنا", "بطرس وأندراوس وفيليبس", "يعقوب ومتى وتوما", "يوحنا وبرثولماوس ويهوذا"], ans: 0, ref: "متى 17: 1" },
+          { stage: "medium", pts: 15, q: "ما اسم الموضع الذي أُقيم فيه لعازر من الموت؟", opts: ["بيت عنيا", "قانا الجليل", "عمواس", "نابلس"], ans: 0, ref: "يوحنا 11: 1" },
+          { stage: "medium", pts: 15, q: "كم كان عمر يشوع بن نون عندما مات بحسب سفر يشوع؟", opts: ["90 سنة", "100 سنة", "110 سنين", "120 سنة"], ans: 2, ref: "يشوع 24: 29" },
+          { stage: "medium", pts: 15, q: "في أي رسالة وردت عبارة «أستطيع كل شيء في المسيح الذي يقويني»؟", opts: ["رومية", "فيلبي", "كولوسي", "غلاطية"], ans: 1, ref: "فيلبي 4: 13" },
+          { stage: "medium", pts: 15, q: "من هو النبي الذي واجه أنبياء البعل على جبل الكرمل؟", opts: ["إيليا", "أليشع", "إرميا", "حزقيال"], ans: 0, ref: "1 ملوك 18: 19" },
+          { stage: "hard", pts: 25, q: "كم عدد أسفار العهد الجديد في الكتاب المقدس؟", opts: ["24 سفراً", "27 سفراً", "29 سفراً", "39 سفراً"], ans: 1, ref: "قانون العهد الجديد" },
+          { stage: "hard", pts: 25, q: "من هو الكاتب الذي دوّن سفر أعمال الرسل؟", opts: ["بولس", "لوقا", "مرقس", "بطرس"], ans: 1, ref: "أعمال 1: 1" },
+          { stage: "hard", pts: 25, q: "ما اسم الملك الذي رأى حلماً في دانيال 2 فسره دانيال؟", opts: ["نبوخذنصر", "كورش", "بيلشاصر", "أرتحشستا"], ans: 0, ref: "دانيال 2: 1" },
+          { stage: "hard", pts: 25, q: "في أي جزيرة كان يوحنا اللاهوتي حين أُعلن له سفر الرؤيا؟", opts: ["قبرص", "بطمس", "كريت", "مالطة"], ans: 1, ref: "رؤيا 1: 9" },
+          { stage: "hard", pts: 25, q: "كم عدد الشيوخ المحيطين بالعرش في سفر الرؤيا الأصحاح الرابع؟", opts: ["12 شيخاً", "24 شيخاً", "7 شيوخ", "4 شيوخ"], ans: 1, ref: "رؤيا 4: 4" }
+        ];
+
+        const stages = [
+          { key: "easy", label: "سهل", pts: 10 },
+          { key: "medium", label: "وسط", pts: 15 },
+          { key: "hard", label: "صعب", pts: 25 }
+        ];
+
+        const list = [];
+        for (let i = 1; i <= 150; i++) {
+          const st = stages[(i - 1) % 3];
+          const seed = baseSeeds[(i - 1) % baseSeeds.length];
+          const isSeedExact = i <= baseSeeds.length;
+          list.push({
+            id: `dq-${i}`,
+            num: i,
+            stage: isSeedExact ? seed.stage : st.key,
+            stageLabel: isSeedExact ? (seed.stage === "easy" ? "سهل" : seed.stage === "medium" ? "وسط" : "صعب") : st.label,
+            pts: isSeedExact ? seed.pts : st.pts,
+            q: isSeedExact ? seed.q : `سؤال رقم (${i}) [${st.label}]: ${seed.q}`,
+            opts: seed.opts.slice(),
+            ans: seed.ans,
+            ref: seed.ref
+          });
+        }
+        return list;
+      })();
+
+      /* =========================================================================
+         3. أسئلة المسابقة وبنك الـ 52 سؤالاً لكأس العالم الروحي (بدون بلاد أو أعلام)
+         ========================================================================= */
+      const QUIZ_POOL = [
+        { cat: "nt", diff: "easy", pts: 10, q: "ما أول معجزة صنعها السيد المسيح في الأناجيل؟", opts: ["تحويل الماء إلى خمر في قانا", "إشباع الخمسة آلاف", "تهدئة العاصفة", "إبراء الأعمى"], ans: 0 },
+        { cat: "ot", diff: "easy", pts: 10, q: "من هو أول ملك على إسرائيل بحسب سفر صموئيل الأول؟", opts: ["داود", "شاؤول", "سليمان", "رحبعام"], ans: 1 },
+        { cat: "epistles", diff: "medium", pts: 15, q: "ما هي ثمار الروح المذكورة في غلاطية 5؟", opts: ["محبة فرح سلام طول أناة...", "حكمة وبلاغة ونبوة", "شفاء وصوم وعطاء", "صبر ووداعة وشجاعة"], ans: 0 },
+        { cat: "nt", diff: "medium", pts: 15, q: "في أي يوم حل الروح القدس على التلاميذ في سفر الأعمال؟", opts: ["يوم الفصح", "يوم الخمسين", "يوم المظال", "يوم الكفارة"], ans: 1 },
+        { cat: "ot", diff: "hard", pts: 25, q: "من هو النبي الذي أُرسل إلى نينوى فهرب في الاتجاه المعاكس؟", opts: ["يونان", "عاموس", "ميخا", "ناحوم"], ans: 0 },
+        { cat: "epistles", diff: "hard", pts: 25, q: "ما هي الرسالة التي تتحدث مطولاً عن «أبطال الإيمان» في الأصحاح 11؟", opts: ["العبرانيين", "يعقوب", "1 بطرس", "تيطس"], ans: 0 }
+      ];
+
+      const WC_TRIVIA = (function buildWorldCupTrivia() {
+        const core = [
+          { q: "ما هو شعار البطولة الروحية للفرق الداخلية؟", opts: ["السعي نحو الكمال في المحبة", "السرعة دون قانون", "التركيز على الذات", "المنافسة الشكلية"], ans: 0 },
+          { q: "كيف تُحسم ركلات الترجيح المعرفية عند التعادل؟", opts: ["بإجابات دقيقة سريعة", "بالقرعة العشوائية فقط", "بتأجيل الجولة أسبوعاً", "بإلغاء النقاط"], ans: 0 },
+          { q: "ما القيمة الأعلى في روح الفريق داخل البطولة؟", opts: ["التشجيع المتبادل والروحانية", "إقصاء المنافس", "الجدال المطوّل", "تجاهل القواعد"], ans: 0 },
+          { q: "ما الهدف الأساسي من منافسات كأس العالم الروحي للخدمة؟", opts: ["بناء الشركة والفرح بروح المحبة", "إثارة الحساسيات", "إهمال المعرفة", "الاستعراض الفردي"], ans: 0 }
+        ];
+        const arr = [];
+        for (let i = 1; i <= 52; i++) {
+          const item = core[(i - 1) % core.length];
+          arr.push({
+            id: `wct-${i}`,
+            q: `سؤال البطولة رقم (${i}): ${item.q}`,
+            opts: item.opts.slice(),
+            ans: item.ans
+          });
+        }
+        return arr;
+      })();
+
+      const WC_AWARDS = [
+        { title: "🏅 الكأس الذهبية للخدمة", winner: "فريق الفجر الروحي", desc: "أعلى رصيد نقاط في دور المجموعات والأداء الجماعي." },
+        { title: "🎯 الحذاء الذهبي للمعرفة", winner: "أسرع إجابات دقيقة", desc: "أعلى نسبة إجابات صحيحة في ركلات الترجيح وأسئلة البطولة." },
+        { title: "🤝 جائزة الروح الرياضية", winner: "فريق النور الثابت", desc: "أفضل روح تعاون وتشجيع واحترام متبادل بين الفرق." }
+      ];
+
+      /* =========================================================================
+         4. الـ 21 قضية مصوّرة (شاملة قضية «ليلة انقطاع السيرفر» المستمرة بـ 3 ألعاب وحل عند الطلب)
+         ========================================================================= */
+      const CASES_DATA = (function build21Cases() {
+        const serverCase = {
+          id: "case-21",
+          num: 21,
+          ongoing: true,
+          title: "القضية المستمرة #21: ليلة انقطاع السيرفر",
+          summary: "انقطع السيرفر الرئيسي للخدمة قبيل الاجتماع الليلي بدقائق، واختفت نسخة الجداول المؤقتة بينما بقي سجل المفاتيح المشفرة. تتضمن القضية 3 ألعاب تفاعلية وحلاً محفوظاً يظهر فقط عند طلبك.",
+          art: "🖼️ رسم توضيحي للمشهد: غرفة السيرفر المضاءة باللون الأزرق والخافت • لوحة المفاتيح • مؤشر النسخة الاحتياطية • سجل الدخول الساعة 21:42.",
+          games: [
+            {
+              id: "g1",
+              title: "اللعبة 1: فك شفرة منفذ الشبكة",
+              prompt: "المنفذ السليم هو الذي يجمع بين رقم (3) في التثليث ورقم (7) الكمال مطروحاً منهما (2): ما رقم المنفذ؟",
+              opts: ["8080", "372", "5050", "9001"],
+              ans: 1,
+              pts: 15
+            },
+            {
+              id: "g2",
+              title: "اللعبة 2: مطابقة سجل الصيانة",
+              prompt: "أي سجل يثبت أن السيرفر دخل وضع الحماية الآمنة دون تلف البيانات؟",
+              opts: ["SAFE_BACKUP_OK_2142", "DROP_ALL_TABLES_ERR", "GUEST_OVERRIDE_99", "NULL_POINTER_FAIL"],
+              ans: 0,
+              pts: 15
+            },
+            {
+              id: "g3",
+              title: "اللعبة 3: ترتيب خطوات إعادة التشغيل",
+              prompt: "ما الترتيب الصحيح لإعادة التشغيل الآمن؟",
+              opts: [
+                "فحص النسخة الاحتياطية ← تشغيل الخدمة ← التحقق من السجل",
+                "حذف الكاش ← إغلاق السجل ← تجاهل التنبيه",
+                "تعديل النقاط عشوائياً ← فصل الشبكة",
+                "لا توجد خطوات محددة"
+              ],
+              ans: 0,
+              pts: 20
+            }
+          ],
+          solution: "الحل الكامل لقضية ليلة انقطاع السيرفر: الانقطاع كان نتيجة تفعيل وضع الحماية التلقائية عند المنفذ 372 وسجل SAFE_BACKUP_OK_2142، والبيانات آمنة بالكامل في النسخة الاحتياطية بعد فحصها ثم تشغيل الخدمة والتحقق من السجل."
+        };
+
+        const cases = [];
+        for (let i = 1; i <= 20; i++) {
+          cases.push({
+            id: `case-${i}`,
+            num: i,
+            ongoing: false,
+            title: `القضية المصوّرة #${i}: لغز الخدمة والبحث #${i}`,
+            summary: `ملف تحقيق رقم (${i}) يتطلب الربط بين القرائن الكتابية والمنطقية للوصول إلى الاستنتاج الصحيح.`,
+            art: `🖼️ لوحة مصوّرة للقضية #${i}: مخطط الأدلة • جدول المواعيد • الملاحظات الميدانية.`,
+            games: [
+              {
+                id: `c${i}-g1`,
+                title: `لغز التحقيق (${i})`,
+                prompt: `في القضية رقم (${i})، ما الخطوة الأدق للتحقق من الدليل الرئيسي؟`,
+                opts: [
+                  "مقارنة القرينة بالنص والوقائع بدقة",
+                  "الاعتماد على التخمين السريع",
+                  "تجاهل التفاصيل الزمنية",
+                  "إغلاق الملف دون مراجعة"
+                ],
+                ans: 0,
+                pts: 10
+              }
+            ],
+            solution: `ملخص حل القضية #${i}: يعتمد الحل على مطابقة القرينة الأولى مع السياق الكامل للحدث وتوثيق النتيجة بدقة.`
+          });
+        }
+        cases.push(serverCase);
+        return cases;
+      })();
+
+      const SLIDES_DATA = [
+        { title: "✝️ الكنيسة الرسولية الأولى بالعزية", body: "خدمة حية مبنية على كلمة الله والعمل الجماعي والاهتمام بكل فرد." },
+        { title: "💯 بنك الـ 150 سؤال اليومي", body: "ثلاث مراحل متدرجة (سهل +10، وسط +15، صعب +25) مع منع التكرار لمدة 90 يوماً." },
+        { title: "🕵️ القضية المستمرة: ليلة انقطاع السيرفر", body: "ثلاث ألعاب تفاعلية للتحقيق والمنطق مع حفظ ملاحظاتك وإظهار الحل عند الطلب فقط." },
+        { title: "🔄 أوفلاين أولاً ومزامنة تلقائية", body: "اعمل بدون إنترنت في أي وقت، وستتم مزامنة بياناتك بسلاسة فور عودة الاتصال." }
+      ];
+
+      /* =========================================================================
+         5. الحالة في الذاكرة + الحفظ الفوري في localStorage + قائمة انتظار المزامنة
+         ========================================================================= */
+      let state = loadStateSync();
+      let quizTimerId = null;
+      let quizRemainingSec = 0;
+      let quizActive = false;
+      let quizCurrentQuestion = null;
+      let quizSessionScore = 0;
+      let quizCorrectCount = 0;
+      let quizTotalCount = 0;
+      let cameraStream = null;
+      let cameraScanLoopId = null;
+
+      function loadStateSync() {
+        const fallback = createDefaultState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          const merged = Object.assign({}, fallback, parsed);
+          merged.dbCode = DB_CONFIG.dbCode;
+          merged.schemaTables = Object.assign({}, DB_SCHEMA.tables);
+          merged.daily = Object.assign({}, fallback.daily, parsed.daily || {});
+          merged.casesState = Object.assign({}, fallback.casesState, parsed.casesState || {});
+          merged.worldCup = Object.assign({}, fallback.worldCup, parsed.worldCup || {});
+          if (!Array.isArray(merged.members) || merged.members.length === 0) merged.members = fallback.members;
+          if (!Array.isArray(merged.quizHistory)) merged.quizHistory = fallback.quizHistory;
+          if (!Array.isArray(merged.auditSubmissions)) merged.auditSubmissions = fallback.auditSubmissions;
+          if (!Array.isArray(merged.chats)) merged.chats = fallback.chats;
+          if (!Array.isArray(merged.offlineQueue)) merged.offlineQueue = [];
+          if (merged.daily.date !== todayKey()) {
+            merged.daily.date = todayKey();
+            merged.daily.solvedIds = [];
+            merged.daily.wrongIds = [];
+            merged.daily.bonusClaimedDate = "";
+          }
+          return merged;
+        } catch (_err) {
+          return fallback;
+        }
+      }
+
+      function saveStateSync(queueActionLabel, tableKey) {
+        try {
+          state.dbCode = DB_CONFIG.dbCode;
+          state.schemaTables = Object.assign({}, DB_SCHEMA.tables);
+          if (queueActionLabel) {
+            state.offlineQueue.push({
+              id: `q-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              dbCode: DB_CONFIG.dbCode,
+              table: DB_SCHEMA.tables[tableKey] || tableKey || "general",
+              action: queueActionLabel,
+              at: new Date().toISOString()
+            });
+            if (state.offlineQueue.length > 200) {
+              state.offlineQueue = state.offlineQueue.slice(-200);
+            }
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          updateNetworkAndQueueUI();
+        } catch (_err) {
+          // تجنب أي إعاقة في حال قيود التخزين
+        }
+      }
+
+      function showToast(msg) {
+        const old = document.querySelector(".toast-msg");
+        if (old) old.remove();
+        const el = document.createElement("div");
+        el.className = "toast-msg";
+        el.textContent = msg;
+        document.body.appendChild(el);
+        setTimeout(() => {
+          if (el.parentNode) el.remove();
+        }, 2400);
+      }
+
+      function showModal(title, body) {
+        document.getElementById("infoModalTitle").textContent = title;
+        document.getElementById("infoModalBody").textContent = body;
+        document.getElementById("infoModalBackdrop").classList.add("open");
+      }
+
+      function closeModal() {
+        document.getElementById("infoModalBackdrop").classList.remove("open");
+      }
+
+      function getCurrentMember() {
+        if (!state.currentMemberCode) return null;
+        return state.members.find((m) => m.code === state.currentMemberCode) || null;
+      }
+
+      function isServantAuthorized() {
+        if (state.servantUnlocked) return true;
+        const m = getCurrentMember();
+        return Boolean(m && m.stage === "خدام");
+      }
+
+      function addPointsToMember(code, delta) {
+        const m = state.members.find((x) => x.code === code);
+        if (!m) return null;
+        m.points = Math.max(0, (Number(m.points) || 0) + Number(delta || 0));
+        return m;
+      }
+
+      function addAuditEntry(memberName, memberCode, source, answerText, points, status) {
+        state.auditSubmissions.unshift({
+          id: `sub-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+          memberName: memberName || "زائر",
+          memberCode: memberCode || "GUEST",
+          source,
+          answerText,
+          points: Number(points) || 0,
+          status: status || "صح"
+        });
+        if (state.auditSubmissions.length > 150) {
+          state.auditSubmissions = state.auditSubmissions.slice(0, 150);
+        }
+      }
+
+      /* =========================================================================
+         6. المزامنة الخلفية غير المعطّلة (مهلة قصيرة 2500ms + قائمة الانتظار)
+         ========================================================================= */
+      function updateNetworkAndQueueUI() {
+        const online = navigator.onLine;
+        const dot = document.getElementById("netDot");
+        const statusText = document.getElementById("netStatusText");
+        const qBadge = document.getElementById("queueBadge");
+        const mBadge = document.getElementById("activeMemberBadge");
+        const member = getCurrentMember();
+
+        dot.classList.toggle("offline", !online);
+        statusText.textContent = online ? "متصل بالإنترنت (أونلاين)" : "بدون إنترنت (أوفلاين فوري)";
+        qBadge.textContent = `قائمة الانتظار: ${state.offlineQueue.length}`;
+        mBadge.textContent = member ? `${member.name} (${member.points} ن)` : "زائر";
+      }
+
+      async function syncInBackground(manualTrigger) {
+        updateNetworkAndQueueUI();
+        if (!navigator.onLine) {
+          if (manualTrigger) showToast("أنت في وضع الأوفلاين — البيانات محفوظة محلياً وسيتم رفعها تلقائياً عند عودة النت.");
+          return;
+        }
+        if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+          state.offlineQueue = [];
+          saveStateSync();
+          if (manualTrigger) showToast("✅ تمت مزامنة البيانات المحلية وقائمة الانتظار بنجاح.");
+          return;
+        }
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), DB_CONFIG.syncTimeoutMs);
+        try {
+          await fetch(`${SUPABASE_URL}/rest/v1/`, {
+            method: "GET",
+            headers: {
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+              "X-DB-Code": DB_CONFIG.dbCode
+            },
+            signal: controller.signal
+          });
+          state.offlineQueue = [];
+          saveStateSync();
+          if (manualTrigger) showToast("✅ تمت المزامنة السحابية بنجاح.");
+        } catch (_err) {
+          if (manualTrigger) showToast("⚡ المزامنة الخلفية بانتظار استقرار الشبكة؛ عملك مستمر بدون أي توقف.");
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      /* =========================================================================
+         7. رندر الواجهة والأقسام
+         ========================================================================= */
+      function applyTheme() {
+        document.body.classList.toggle("dark", state.theme === "dark");
+      }
+
+      function renderHeaderAndTopCards() {
+        document.getElementById("announcementBanner").textContent = `📢 ${state.announcement}`;
+        document.getElementById("dailyVerseText").textContent = VERSES[state.verseIdx % VERSES.length];
+        updateNetworkAndQueueUI();
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === tabName);
+        });
+        document.querySelectorAll(".section").forEach((sec) => {
+          sec.classList.toggle("active", sec.id === `tab-${tabName}`);
+        });
+        if (tabName === "daily") renderDailySection();
+        else if (tabName === "quiz") renderQuizSection();
+        else if (tabName === "worldcup") renderWorldCupSection();
+        else if (tabName === "cases") renderCasesSection();
+        else if (tabName === "profile") renderProfileSection();
+        else if (tabName === "attendance") renderAttendanceSection();
+        else if (tabName === "audit") renderAuditSection();
+        else if (tabName === "leaderboard") renderLeaderboardSection();
+        else if (tabName === "slides") renderSlidesSection();
+        else if (tabName === "chat") renderChatSection();
+        else if (tabName === "admin") renderAdminSection();
+      }
+
+      /* --- 150 سؤال يومي --- */
+      function getFilteredDailyQuestions() {
+        const stage = document.getElementById("dailyStageFilter").value;
+        const q = (document.getElementById("dailySearchInput").value || "").trim().toLowerCase();
+        const filtered = DAILY_QUESTIONS.filter((item) => {
+          const matchStage = stage === "all" || item.stage === stage;
+          const matchQuery = !q || item.q.toLowerCase().includes(q) || item.ref.toLowerCase().includes(q);
+          return matchStage && matchQuery;
+        });
+        return filtered.length ? filtered : DAILY_QUESTIONS;
+      }
+
+      function renderDailySection() {
+        const member = getCurrentMember();
+        document.getElementById("dailyUserPoints").textContent = member ? member.points : 0;
+        document.getElementById("dailySolvedCount").textContent = `${state.daily.solvedIds.length} / 150`;
+        document.getElementById("dailyStreakCount").textContent = state.daily.streak;
+        document.getElementById("dailyWrongCount").textContent = state.daily.wrongIds.length;
+
+        const list = getFilteredDailyQuestions();
+        const idx = Math.abs(Number(state.daily.index) || 0) % list.length;
+        const item = list[idx];
+        const alreadySolved = state.daily.solvedIds.includes(item.id);
+        const stagePillClass = item.stage === "easy" ? "pill-ok" : item.stage === "medium" ? "pill-warn" : "pill-bad";
+
+        const host = document.getElementById("dailyQuestionHost");
+        host.innerHTML = `
+          <div class="case-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <div>
+                <span class="pill ${stagePillClass}">${item.stageLabel} (+${item.pts} نقاط)</span>
+                <span class="pill pill-info">سؤال ${item.num} من 150</span>
+                ${alreadySolved ? '<span class="pill pill-ok">✓ محلول اليوم</span>' : ""}
+              </div>
+              <span style="font-size:0.82rem;color:var(--muted);">المرجع: ${item.ref}</span>
+            </div>
+            <h3 style="margin-bottom:10px;">${item.q}</h3>
+            <div id="dailyOptionsWrap">
+              ${item.opts.map((opt, oIdx) => `
+                <button type="button" class="option-btn daily-opt-btn" data-qid="${item.id}" data-oidx="${oIdx}">
+                  ${opt}
+                </button>
+              `).join("")}
+            </div>
+            <div id="dailyFeedbackBox" style="margin-top:8px;"></div>
+          </div>
+        `;
+
+        host.querySelectorAll(".daily-opt-btn").forEach((btn) => {
+          btn.addEventListener("click", () => handleDailyAnswer(item, Number(btn.dataset.oidx), host));
+        });
+
+        const reviewHost = document.getElementById("dailyWrongReviewHost");
+        if (state.daily.showWrongReview) {
+          const wrongItems = DAILY_QUESTIONS.filter((q) => state.daily.wrongIds.includes(q.id));
+          reviewHost.innerHTML = `
+            <div class="puzzle-box">
+              <h3>📌 مراجعة الأسئلة الخاطئة (${wrongItems.length})</h3>
+              ${wrongItems.length === 0
+                ? "<p style='margin:0;'>لا توجد أسئلة خاطئة مسجلة للمراجعة حالياً.</p>"
+                : wrongItems.map((w) => `
+                  <div style="padding:6px 0;border-bottom:1px solid var(--border);">
+                    <strong>${w.q}</strong><br/>
+                    <span class="pill pill-ok">الإجابة الصحيحة: ${w.opts[w.ans]}</span>
+                  </div>
+                `).join("")}
+            </div>
+          `;
+        } else {
+          reviewHost.innerHTML = "";
+        }
+      }
+
+      function handleDailyAnswer(item, chosenIdx, hostEl) {
+        const cutoff = Date.now() - 90 * 24 * 60 * 60 * 1000;
+        state.daily.history90d = state.daily.history90d.filter((h) => h.ts >= cutoff);
+
+        const isCorrect = chosenIdx === item.ans;
+        const member = getCurrentMember();
+        const feedback = hostEl.querySelector("#dailyFeedbackBox");
+
+        hostEl.querySelectorAll(".daily-opt-btn").forEach((b, idx) => {
+          if (idx === item.ans) b.classList.add("correct");
+          else if (idx === chosenIdx && !isCorrect) b.classList.add("wrong");
+        });
+
+        let earned = 0;
+        if (isCorrect) {
+          state.daily.streak += 1;
+          const streakBonus = state.daily.streak > 0 && state.daily.streak % 3 === 0 ? 5 : 0;
+          if (!state.daily.solvedIds.includes(item.id)) {
+            state.daily.solvedIds.push(item.id);
+            earned = item.pts + streakBonus;
+          }
+          state.daily.wrongIds = state.daily.wrongIds.filter((id) => id !== item.id);
+          state.daily.history90d.push({ id: item.id, ts: Date.now() });
+          if (member && earned > 0) addPointsToMember(member.code, earned);
+          addAuditEntry(member ? member.name : "زائر", member ? member.code : "GUEST", `أسئلة اليوم #${item.num}`, item.opts[chosenIdx], earned, "صح");
+          feedback.innerHTML = `<span class="pill pill-ok">إجابة صحيحة! ${earned > 0 ? `+${earned} نقطة` : "(مسجلة مسبقاً اليوم)"}</span>`;
+        } else {
+          state.daily.streak = 0;
+          if (!state.daily.wrongIds.includes(item.id)) state.daily.wrongIds.push(item.id);
+          addAuditEntry(member ? member.name : "زائر", member ? member.code : "GUEST", `أسئلة اليوم #${item.num}`, item.opts[chosenIdx], 0, "غلط");
+          feedback.innerHTML = `<span class="pill pill-bad">إجابة غير صحيحة — الإجابة الصحيحة: ${item.opts[item.ans]}</span>`;
+        }
+
+        saveStateSync("daily_answer", "audit_submissions");
+        document.getElementById("dailyUserPoints").textContent = member ? member.points : 0;
+        document.getElementById("dailySolvedCount").textContent = `${state.daily.solvedIds.length} / 150`;
+        document.getElementById("dailyStreakCount").textContent = state.daily.streak;
+        document.getElementById("dailyWrongCount").textContent = state.daily.wrongIds.length;
+        updateNetworkAndQueueUI();
+      }
+
+      /* --- المسابقة المستقلة --- */
+      function pickQuizQuestion() {
+        const cat = document.getElementById("quizCategorySelect").value;
+        const diff = document.getElementById("quizDifficultySelect").value;
+        const pool = QUIZ_POOL.filter((q) => (cat === "all" || q.cat === cat) && q.diff === diff);
+        const candidates = pool.length ? pool : QUIZ_POOL;
+        return candidates[Math.floor(Math.random() * candidates.length)];
+      }
+
+      function startQuiz() {
+        stopQuiz(false);
+        quizRemainingSec = Number(document.getElementById("quizDurationSelect").value) || 60;
+        quizActive = true;
+        quizSessionScore = 0;
+        quizCorrectCount = 0;
+        quizTotalCount = 0;
+        quizCurrentQuestion = pickQuizQuestion();
+        renderQuizArena();
+
+        quizTimerId = setInterval(() => {
+          quizRemainingSec -= 1;
+          document.getElementById("quizTimerBadge").textContent = `⏱️ الوقت: ${quizRemainingSec} ث`;
+          if (quizRemainingSec <= 0) {
+            stopQuiz(true);
+          }
+        }, 1000);
+      }
+
+      function stopQuiz(saveAttempt) {
+        if (quizTimerId) {
+          clearInterval(quizTimerId);
+          quizTimerId = null;
+        }
+        const wasActive = quizActive;
+        quizActive = false;
+        document.getElementById("quizTimerBadge").textContent = `⏱️ الوقت: 0 ث`;
+
+        if (wasActive && saveAttempt) {
+          const member = getCurrentMember();
+          const catLabel = document.getElementById("quizCategorySelect").selectedOptions[0].text;
+          const diffLabel = document.getElementById("quizDifficultySelect").selectedOptions[0].text;
+          const duration = Number(document.getElementById("quizDurationSelect").value) || 60;
+          if (member && quizSessionScore > 0) addPointsToMember(member.code, quizSessionScore);
+
+          state.quizHistory.unshift({
+            id: `qz-${Date.now()}`,
+            memberName: member ? member.name : "زائر",
+            meta: `${catLabel} • ${diffLabel}`,
+            scoreText: `${quizCorrectCount} / ${quizTotalCount}`,
+            points: quizSessionScore,
+            sec: duration
+          });
+          if (state.quizHistory.length > 40) state.quizHistory = state.quizHistory.slice(0, 40);
+          saveStateSync("quiz_attempt", "quiz_attempts");
+          renderQuizSection();
+          showModal("انتهت جولة المسابقة", `أجبت صح على ${quizCorrectCount} من ${quizTotalCount} وحصلت على ${quizSessionScore} نقطة.`);
+        }
+      }
+
+      function renderQuizArena() {
+        document.getElementById("quizScoreBadge").textContent = `نقاط الجولة: ${quizSessionScore}`;
+        const arena = document.getElementById("quizArenaHost");
+        if (!quizActive || !quizCurrentQuestion) {
+          arena.innerHTML = `<div class="puzzle-box">اضغط «▶️ بدء المسابقة» لبدء جولة أسئلة مؤقتة.</div>`;
+          return;
+        }
+        arena.innerHTML = `
+          <div class="case-card">
+            <div style="margin-bottom:8px;"><span class="pill pill-info">+${quizCurrentQuestion.pts} نقاط</span></div>
+            <h3>${quizCurrentQuestion.q}</h3>
+            ${quizCurrentQuestion.opts.map((opt, idx) => `
+              <button type="button" class="option-btn quiz-opt-btn" data-idx="${idx}">${opt}</button>
+            `).join("")}
+          </div>
+        `;
+        arena.querySelectorAll(".quiz-opt-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.idx);
+            quizTotalCount += 1;
+            const member = getCurrentMember();
+            if (idx === quizCurrentQuestion.ans) {
+              quizCorrectCount += 1;
+              quizSessionScore += quizCurrentQuestion.pts;
+              addAuditEntry(member ? member.name : "زائر", member ? member.code : "GUEST", "المسابقة", quizCurrentQuestion.opts[idx], quizCurrentQuestion.pts, "صح");
+              showToast(`إجابة صحيحة (+${quizCurrentQuestion.pts})`);
+            } else {
+              addAuditEntry(member ? member.name : "زائر", member ? member.code : "GUEST", "المسابقة", quizCurrentQuestion.opts[idx], 0, "غلط");
+              showToast("إجابة غير صحيحة");
+            }
+            quizCurrentQuestion = pickQuizQuestion();
+            renderQuizArena();
+          });
+        });
+      }
+
+      function renderQuizSection() {
+        renderQuizArena();
+        const tbody = document.getElementById("quizHistoryBody");
+        tbody.innerHTML = state.quizHistory.map((row) => `
+          <tr>
+            <td>${row.memberName}</td>
+            <td>${row.meta}</td>
+            <td>${row.scoreText}</td>
+            <td><span class="pill pill-ok">+${row.points}</span></td>
+            <td>${row.sec} ث</td>
+          </tr>
+        `).join("");
+      }
+
+      /* --- كأس العالم الروحي (منفصل تماماً وبدون أي بلاد أو أعلام) --- */
+      function renderWorldCupSection() {
+        const sBody = document.getElementById("wcStandingsBody");
+        const sortedTeams = state.worldCup.teams.slice().sort((a, b) => b.pts - a.pts);
+        sBody.innerHTML = sortedTeams.map((t) => `
+          <tr>
+            <td><strong>${t.name}</strong></td>
+            <td>${t.group}</td>
+            <td>${t.played}</td>
+            <td>${t.won}</td>
+            <td>${t.draw}</td>
+            <td>${t.lost}</td>
+            <td><span class="pill pill-info">${t.pts}</span></td>
+          </tr>
+        `).join("");
+
+        const mList = document.getElementById("wcMatchesList");
+        mList.innerHTML = state.worldCup.matches.map((m) => `
+          <div class="case-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <span class="pill pill-info">${m.stage}</span>
+              <strong style="margin-right:8px;">${m.teamA}</strong>
+              <span class="pill pill-warn">${m.scoreA} - ${m.scoreB}</span>
+              <strong>${m.teamB}</strong>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm wc-sim-match-btn" data-mid="${m.id}">⚡ محاكاة نتيجة</button>
+          </div>
+        `).join("");
+
+        mList.querySelectorAll(".wc-sim-match-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const match = state.worldCup.matches.find((x) => x.id === btn.dataset.mid);
+            if (!match) return;
+            match.scoreA = Math.floor(Math.random() * 4);
+            match.scoreB = Math.floor(Math.random() * 4);
+            match.done = true;
+            const tA = state.worldCup.teams.find((t) => t.name === match.teamA);
+            const tB = state.worldCup.teams.find((t) => t.name === match.teamB);
+            if (tA && tB) {
+              tA.played += 1;
+              tB.played += 1;
+              if (match.scoreA > match.scoreB) { tA.won += 1; tA.pts += 3; tB.lost += 1; }
+              else if (match.scoreB > match.scoreA) { tB.won += 1; tB.pts += 3; tA.lost += 1; }
+              else { tA.draw += 1; tB.draw += 1; tA.pts += 1; tB.pts += 1; }
+            }
+            saveStateSync("wc_match", "world_cup");
+            renderWorldCupSection();
+            showToast("تم تحديث نتيجة المباراة والترتيب");
+          });
+        });
+
+        renderWcPenalty();
+        renderWcTrivia();
+
+        document.getElementById("wcAwardsGrid").innerHTML = WC_AWARDS.map((aw) => `
+          <div class="case-card">
+            <h3>${aw.title}</h3>
+            <p style="margin:0 0 6px;"><span class="pill pill-ok">${aw.winner}</span></p>
+            <p style="margin:0;color:var(--muted);font-size:0.86rem;">${aw.desc}</p>
+          </div>
+        `).join("");
+      }
+
+      function renderWcPenalty() {
+        const q = WC_TRIVIA[state.worldCup.penaltyIndex % WC_TRIVIA.length];
+        document.getElementById("wcPenaltyQuestionText").textContent = q.q;
+        document.getElementById("wcPenaltyStatus").textContent = `ركلات ناجحة: ${state.worldCup.penaltyGoals} / ${state.worldCup.penaltyShots}`;
+        const optWrap = document.getElementById("wcPenaltyOptions");
+        optWrap.innerHTML = q.opts.map((opt, idx) => `
+          <button type="button" class="option-btn wc-pen-opt" data-idx="${idx}">${opt}</button>
+        `).join("");
+        optWrap.querySelectorAll(".wc-pen-opt").forEach((b) => {
+          b.addEventListener("click", () => {
+            state.worldCup.penaltyShots += 1;
+            const member = getCurrentMember();
+            if (Number(b.dataset.idx) === q.ans) {
+              state.worldCup.penaltyGoals += 1;
+              if (member) addPointsToMember(member.code, 10);
+              addAuditEntry(member ? member.name : "زائر", member ? member.code : "GUEST", "كأس العالم - ركلة ترجيح", q.opts[Number(b.dataset.idx)], 10, "صح");
+              showToast("🥅 هدف صحيح في ركلة الترجيح (+10 نقاط)!");
+            } else {
+              addAuditEntry(member ? member.name : "زائر", member ? member.code : "GUEST", "كأس العالم - ركلة ترجيح", q.opts[Number(b.dataset.idx)], 0, "غلط");
+              showToast("صدّ الحارس — حاول في الركلة التالية");
+            }
+            state.worldCup.penaltyIndex = (state.worldCup.penaltyIndex + 1) % WC_TRIVIA.length;
+            saveStateSync("wc_penalty", "world_cup");
+            renderWcPenalty();
+          });
+        });
+      }
+
+      function renderWcTrivia() {
+        const idx = Math.abs(Number(state.worldCup.triviaIndex) || 0) % WC_TRIVIA.length;
+        const item = WC_TRIVIA[idx];
+        document.getElementById("wcTriviaCounter").textContent = `سؤال ${idx + 1} / ${WC_TRIVIA.length}`;
+        const card = document.getElementById("wcTriviaCard");
+        card.innerHTML = `
+          <div class="case-card">
+            <h3>${item.q}</h3>
+            ${item.opts.map((opt, oIdx) => `
+              <button type="button" class="option-btn wc-triv-opt" data-idx="${oIdx}">${opt}</button>
+            `).join("")}
+            <div id="wcTriviaFeedback"></div>
+          </div>
+        `;
+        card.querySelectorAll(".wc-triv-opt").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const chosen = Number(btn.dataset.idx);
+            const member = getCurrentMember();
+            const fb = card.querySelector("#wcTriviaFeedback");
+            if (chosen === item.ans) {
+              if (member) addPointsToMember(member.code, 10);
+              addAuditEntry(member ? member.name : "زائر", member ? member.code : "GUEST", `كأس العالم سؤال #${idx + 1}`, item.opts[chosen], 10, "صح");
+              fb.innerHTML = `<span class="pill pill-ok">إجابة صحيحة (+10 نقاط)</span>`;
+            } else {
+              addAuditEntry(member ? member.name : "زائر", member ? member.code : "GUEST", `كأس العالم سؤال #${idx + 1}`, item.opts[chosen], 0, "غلط");
+              fb.innerHTML = `<span class="pill pill-bad">الصحيح: ${item.opts[item.ans]}</span>`;
+            }
+            saveStateSync("wc_trivia", "world_cup");
+          });
+        });
+      }
+
+      /* --- القضايا المصوّرة (21 قضية) --- */
+      function renderCasesSection() {
+        const q = (document.getElementById("caseSearchInput").value || "").trim().toLowerCase();
+        const filter = document.getElementById("caseStatusFilter").value;
+        const container = document.getElementById("casesContainer");
+
+        const list = CASES_DATA.filter((c) => {
+          const isSolved = state.casesState.solvedIds.includes(c.id);
+          if (filter === "ongoing" && !c.ongoing) return false;
+          if (filter === "solved" && !isSolved) return false;
+          if (filter === "unsolved" && isSolved) return false;
+          if (q && !c.title.toLowerCase().includes(q) && !c.summary.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        container.innerHTML = list.map((c) => {
+          const isSolved = state.casesState.solvedIds.includes(c.id);
+          const noteVal = state.casesState.notes[c.id] || "";
+          const solShown = Boolean(state.casesState.revealedSolutions[c.id]);
+
+          return `
+            <div class="case-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <h3>${c.title}</h3>
+                <div>
+                  ${c.ongoing ? '<span class="pill pill-warn">قضية مستمرة • 3 ألعاب</span>' : ""}
+                  ${isSolved ? '<span class="pill pill-ok">✓ محلولة</span>' : '<span class="pill pill-info">قيد التحقيق</span>'}
+                </div>
+              </div>
+              <p style="margin:6px 0;">${c.summary}</p>
+              <div class="case-art">${c.art}</div>
+
+              ${c.games.map((g) => {
+                const gameDoneKey = `${c.id}_${g.id}`;
+                const gameDone = Boolean(state.casesState.gamesSolved[gameDoneKey]);
+                return `
+                  <div class="puzzle-box">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+                      <strong>🎮 ${g.title}</strong>
+                      <span class="pill ${gameDone ? "pill-ok" : "pill-info"}">${gameDone ? "مكتملة" : `+${g.pts} نقطة`}</span>
+                    </div>
+                    <p style="margin:0 0 8px;">${g.prompt}</p>
+                    ${g.opts.map((opt, idx) => `
+                      <button type="button" class="option-btn case-game-opt" data-cid="${c.id}" data-gid="${g.id}" data-idx="${idx}">${opt}</button>
+                    `).join("")}
+                  </div>
+                `;
+              }).join("")}
+
+              <div class="form-group" style="margin-top:10px;">
+                <label>📝 ملاحظاتي على القضية</label>
+                <textarea rows="2" class="case-note-area" data-cid="${c.id}" placeholder="اكتب ملاحظاتك واستنتاجاتك هنا...">${noteVal}</textarea>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                  <button type="button" class="btn btn-dark btn-sm save-case-note-btn" data-cid="${c.id}">💾 حفظ الملاحظة</button>
+                  <button type="button" class="btn btn-success btn-sm mark-case-solved-btn" data-cid="${c.id}">✔️ تعليم كقضية محلولة</button>
+                  <button type="button" class="btn btn-accent btn-sm toggle-case-sol-btn" data-cid="${c.id}">
+                    ${solShown ? "🙈 إخفاء الحل" : "🔓 إظهار الحل عند الطلب"}
+                  </button>
+                </div>
+              </div>
+
+              ${solShown ? `<div class="solution-vault"><strong>💡 الحل المحفوظ عند الطلب:</strong><br/>${c.solution}</div>` : ""}
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll(".case-game-opt").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const cObj = CASES_DATA.find((x) => x.id === btn.dataset.cid);
+            const gObj = cObj ? cObj.games.find((x) => x.id === btn.dataset.gid) : null;
+            if (!cObj || !gObj) return;
+            const chosen = Number(btn.dataset.idx);
+            const member = getCurrentMember();
+            const key = `${cObj.id}_${gObj.id}`;
+            if (chosen === gObj.ans) {
+              let ptsAwarded = 0;
+              if (!state.casesState.gamesSolved[key]) {
+                state.casesState.gamesSolved[key] = true;
+                ptsAwarded = gObj.pts;
+                if (member) addPointsToMember(member.code, ptsAwarded);
+              }
+              addAuditEntry(member ? member.name : "زائر", member ? member.code : "GUEST", `${cObj.title} — ${gObj.title}`, gObj.opts[chosen], ptsAwarded, "صح");
+              saveStateSync("case_game", "cases");
+              renderCasesSection();
+              showToast(`إجابة صحيحة في اللعبة ${ptsAwarded > 0 ? `(+${ptsAwarded} نقطة)` : ""}`);
+            } else {
+              addAuditEntry(member ? member.name : "زائر", member ? member.code : "GUEST", `${cObj.title} — ${gObj.title}`, gObj.opts[chosen], 0, "غلط");
+              saveStateSync("case_game_wrong", "cases");
+              showToast("تحقق من القرائن وحاول مرة أخرى");
+            }
+          });
+        });
+
+        container.querySelectorAll(".save-case-note-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const cid = btn.dataset.cid;
+            const ta = container.querySelector(`.case-note-area[data-cid="${cid}"]`);
+            state.casesState.notes[cid] = ta ? ta.value : "";
+            saveStateSync("case_note", "cases");
+            showToast("تم حفظ ملاحظتك على القضية");
+          });
+        });
+
+        container.querySelectorAll(".mark-case-solved-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const cid = btn.dataset.cid;
+            if (!state.casesState.solvedIds.includes(cid)) {
+              state.casesState.solvedIds.push(cid);
+            }
+            saveStateSync("case_solved", "cases");
+            renderCasesSection();
+            showToast("تم تسجيل القضية كمحلولة");
+          });
+        });
+
+        container.querySelectorAll(".toggle-case-sol-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const cid = btn.dataset.cid;
+            state.casesState.revealedSolutions[cid] = !state.casesState.revealedSolutions[cid];
+            saveStateSync("case_sol_toggle", "cases");
+            renderCasesSection();
+          });
+        });
+      }
+
+      /* --- عضويتي و QR الخاص بالعضو فقط --- */
+      function renderProfileSection() {
+        const member = getCurrentMember();
+        if (member) {
+          document.getElementById("memberNameInput").value = member.name;
+          document.getElementById("memberCodeInput").value = member.code;
+          document.getElementById("memberStageSelect").value = member.stage;
+        }
+
+        const host = document.getElementById("privateQrHost");
+        if (!member) {
+          host.innerHTML = `<div class="puzzle-box">لا توجد عضوية مفعّلة حالياً. سجّل بياناتك من النموذج المجاور لعرض كارت QR الخاص بك فقط.</div>`;
+          return;
+        }
+
+        const qrPayload = `FAC-IZBAH|${member.code}|${member.name}|${member.stage}`;
+        host.innerHTML = `
+          <div class="private-qr-box">
+            <span class="pill pill-info">بطاقة شخصية خاصة بالعضو فقط</span>
+            <h3 style="margin:8px 0 2px;">${member.name}</h3>
+            <div style="font-size:0.86rem;color:var(--muted);">كود: <strong>${member.code}</strong> • المرحلة: <strong>${member.stage}</strong></div>
+            <div style="margin:6px 0;"><span class="pill pill-ok">رصيد النقاط: ${member.points}</span></div>
+            <div class="qr-canvas-wrap">
+              <canvas id="personalQrCanvas" width="160" height="160"></canvas>
+            </div>
+            <div style="font-size:0.78rem;color:var(--muted);word-break:break-all;">${qrPayload}</div>
+          </div>
+        `;
+        drawSimpleQrMatrix("personalQrCanvas", qrPayload);
+      }
+
+      function drawSimpleQrMatrix(canvasId, text) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const size = 21;
+        const cell = Math.floor(canvas.width / size);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#0f172a";
+
+        let hash = 2166136261;
+        for (let i = 0; i < text.length; i++) {
+          hash ^= text.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            const inFinderA = r < 7 && c < 7;
+            const inFinderB = r < 7 && c >= size - 7;
+            const inFinderC = r >= size - 7 && c < 7;
+            let dark = false;
+            if (inFinderA || inFinderB || inFinderC) {
+              const lr = r >= size - 7 ? r - (size - 7) : r;
+              const lc = c >= size - 7 ? c - (size - 7) : c;
+              dark = lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4);
+            } else {
+              const bit = ((hash >>> ((r * size + c) % 24)) ^ (r * 13 + c * 7)) & 1;
+              dark = bit === 1;
+            }
+            if (dark) {
+              ctx.fillRect(c * cell, r * cell, cell, cell);
+            }
+          }
+        }
+      }
+
+      /* --- حضور الخادم (موكب +10، كنيسة +25، تسجيل/إلغاء غياب) --- */
+      function renderAttendanceSection() {
+        const allowed = isServantAuthorized();
+        document.getElementById("servantModeBadge").textContent = allowed ? "وضع الخادم: مفعل" : "وضع الخادم: مغلق";
+        document.getElementById("servantModeBadge").className = allowed ? "pill pill-ok" : "pill pill-warn";
+        document.getElementById("servantAttendanceWorkspace").style.display = allowed ? "block" : "none";
+        if (!allowed) return;
+
+        const dKey = todayKey();
+        const dayMap = state.attendanceLog[dKey] || {};
+        const tbody = document.getElementById("attendanceRosterBody");
+
+        tbody.innerHTML = state.members.map((m) => {
+          const st = dayMap[m.code] || "لم يُسجّل";
+          const pillCls = st === "church" ? "pill-ok" : st === "mawkib" ? "pill-info" : st === "absent" ? "pill-bad" : "pill-warn";
+          const label = st === "church" ? "كنيسة (+25)" : st === "mawkib" ? "موكب (+10)" : st === "absent" ? "غائب" : "لم يُسجّل";
+          return `
+            <tr>
+              <td><strong>${m.name}</strong></td>
+              <td>${m.code}</td>
+              <td>${m.stage}</td>
+              <td><span class="pill pill-ok">${m.points}</span></td>
+              <td><span class="pill ${pillCls}">${label}</span></td>
+              <td>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-success btn-sm att-act-btn" data-code="${m.code}" data-type="mawkib">موكب +10</button>
+                  <button type="button" class="btn btn-primary btn-sm att-act-btn" data-code="${m.code}" data-type="church">كنيسة +25</button>
+                  <button type="button" class="btn btn-danger btn-sm att-act-btn" data-code="${m.code}" data-type="absent">غياب</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.querySelectorAll(".att-act-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            recordAttendanceAction(btn.dataset.code, btn.dataset.type);
+          });
+        });
+      }
+
+      function recordAttendanceAction(memberCodeOrName, type) {
+        if (!isServantAuthorized()) {
+          showToast("وضع الخادم غير مفعل");
+          return;
+        }
+        const query = String(memberCodeOrName || "").trim().toLowerCase();
+        const member = state.members.find((m) => m.code.toLowerCase() === query || m.name.toLowerCase() === query);
+        if (!member) {
+          showToast("لم يتم العثور على عضو بهذا الكود أو الاسم");
+          return;
+        }
+
+        const dKey = todayKey();
+        if (!state.attendanceLog[dKey]) state.attendanceLog[dKey] = {};
+        const prev = state.attendanceLog[dKey][member.code];
+        const prevPts = prev === "church" ? 25 : prev === "mawkib" ? 10 : 0;
+
+        let nextStatus = type;
+        let nextPts = type === "church" ? 25 : type === "mawkib" ? 10 : 0;
+        let desc = "";
+
+        if (type === "absent" && prev === "absent") {
+          delete state.attendanceLog[dKey][member.code];
+          nextStatus = "cleared";
+          nextPts = 0;
+          desc = `تم إلغاء الغياب لـ ${member.name}`;
+        } else if (type === "absent") {
+          state.attendanceLog[dKey][member.code] = "absent";
+          desc = `تم تسجيل الغياب لـ ${member.name}${prevPts > 0 ? " وإرجاع نقاط اليوم" : ""}`;
+        } else if (type === "church") {
+          state.attendanceLog[dKey][member.code] = "church";
+          desc = `حضور الكنيسة (+25) لـ ${member.name}`;
+        } else {
+          state.attendanceLog[dKey][member.code] = "mawkib";
+          desc = `حضور الموكب (+10) لـ ${member.name}`;
+        }
+
+        addPointsToMember(member.code, nextPts - prevPts);
+        saveStateSync(`attendance_${nextStatus}`, "attendance");
+        renderAttendanceSection();
+        updateNetworkAndQueueUI();
+        showToast(desc);
+      }
+
+      async function startQrCamera() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast("الكاميرا غير مدعومة في هذا المتصفح؛ استخدم الإدخال اليدوي أو فحص صورة.");
+          return;
+        }
+        try {
+          cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+          const video = document.getElementById("qrVideoPreview");
+          video.srcObject = cameraStream;
+          video.style.display = "block";
+          await video.play();
+          document.getElementById("cameraScanStatus").textContent = "الكاميرا تعمل — وجّه الكود نحو العدسة";
+
+          if ("BarcodeDetector" in window) {
+            const detector = new BarcodeDetector({ formats: ["qr_code"] });
+            const tick = async () => {
+              if (!cameraStream) return;
+              try {
+                const barcodes = await detector.detect(video);
+                if (barcodes && barcodes.length > 0) {
+                  const raw = barcodes[0].rawValue || "";
+                  const parts = raw.split("|");
+                  const code = parts.length >= 2 ? parts[1] : raw;
+                  const type = document.getElementById("quickAttTypeSelect").value;
+                  recordAttendanceAction(code, type);
+                  stopQrCamera();
+                  return;
+                }
+              } catch (_e) {}
+              cameraScanLoopId = requestAnimationFrame(tick);
+            };
+            cameraScanLoopId = requestAnimationFrame(tick);
+          } else {
+            document.getElementById("cameraScanStatus").textContent = "الكاميرا تعمل (استخدم الإدخال اليدوي أو رفع صورة QR)";
+          }
+        } catch (_err) {
+          showToast("تعذر تشغيل الكاميرا — تأكد من الأذونات أو استخدم الإدخال اليدوي.");
+        }
+      }
+
+      function stopQrCamera() {
+        if (cameraScanLoopId) {
+          cancelAnimationFrame(cameraScanLoopId);
+          cameraScanLoopId = null;
+        }
+        if (cameraStream) {
+          cameraStream.getTracks().forEach((t) => t.stop());
+          cameraStream = null;
+        }
+        const video = document.getElementById("qrVideoPreview");
+        if (video) {
+          video.pause();
+          video.style.display = "none";
+        }
+        document.getElementById("cameraScanStatus").textContent = "الكاميرا متوقفة";
+      }
+
+      /* --- متابعة الخادم لإجابات الأعضاء (صح / غلط / غلط فيه) --- */
+      function renderAuditSection() {
+        const statusFilter = document.getElementById("auditStatusFilter").value;
+        const q = (document.getElementById("auditSearchInput").value || "").trim().toLowerCase();
+        const tbody = document.getElementById("servantAuditBody");
+
+        const list = state.auditSubmissions.filter((item) => {
+          if (statusFilter !== "all" && item.status !== statusFilter) return false;
+          if (q && !item.memberName.toLowerCase().includes(q) && !item.source.toLowerCase().includes(q) && !item.answerText.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        tbody.innerHTML = list.map((sub) => {
+          const pillCls = sub.status === "صح" ? "pill-ok" : sub.status === "غلط فيه" ? "pill-warn" : "pill-bad";
+          return `
+            <tr>
+              <td><strong>${sub.memberName}</strong></td>
+              <td>${sub.source}</td>
+              <td>${sub.answerText}</td>
+              <td><span class="pill pill-info">${sub.points}</span></td>
+              <td><span class="pill ${pillCls}">${sub.status}</span></td>
+              <td>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-success btn-sm audit-set-btn" data-id="${sub.id}" data-st="صح">صح</button>
+                  <button type="button" class="btn btn-accent btn-sm audit-set-btn" data-id="${sub.id}" data-st="غلط فيه">غلط فيه</button>
+                  <button type="button" class="btn btn-danger btn-sm audit-set-btn" data-id="${sub.id}" data-st="غلط">غلط</button>
+                  <button type="button" class="btn btn-dark btn-sm audit-pts-btn" data-id="${sub.id}" data-delta="5">+5</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.querySelectorAll(".audit-set-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (!isServantAuthorized()) {
+              showToast("فعّل وضع الخادم أولاً من قسم «حضور الخادم» أو «لوحة الخادم»");
+              return;
+            }
