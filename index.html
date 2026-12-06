@@ -1,658 +1,568 @@
 ```html
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الكنيسة الرسولية الأولى بالعزية | رمز القعدة وحضور الخادم و١٥٠ سؤال وأوفلاين</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- ... existing code ... -->
   <style>
-    /* ==================== متغيرات الألوان والوضع الليلي/النهاري ==================== */
+    /* نظام ألوان متباين عالي الوضوح للوضع النهاري والليلي مع الأزرق الملكي والذهبي */
     :root {
-      --primary: #1e3a8a;
-      --primary-light: #2563eb;
-      --accent: #0f766e;
-      --gold: #d97706;
-      --gold-light: #fef3c7;
-      --bg: #f1f5f9;
-      --card: #ffffff;
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-2: #e9eff8;
       --text: #0f172a;
-      --muted: #64748b;
-      --success: #16a34a;
-      --danger: #dc2626;
-      --border: #e2e8f0;
-      --soft: #f8fafc;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #1e3a8a;
+      --primary-2: #1d4ed8;
+      --accent: #b45309;
+      --ok: #15803d;
+      --warn: #b45309;
+      --bad: #b91c1c;
+      --soft-primary: rgba(29, 78, 216, 0.12);
+      --soft-accent: rgba(180, 83, 9, 0.14);
+      --soft-ok: rgba(21, 128, 61, 0.14);
+      --soft-warn: rgba(180, 83, 9, 0.16);
+      --soft-bad: rgba(185, 28, 28, 0.14);
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
     }
 
     body.dark {
-      --bg: #070d19;
-      --card: #111827;
-      --text: #f1f5f9;
+      --bg: #090f1d;
+      --surface: #111a2e;
+      --surface-2: #19253f;
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --border: #1f2937;
-      --soft: #1e293b;
-      --gold-light: #3b2606;
+      --border: #273656;
+      --primary: #3b82f6;
+      --primary-2: #2563eb;
+      --accent: #f59e0b;
+      --ok: #22c55e;
+      --warn: #fbbf24;
+      --bad: #f87171;
+      --soft-primary: rgba(59, 130, 246, 0.18);
+      --soft-accent: rgba(245, 158, 11, 0.18);
+      --soft-ok: rgba(34, 197, 94, 0.18);
+      --soft-warn: rgba(251, 191, 36, 0.18);
+      --soft-bad: rgba(248, 113, 113, 0.18);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
     }
 
     * {
       box-sizing: border-box;
-      font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       margin: 0;
-      background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.08), transparent 45%), var(--bg);
+      font-family: "Cairo", "Tajawal", sans-serif;
+      background: var(--bg);
       color: var(--text);
-      padding-bottom: 92px;
-      transition: background 0.25s ease, color 0.25s ease;
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.16s ease, color 0.16s ease;
     }
 
-    /* ==================== الشريط العلوي والترويسة ==================== */
-    .sync-bar {
-      background: #090e1a;
-      color: #e2e8f0;
-      font-size: 0.76rem;
+    .net-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
       padding: 8px 14px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow);
+    }
+
+    .net-status-wrap {
+      display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    header {
-      background: linear-gradient(135deg, #0f172a 0%, var(--primary) 55%, #1d4ed8 100%);
-      color: #fff;
-      padding: 18px 16px;
-      text-align: center;
-      border-bottom: 4px solid var(--gold);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 1.28rem;
+      font-size: 0.84rem;
       font-weight: 800;
+      color: var(--text);
     }
 
-    header p {
-      margin: 5px 0 0;
-      font-size: 0.8rem;
-      color: #dbeafe;
-    }
-
-    .badge {
-      padding: 3px 9px;
-      border-radius: 99px;
-      font-weight: 700;
-      font-size: 0.73rem;
+    .net-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 3px var(--soft-ok);
       display: inline-block;
     }
 
-    .badge-ok { background: #166534; color: #dcfce7; }
-    .badge-warn { background: #92400e; color: #fef3c7; }
-    .badge-gold { background: #b45309; color: #fef3c7; }
-    .badge-info { background: #1e40af; color: #dbeafe; }
-    .badge-danger { background: #991b1b; color: #fee2e2; }
-
-    .container {
-      max-width: 1120px;
-      margin: 14px auto;
-      padding: 0 12px;
+    .net-dot.offline {
+      background: var(--warn);
+      box-shadow: 0 0 0 3px var(--soft-warn);
     }
 
-    .announcement-bar {
-      background: linear-gradient(135deg, #1d4ed8, #0f766e);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 14px;
-      margin-bottom: 12px;
-      font-size: 0.86rem;
-      font-weight: 700;
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 12px 72px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 58%, var(--accent) 165%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.25rem, 3.2vw, 1.8rem);
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .banner {
+      background: var(--soft-accent);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .nav-tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (min-width: 980px) {
+      .nav-tabs {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .nav-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--primary);
+      background: var(--soft-primary);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .section {
       display: none;
     }
 
-    .gathering-code-banner {
-      background: linear-gradient(135deg, var(--card), var(--soft));
-      border: 1.5px solid var(--primary-light);
-      border-right: 5px solid var(--primary-light);
-      border-radius: 16px;
-      padding: 12px 16px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .gathering-code-chip {
-      background: #0f172a;
-      color: #fbbf24;
-      border: 1px solid rgba(251, 191, 36, 0.5);
-      padding: 4px 12px;
-      border-radius: 99px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      letter-spacing: 0.5px;
-    }
-
-    .verse-banner {
-      background: linear-gradient(135deg, var(--gold-light), var(--card));
-      border: 1px solid rgba(217, 119, 6, 0.45);
-      border-right: 5px solid var(--gold);
-      border-radius: 16px;
-      padding: 12px 16px;
-      margin-bottom: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .verse-banner strong { color: var(--gold); font-size: 0.9rem; }
-    .verse-banner span { font-size: 0.85rem; font-weight: 600; }
-
-    /* ==================== التبويبات الرئيسية ==================== */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      background: var(--card);
-      padding: 9px;
-      border-radius: 18px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
-      margin-bottom: 16px;
-      border: 1px solid var(--border);
-    }
-
-    @media (min-width: 680px) {
-      .tabs { grid-template-columns: repeat(5, 1fr); }
-    }
-
-    @media (min-width: 1020px) {
-      .tabs { grid-template-columns: repeat(10, 1fr); }
-    }
-
-    .tab-btn {
-      border: 1px solid transparent;
-      background: var(--soft);
-      padding: 9px 6px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.72rem;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn:hover { color: var(--text); border-color: var(--border); }
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
-    }
-
-    .section { display: none; }
-    .section.active { display: block; animation: fadeIn 0.2s ease; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    .section.active {
+      display: block;
     }
 
     .card {
-      background: var(--card);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      background: var(--surface);
       border: 1px solid var(--border);
-      margin-bottom: 16px;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      color: var(--text);
     }
 
     .card h2 {
-      margin-top: 0;
+      margin: 0 0 12px;
       font-size: 1.12rem;
-      color: var(--primary-light);
-      border-bottom: 2px solid var(--gold-light);
+      font-weight: 800;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
       padding-bottom: 8px;
     }
 
-    body:not(.dark) .card h2 { color: var(--primary); }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
 
-    .form-group { margin-bottom: 12px; }
-    label { display: block; font-weight: 700; font-size: 0.85rem; margin-bottom: 4px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 780px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 860px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
 
     input, select, textarea {
       width: 100%;
       padding: 10px 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 0.9rem;
-      background: var(--soft);
+      background: var(--surface-2);
       color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
     }
 
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: var(--primary-light);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--soft-primary);
     }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 740px) { .grid-2 { grid-template-columns: 1fr; } }
-
     .btn {
-      border: none;
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.84rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.14s ease, opacity 0.2s ease;
-      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: filter 0.12s ease, transform 0.12s ease, background-color 0.12s ease;
     }
 
-    .btn:hover { transform: translateY(-1px); opacity: 0.96; }
-    .btn-block { width: 100%; margin-bottom: 6px; }
-    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; }
-    .btn-gold { background: linear-gradient(135deg, #b45309, var(--gold)); color: #fff; }
-    .btn-success { background: linear-gradient(135deg, #15803d, var(--success)); color: #fff; }
-    .btn-danger { background: linear-gradient(135deg, #b91c1c, var(--danger)); color: #fff; }
-    .btn-dark { background: #334155; color: #fff; }
-    .btn-sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 10px; }
+    .btn:active {
+      transform: scale(0.98);
+    }
 
-    /* ==================== كارت QR الشخصي الخاص بكل عضو ==================== */
-    .qr-pass-card {
-      background: linear-gradient(145deg, var(--soft), var(--card));
-      border: 2px solid var(--gold);
-      border-radius: 18px;
-      padding: 16px;
-      display: grid;
-      grid-template-columns: 175px 1fr;
-      gap: 16px;
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-2);
+    }
+
+    .btn-accent, .btn-gold {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover, .btn-gold:hover {
+      filter: brightness(0.93);
+    }
+
+    .btn-success {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .btn-success:hover {
+      filter: brightness(0.93);
+    }
+
+    .btn-danger {
+      background: var(--bad);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      filter: brightness(0.93);
+    }
+
+    .btn-dark {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-dark:hover {
+      border-color: var(--primary);
+      background: var(--soft-primary);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
       align-items: center;
-      margin-top: 12px;
-    }
-
-    @media (max-width: 640px) {
-      .qr-pass-card { grid-template-columns: 1fr; text-align: center; }
-    }
-
-    .qr-box-wrap {
-      background: #ffffff;
-      padding: 10px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto;
-    }
-
-    .qr-box-wrap canvas { width: 150px; height: 150px; display: block; }
-
-    .token-pill {
-      display: inline-block;
-      background: var(--gold-light);
-      color: var(--gold);
-      border: 1px solid rgba(217, 119, 6, 0.4);
+      gap: 4px;
       padding: 3px 10px;
-      border-radius: 99px;
-      font-weight: 800;
+      border-radius: 999px;
       font-size: 0.78rem;
-      margin-top: 6px;
-    }
-
-    /* ==================== حضور الخادم والغياب ==================== */
-    .lock-banner {
-      background: linear-gradient(135deg, rgba(185, 28, 28, 0.1), var(--soft));
-      border: 2px dashed var(--danger);
-      border-radius: 18px;
-      padding: 20px;
-      text-align: center;
-    }
-
-    .att-type-switcher {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 560px) { .att-type-switcher { grid-template-columns: 1fr; } }
-
-    .att-mode-btn {
-      padding: 12px;
-      border-radius: 14px;
-      border: 2px solid var(--border);
-      background: var(--soft);
-      color: var(--text);
       font-weight: 800;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      border: 1px solid transparent;
     }
 
-    .att-mode-btn.active-procession {
-      background: linear-gradient(135deg, #b45309, #d97706);
-      color: #fff;
-      border-color: #d97706;
+    .pill-ok {
+      background: var(--soft-ok);
+      color: var(--ok);
+      border-color: var(--ok);
     }
 
-    .att-mode-btn.active-church {
-      background: linear-gradient(135deg, #15803d, #16a34a);
-      color: #fff;
-      border-color: #16a34a;
+    .pill-warn {
+      background: var(--soft-warn);
+      color: var(--warn);
+      border-color: var(--warn);
     }
 
-    .scanner-stage {
-      background: #090e1a;
-      border: 2px solid var(--primary-light);
-      border-radius: 16px;
-      padding: 12px;
-      color: #e2e8f0;
-      margin-bottom: 12px;
-      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    .pill-danger, .pill-bad {
+      background: var(--soft-bad);
+      color: var(--bad);
+      border-color: var(--bad);
     }
 
-    .scanner-stage.flash-success {
-      border-color: var(--success);
-      box-shadow: 0 0 0 5px rgba(22, 163, 74, 0.35);
+    .pill-info {
+      background: var(--soft-primary);
+      color: var(--primary);
+      border-color: var(--primary);
     }
 
-    .scanner-stage video {
-      width: 100%;
-      max-height: 250px;
-      border-radius: 12px;
-      background: #000;
-      display: none;
-      margin-bottom: 8px;
-      object-fit: cover;
-    }
-
-    .scan-feed-item {
-      background: var(--soft);
-      border: 1px solid var(--border);
-      border-right: 4px solid var(--success);
-      border-radius: 12px;
-      padding: 8px 12px;
-      margin-bottom: 7px;
-      font-size: 0.84rem;
-    }
-
-    /* ==================== مراحل الـ ١٥٠ سؤال (سهل / وسط / صعب) ==================== */
-    .stage-switcher {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 680px) { .stage-switcher { grid-template-columns: repeat(2, 1fr); } }
-
-    .stage-pill-btn {
-      padding: 10px 8px;
-      border-radius: 14px;
-      border: 2px solid var(--border);
-      background: var(--soft);
-      color: var(--text);
-      font-weight: 800;
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .stage-pill-btn.active-all { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; border-color: #2563eb; }
-    .stage-pill-btn.active-easy { background: linear-gradient(135deg, #15803d, #16a34a); color: #fff; border-color: #16a34a; }
-    .stage-pill-btn.active-medium { background: linear-gradient(135deg, #b45309, #d97706); color: #fff; border-color: #d97706; }
-    .stage-pill-btn.active-hard { background: linear-gradient(135deg, #b91c1c, #dc2626); color: #fff; border-color: #dc2626; }
-
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      background: var(--soft);
-      border: 1px solid var(--border);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #16a34a, #2563eb, #d97706);
-      transition: width 0.25s ease;
-    }
-
-    .stats-grid, .awards-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 720px) { .stats-grid, .awards-grid { grid-template-columns: repeat(2, 1fr); } }
-
-    .stat-box, .award-box {
-      background: var(--soft);
-      padding: 10px;
-      border-radius: 14px;
-      text-align: center;
-      border: 1px solid var(--border);
-      font-size: 0.8rem;
-    }
-
-    .stat-box strong, .award-box strong {
-      display: block;
-      font-size: 1.05rem;
-      color: var(--gold);
-      margin-top: 3px;
-    }
-
-    .quiz-option {
-      display: block;
+    .option-btn {
       width: 100%;
       text-align: right;
       padding: 11px 14px;
-      margin: 7px 0;
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      background: var(--soft);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
       color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
+      margin-bottom: 8px;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
     }
 
-    .quiz-option:hover { border-color: var(--primary-light); }
-    .quiz-option.correct { background: #dcfce7; border-color: var(--success); color: #14532d; }
-    .quiz-option.wrong { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
-
-    /* ==================== القوائم والجداول والشرائح والقضايا ==================== */
-    .leader-item, .prayer-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 11px 12px;
-      border-radius: 14px;
-      background: var(--soft);
-      margin-bottom: 9px;
-      border: 1px solid var(--border);
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--soft-primary);
     }
 
-    .leader-rank {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .option-btn.correct {
+      background: var(--soft-ok);
+      border-color: var(--ok);
+      color: var(--ok);
       font-weight: 800;
-      margin-left: 10px;
-      flex-shrink: 0;
     }
 
-    .rank-1 { background: #eab308; color: #000; }
-    .rank-2 { background: #94a3b8; color: #000; }
-    .rank-3 { background: #b45309; color: #fff; }
+    .option-btn.wrong {
+      background: var(--soft-bad);
+      border-color: var(--bad);
+      color: var(--bad);
+      font-weight: 800;
+    }
 
-    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-    th, td { padding: 9px 6px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: middle; }
-    th { background: var(--soft); color: var(--primary-light); }
-    body:not(.dark) th { color: var(--primary); }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .stats-row {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-card span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .stat-card strong {
+      font-size: 1.25rem;
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      color: var(--text);
+    }
+
+    th {
+      background: var(--surface-2);
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    tbody tr:hover {
+      background: var(--soft-primary);
+    }
+
+    .case-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .case-art {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .puzzle-box {
+      background: var(--surface);
+      border: 1px dashed var(--primary);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      color: var(--text);
+    }
+
+    .solution-vault {
+      background: var(--soft-ok);
+      border: 1px solid var(--ok);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 0.88rem;
+    }
+
+    .private-qr-box {
+      background: var(--surface-2);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      max-width: 370px;
+      margin: 10px auto;
+      color: var(--text);
+    }
+
+    .qr-canvas-wrap {
+      background: #ffffff;
+      color: #0f172a;
+      display: inline-block;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin: 8px 0;
+    }
+
+    .slide-box {
+      background: linear-gradient(135deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
 
     .chat-box {
-      height: 240px;
-      overflow-y: auto;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      background: var(--soft);
-      margin-bottom: 10px;
-    }
-
-    .msg {
-      background: var(--card);
-      padding: 10px 12px;
-      border-radius: 12px;
-      margin-bottom: 8px;
-      border: 1px solid var(--border);
-      white-space: pre-line;
-    }
-
-    .msg-meta { font-size: 0.75rem; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
-
-    .slide-stage {
-      background: linear-gradient(145deg, var(--soft), var(--card));
-      border: 2px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 12px;
-    }
-
-    .slide-image-preview {
-      width: 100%;
       max-height: 290px;
-      object-fit: cover;
-      border-radius: 14px;
-      margin: 10px 0;
+      overflow-y: auto;
+      background: var(--surface-2);
       border: 1px solid var(--border);
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .gallery-item {
-      background: var(--soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 8px;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .gallery-item img {
-      width: 100%;
-      height: 115px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-bottom: 6px;
-    }
-
-    .case-picker-grid {
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      gap: 5px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 680px) { .case-picker-grid { grid-template-columns: repeat(5, 1fr); } }
-
-    .case-num-btn {
-      padding: 6px 4px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--soft);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-
-    .case-num-btn.active {
-      background: var(--primary-light);
-      color: #fff;
-      border-color: var(--primary-light);
-    }
-
-    .case-scene-banner {
-      display: grid;
-      grid-template-columns: 260px 1fr;
-      gap: 14px;
-      align-items: center;
-      background: var(--soft);
-      border: 1px solid var(--border);
-      border-right: 4px solid var(--gold);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 720px) { .case-scene-banner { grid-template-columns: 1fr; } }
-    .case-scene-photo { width: 100%; height: 165px; object-fit: cover; border-radius: 12px; }
-
-    .suspects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 10px;
-      margin: 10px 0 14px;
-    }
-
-    .suspect-card {
-      background: var(--soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 9px;
-      text-align: center;
-    }
-
-    .suspect-card img {
-      width: 100%;
-      height: 145px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-bottom: 6px;
-    }
-
-    .game-puzzle-box {
-      background: var(--soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
+      border-radius: 12px;
+      padding: 10px;
       margin-bottom: 10px;
     }
 
-    .vault-box {
-      background: var(--soft);
-      border: 2px dashed var(--gold);
-      border-radius: 14px;
-      padding: 14px;
-      margin-top: 12px;
+    .chat-msg {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      color: var(--text);
     }
 
     .toast-msg {
@@ -660,1858 +570,651 @@
       bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      background: #0f172a;
-      color: #fff;
-      border: 2px solid var(--gold);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--primary);
       padding: 10px 18px;
-      border-radius: 99px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      z-index: 999;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 15, 29, 0.7);
       display: none;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 130;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 440px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: var(--shadow);
     }
   </style>
 </head>
 <body>
-
-<div id="toastNotice" class="toast-msg"></div>
-
-<!-- شريط حالة الأونلاين والأوفلاين والمزامنة -->
-<div class="sync-bar">
-  <span id="syncStatus">🔄 جاري تهيئة وضع الأونلاين والأوفلاين...</span>
-  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-    <span id="offlineQueueBadge" class="badge badge-warn" style="display:none;">📥 معلّق للمزامنة: 0</span>
-    <span id="lastSyncTime" style="color:#94a3b8;"></span>
-    <button class="btn btn-primary btn-sm" onclick="manualSyncNow(true)">🔁 مزامنة الآن</button>
-    <button class="btn btn-dark btn-sm" onclick="toggleDarkMode()">🌓 وضع ليلي/نهاري</button>
-    <span id="todayDateBadge" class="badge badge-ok"></span>
-  </div>
-</div>
-
-<!-- ترويسة الكنيسة -->
-<header>
-  <h1>✝️ الكنيسة الرسولية الأولى بالعزية</h1>
-  <p>رمز القعدة • QR خاص لكل عضو • حضور الخادم • ١٥٠ سؤال يومي (سهل +10 • وسط +15 • صعب +25) • ٢٠+ قضية • أوفلاين وأونلاين</p>
-</header>
-
-<div class="container">
-  <div id="churchAnnouncementBar" class="announcement-bar"></div>
-
-  <!-- شريط رمز القعدة الحالي للقراءة والنسخ والتحقق -->
-  <div class="gathering-code-banner">
-    <div>
-      <strong style="color:var(--primary-light); font-size:0.9rem;">🪑 رمز القعدة الحالي:</strong>
-      <span class="gathering-code-chip" id="topGatheringCodeValue">QA-101</span>
-      <span style="font-size:0.82rem; color:var(--muted); margin-right:8px;" id="topGatheringLabelValue">قعدة الخدمة والموكب اليومية</span>
+  <!-- شريط الشبكة والمزامنة السريعة والثيم -->
+  <div class="net-bar">
+    <div class="net-status-wrap">
+      <span id="netDot" class="net-dot"></span>
+      <span id="netStatusText">جاهز (أوفلاين / أونلاين)</span>
+      <span id="queueBadge" class="pill pill-info">قائمة الانتظار: 0</span>
+      <span id="activeMemberBadge" class="pill pill-ok">زائر</span>
     </div>
-    <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-      <button class="btn btn-gold btn-sm" onclick="copyGatheringCode()">📋 نسخ رمز القعدة</button>
-      <input type="text" id="memberVerifyGatheringInput" placeholder="تحقق من رمز القعدة..." style="width:155px; padding:6px 10px; font-size:0.8rem;" onkeydown="if(event.key==='Enter') verifyGatheringCodeByUser()" />
-      <button class="btn btn-primary btn-sm" onclick="verifyGatheringCodeByUser()">✔️ تحقق</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <button id="syncNowBtn" type="button" class="btn btn-primary btn-sm">🔁 مزامنة الآن</button>
+      <button id="themeToggleBtn" type="button" class="btn btn-dark btn-sm">🌗 وضع ليلي/نهاري</button>
     </div>
   </div>
-  <div id="gatheringVerifyFeedback" style="font-size:0.83rem; font-weight:700; margin-top:-6px; margin-bottom:10px;"></div>
 
-  <div class="verse-banner">
-    <strong>✨ آية اليوم وقراءة الكتاب المقدس</strong>
-    <span id="dailyVerseText">«لِأَنَّهُ حَيْثُمَا اجْتَمَعَ اثْنَانِ أَوْ ثَلَاثَةٌ بِاسْمِي، فَهُنَاكَ أَكُونُ فِي وَسَطِهِمْ» (متى 18: 20) — قراءة اليوم: مزمور 23 وإنجيل يوحنا 15</span>
-  </div>
+  <div class="app-shell">
+    <!-- رأس المنصة -->
+    <header class="hero">
+      <h1>✝️ الكنيسة الرسولية الأولى بالعزية</h1>
+      <p>منصة خدمة متكاملة تعمل فورياً أوفلاين وأونلاين • QR خاص بكل عضو • حضور الخادم • ١٥٠ سؤال يومي • المسابقة • كأس العالم • القضايا المصوّرة • متابعة الخادم</p>
+    </header>
 
-  <!-- قائمة الأقسام العشرة -->
-  <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('quiz150', this)">💯 ١٥٠ سؤال</button>
-    <button class="tab-btn" onclick="switchTab('register', this)">👤 عضويتي و QR</button>
-    <button class="tab-btn" onclick="switchTab('qrAttendance', this)">📷 حضور الخادم</button>
-    <button class="tab-btn" onclick="switchTab('quiz', this)">🎯 المسابقة</button>
-    <button class="tab-btn" onclick="switchTab('worldcup', this)">🌍 كأس العالم</button>
-    <button class="tab-btn" onclick="switchTab('cases20', this)">🕵️ القضايا (٢٠+)</button>
-    <button class="tab-btn" onclick="switchTab('slides', this)">🖼️ شرائح وصور</button>
-    <button class="tab-btn" onclick="switchTab('assistant', this)">🤖 مساعد ذكي</button>
-    <button class="tab-btn" onclick="switchTab('leaderboard', this)">🏆 المتصدرين</button>
-    <button class="tab-btn" onclick="switchTab('chat', this)">💬 تواصل وصلاة</button>
-  </div>
+    <!-- إعلان الخدمة والآية اليومية -->
+    <div id="announcementBanner" class="banner">📢 مرحباً بكم في الكنيسة الرسولية الأولى بالعزية — كل إجاباتك ومحاولاتك وحضورك محفوظة فوراً على جهازك وتتم مزامنتها تلقائياً عند توفر الإنترنت.</div>
 
-  <!-- زر الوصول السريع للوحة الخادم أعلى المحتوى -->
-  <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
-    <button class="btn btn-dark btn-sm" onclick="switchTab('admin', null)">🛡️ لوحة تحكم الخادم</button>
-  </div>
-
-  <!-- 1. قسم ١٥٠ سؤال يومي بثلاث مراحل (سهل +10 / وسط +15 / صعب +25) -->
-  <div id="quiz150" class="section active">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-        <h2 style="margin:0; border:none; padding:0;">💯 تحدي ١٥٠ سؤال يومي مختلف (سهل +10 • وسط +15 • صعب +25)</h2>
-        <span class="badge badge-info">🛡️ 150 سؤال فريد لليوم (منع التكرار 90 يوماً)</span>
-      </div>
-
-      <label style="margin-bottom:6px;">اختر المرحلة أو استعرض جميع الـ ١٥٠ سؤال:</label>
-      <div class="stage-switcher">
-        <button type="button" id="stageBtnAll" class="stage-pill-btn active-all" onclick="setQ150StageFilter('all')">
-          📚 كل المراحل (150)
-        </button>
-        <button type="button" id="stageBtnEasy" class="stage-pill-btn" onclick="setQ150StageFilter('سهل')">
-          🟢 سهل (+10 نقاط)
-        </button>
-        <button type="button" id="stageBtnMedium" class="stage-pill-btn" onclick="setQ150StageFilter('وسط')">
-          🟡 وسط (+15 نقطة)
-        </button>
-        <button type="button" id="stageBtnHard" class="stage-pill-btn" onclick="setQ150StageFilter('صعب')">
-          🔴 صعب (+25 نقطة)
-        </button>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-box">السؤال الحالي<strong id="q150CounterStat">1 / 150</strong></div>
-        <div class="stat-box">إنجاز اليوم<strong id="q150SolvedTotalStat">0 / 150</strong></div>
-        <div class="stat-box">نقاطك من الـ 150<strong id="q150PointsStat">0</strong></div>
-        <div class="stat-box">مؤقت السرعة (+5)<strong id="q150TimerStat">20 ث</strong></div>
-      </div>
-
-      <div class="progress-track">
-        <div class="progress-fill" id="q150ProgressFill"></div>
-      </div>
-
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+    <div class="card" style="padding:12px 16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div>
-          <span class="badge badge-ok" id="q150StageTag">🟢 سهل (+10 نقاط)</span>
-          <span class="badge badge-gold" id="q150CategoryTag">الكتاب المقدس</span>
+          <strong style="color:var(--primary);">✨ آية اليوم وقراءة الكتاب المقدس:</strong>
+          <span id="dailyVerseText">«لأَنَّهُ حَيْثُمَا اجْتَمَعَ اثْنَانِ أَوْ ثَلاَثَةٌ بِاسْمِي، فَهُنَاكَ أَكُونُ فِي وَسَطِهِمْ» (متى 18: 20) — قراءة اليوم: مزمور 23 وإنجيل يوحنا 15</span>
         </div>
-        <span style="font-size:0.78rem; color:var(--muted);" id="q150StageCountsLabel">سهل: 0/50 • وسط: 0/50 • صعب: 0/50</span>
-      </div>
-
-      <h3 id="q150QuestionPrompt" style="margin:8px 0 12px; font-size:1.05rem; line-height:1.65;"></h3>
-      <div id="q150OptionsContainer"></div>
-      <div id="q150FeedbackBanner" style="margin-top:8px; font-weight:700; min-height:24px;"></div>
-
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-        <button class="btn btn-dark btn-sm" onclick="prevQ150()">⬅️ السابق</button>
-        <button class="btn btn-primary btn-sm" onclick="nextQ150()">التالي ➡️</button>
-        <button class="btn btn-gold btn-sm" onclick="useQ150Hint()">💡 تلميح (-2 نقطة)</button>
-        <button class="btn btn-success btn-sm" onclick="replaceCurrentQ150()">🔄 تبديل بسؤال جديد غير مكرر</button>
-        <button class="btn btn-danger btn-sm" onclick="jumpToNextUnsolvedQ150()">⚡ أول سؤال لم يُحل</button>
+        <button id="cycleVerseBtn" type="button" class="btn btn-dark btn-sm">🔄 آية أخرى</button>
       </div>
     </div>
 
-    <div class="card" id="q150MistakesCard" style="display:none;">
-      <h2>📝 مراجعة الأخطاء في الـ ١٥٠ سؤال</h2>
-      <div id="q150MistakesList"></div>
-    </div>
-  </div>
+    <!-- شريط التنقل الرئيسي -->
+    <nav class="nav-tabs" aria-label="أقسام المنصة">
+      <button type="button" class="nav-btn active" data-tab="daily">💯 أسئلة اليوم (150)</button>
+      <button type="button" class="nav-btn" data-tab="quiz">🎯 المسابقة</button>
+      <button type="button" class="nav-btn" data-tab="worldcup">🏆 كأس العالم</button>
+      <button type="button" class="nav-btn" data-tab="cases">🕵️ القضايا (21)</button>
+      <button type="button" class="nav-btn" data-tab="profile">🪪 عضويتي و QR</button>
+      <button type="button" class="nav-btn" data-tab="attendance">📷 حضور الخادم</button>
+      <button type="button" class="nav-btn" data-tab="audit">📋 متابعة الخادم</button>
+      <button type="button" class="nav-btn" data-tab="leaderboard">🥇 المتصدرين</button>
+      <button type="button" class="nav-btn" data-tab="slides">🖼️ شرائح وصور</button>
+      <button type="button" class="nav-btn" data-tab="assistant">🤖 مساعد ذكي</button>
+      <button type="button" class="nav-btn" data-tab="chat">💬 دردشة وصلوات</button>
+      <button type="button" class="nav-btn" data-tab="admin">🛡️ لوحة الخادم</button>
+    </nav>
 
-  <!-- 2. العضوية وكارت QR الخاص بالمخدوم وحده + عرض رمز القعدة -->
-  <div id="register" class="section">
-    <div class="card">
-      <h2>👤 تسجيل دخول أو إنشاء حساب (كارت QR خاص بك وحدك)</h2>
-      <p style="font-size:0.83rem; color:var(--muted); margin-top:0;">
-        كل عضو يرى كارت QR الخاص بحسابه فقط ولا يمكنه رؤية أكواد الآخرين أو تسجيل حضور ذاتي؛ الخادم فقط هو من يسجل الحضور والغياب، ويمكنك الاطلاع على رمز القعدة الحالي للقاء/الموكب.
-      </p>
-      <div class="grid-2">
-        <div class="form-group">
-          <label>الاسم الكامل</label>
-          <input type="text" id="regName" placeholder="مثال: مينا جرجس أو مريم سامي" />
-        </div>
-        <div class="form-group">
-          <label>رقم الهاتف (واتساب)</label>
-          <input type="tel" id="regPhone" placeholder="012xxxxxxxx" />
-        </div>
-      </div>
-      <div class="form-group">
-        <label>المرحلة / الخدمة</label>
-        <select id="regGroup">
-          <option value="إعدادي">إعدادي</option>
-          <option value="ثانوي">ثانوي</option>
-          <option value="شباب وجامعة">شباب وجامعة</option>
-          <option value="خدام">خدام</option>
-          <option value="عام">اجتماع عام</option>
-        </select>
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-primary" style="flex:1;" onclick="registerOrLoginMember()">✅ دخول / حفظ حسابي</button>
-        <button class="btn btn-dark" id="btnLogoutMember" style="display:none;" onclick="logoutCurrentMember()">🚪 تسجيل خروج</button>
-      </div>
-      <div id="currentUserBox" style="margin-top:10px; display:none; background:#dcfce7; padding:12px; border-radius:12px; font-weight:700; color:#14532d;"></div>
-    </div>
-
-    <div class="card" id="memberPrivateQrCard" style="display:none;">
-      <h2>🪪 كارت QR الخاص بك وحدك ورمز القعدة</h2>
-      <p style="font-size:0.82rem; color:var(--muted); margin-top:0;">
-        أظهر هذا الكارت للخادم ليقوم بتصويره وتسجيل حضور الموكب (+10 نقاط) أو حضور الكنيسة (+25 نقطة) المرتبط برمز القعدة الحالي.
-      </p>
-
-      <div class="qr-pass-card">
-        <div class="qr-box-wrap">
-          <canvas id="myPrivateQrCanvas" width="160" height="160"></canvas>
-          <span class="token-pill" id="myPrivateQrCodeBadge">CODE: ---</span>
-        </div>
-        <div>
-          <h3 style="margin:0 0 4px; font-size:1.1rem;" id="myPrivateQrName">-</h3>
-          <div style="font-size:0.85rem; color:var(--muted);" id="myPrivateQrMeta">-</div>
-          <div style="margin-top:6px;">
-            <span class="badge badge-info" id="memberCardGatheringBadge">🪑 رمز القعدة: QA-101</span>
-          </div>
-          <div style="margin-top:8px;" id="myPrivateBadgesArea"></div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-            <button class="btn btn-gold btn-sm" onclick="downloadMyPrivateQrPng()">📥 تحميل كارت QR الخاص بي</button>
-            <button class="btn btn-dark btn-sm" onclick="copyGatheringCode()">📋 نسخ رمز القعدة</button>
-          </div>
-        </div>
-      </div>
-
-      <h3 style="margin:14px 0 8px; font-size:0.98rem; color:var(--gold);">📅 سجل حضورك المسجل بواسطة الخادم:</h3>
-      <div id="myPrivateAttHistory" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
-    </div>
-  </div>
-
-  <!-- 3. قسم الحضور والغياب (للخادم فقط: رمز القعدة + كاميرا QR + يدوى: موكب +10 / كنيسة +25 / غياب) -->
-  <div id="qrAttendance" class="section">
-    <div id="servantOnlyLockBox" class="card" style="display:none;">
-      <div class="lock-banner">
-        <h2 style="border:none; color:var(--danger); margin-bottom:6px;">🔒 الحضور والغياب مخصص للخادم فقط</h2>
-        <p style="margin:0 0 12px; font-size:0.9rem; line-height:1.7;">
-          المخدوم لا يمكنه تسجيل الحضور أو الغياب لنفسه أو لغيره.<br/>
-          إذا كنت <strong>خادماً</strong>، أدخل كلمة سر الخادم بالأسفل أو سجل الدخول بحسابك في مرحلة «خدام».
-        </p>
-        <div style="max-width:340px; margin:0 auto;">
-          <input type="password" id="quickServantPassInput" placeholder="كلمة سر الخادم (الافتراضية: 1234)" onkeydown="if(event.key==='Enter') unlockServantFromAttendance()" />
-          <button class="btn btn-primary btn-block" style="margin-top:8px;" onclick="unlockServantFromAttendance()">🔓 دخول الخادم لتسجيل الحضور</button>
-          <div id="quickServantPassErr" style="color:var(--danger); font-weight:700; margin-top:6px;"></div>
-        </div>
-      </div>
-    </div>
-
-    <div id="servantOnlyWorkspace" style="display:none;">
-      <!-- إدارة وتوليد وتعديل رمز القعدة للخادم -->
+    <!-- 1. قسم 150 سؤال يومي -->
+    <section id="tab-daily" class="section active">
       <div class="card">
-        <h2>🪑 إدارة رمز القعدة للقاء / الموكب (للخادم)</h2>
-        <div class="grid-2">
-          <div class="form-group">
-            <label>رمز القعدة الحالي (مثال: QA-101):</label>
-            <input type="text" id="servantGatheringCodeInput" placeholder="أدخل رمز القعدة..." />
+        <h2>💯 بنك الـ 150 سؤال اليومي (سهل +10 • وسط +15 • صعب +25)</h2>
+        <div class="stats-row">
+          <div class="stat-card"><span>نقاطي الحالية</span><strong id="dailyUserPoints">0</strong></div>
+          <div class="stat-card"><span>محلول اليوم</span><strong id="dailySolvedCount">0 / 150</strong></div>
+          <div class="stat-card"><span>سلسلة الإجابات الصحيحة</span><strong id="dailyStreakCount">0</strong></div>
+          <div class="stat-card"><span>إجابات خاطئة للمراجعة</span><strong id="dailyWrongCount">0</strong></div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="dailyStageFilter">تصفية حسب المرحلة</label>
+            <select id="dailyStageFilter">
+              <option value="all">كل المراحل (150 سؤال)</option>
+              <option value="easy">سهل (+10 نقاط)</option>
+              <option value="medium">وسط (+15 نقطة)</option>
+              <option value="hard">صعب (+25 نقطة)</option>
+            </select>
           </div>
-          <div class="form-group">
-            <label>عنوان / وصف القعدة:</label>
-            <input type="text" id="servantGatheringLabelInput" placeholder="مثال: قعدة الموكب والخدمة المسائية" />
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="dailySearchInput">بحث في الأسئلة</label>
+            <input id="dailySearchInput" type="text" placeholder="ابحث بكلمة أو سفر أو موضوع..." />
           </div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-primary btn-sm" onclick="saveGatheringCodeFromServant()">💾 حفظ رمز القعدة</button>
-          <button class="btn btn-gold btn-sm" onclick="generateNewGatheringCode()">🎲 توليد رمز قعدة جديد</button>
-          <button class="btn btn-dark btn-sm" onclick="copyGatheringCode()">📋 نسخ الرمز</button>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <button id="dailyPrevBtn" type="button" class="btn btn-dark btn-sm">⬅️ السؤال السابق</button>
+          <button id="dailyNextBtn" type="button" class="btn btn-dark btn-sm">السؤال التالي ➡️</button>
+          <button id="dailySkipBtn" type="button" class="btn btn-accent btn-sm">⏭️ تخطي / تبديل سؤال</button>
+          <button id="dailyClaimBonusBtn" type="button" class="btn btn-success btn-sm">🎁 مكافأة إتمام اليوم (+75)</button>
+          <button id="dailyToggleReviewBtn" type="button" class="btn btn-primary btn-sm">📌 مراجعة الأخطاء</button>
         </div>
+
+        <div id="dailyQuestionHost"></div>
+        <div id="dailyWrongReviewHost" style="margin-top:12px;"></div>
       </div>
+    </section>
 
+    <!-- 2. قسم المسابقة المستقلة -->
+    <section id="tab-quiz" class="section">
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <h2 style="margin:0; border:none; padding:0;">📸 الخادم يصور QR — حضور الموكب (+10) والكنيسة (+25)</h2>
-          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-            <label style="margin:0; font-size:0.8rem;">التاريخ:</label>
-            <input type="date" id="servantAttDateInput" style="width:auto; padding:6px 10px;" onchange="renderAll()" />
+        <h2>🎯 المسابقة التفاعلية المؤقتة</h2>
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="quizCategorySelect">المجال</label>
+            <select id="quizCategorySelect">
+              <option value="all">متنوع (عهد قديم وجديد ورسائل)</option>
+              <option value="ot">العهد القديم</option>
+              <option value="nt">الأناجيل وأعمال الرسل</option>
+              <option value="epistles">الرسائل والروحيات</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="quizDifficultySelect">المستوى</label>
+            <select id="quizDifficultySelect">
+              <option value="easy">سهل (+10)</option>
+              <option value="medium">متوسط (+15)</option>
+              <option value="hard">صعب (+25)</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="quizDurationSelect">مدة الجولة</label>
+            <select id="quizDurationSelect">
+              <option value="60">60 ثانية</option>
+              <option value="90">90 ثانية</option>
+              <option value="120">120 ثانية</option>
+            </select>
           </div>
         </div>
 
-        <label>1) اختر نوع الحضور قبل تصوير الكارت أو التسجيل:</label>
-        <div class="att-type-switcher">
-          <button type="button" id="btnModeProcession" class="att-mode-btn active-procession" onclick="setServantScanMode('procession')">
-            🚶 حضور الموكب (+10 نقاط)
-          </button>
-          <button type="button" id="btnModeChurch" class="att-mode-btn" onclick="setServantScanMode('church')">
-            ⛪ حضور الكنيسة (+25 نقطة)
-          </button>
-        </div>
-
-        <div class="scanner-stage" id="servantScannerStage">
-          <video id="servantQrVideo" playsinline muted></video>
-          <div id="servantScannerStatus" style="font-size:0.85rem; margin-bottom:10px;">
-            الوضع النشط حالياً: <strong id="activeScanModeLabel" style="color:#fbbf24;">حضور الموكب (+10 نقاط)</strong>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="startQuizBtn" type="button" class="btn btn-primary">▶️ بدء المسابقة</button>
+            <button id="stopQuizBtn" type="button" class="btn btn-danger btn-sm">⏹️ إنهاء الجولة</button>
           </div>
-          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-            <button class="btn btn-success btn-sm" id="btnStartServantCam" onclick="startServantCamera()">📷 تشغيل الكاميرا لتصوير QR</button>
-            <button class="btn btn-gold btn-sm" onclick="switchServantCameraFacing()">🔄 تبديل الكاميرا</button>
-            <button class="btn btn-dark btn-sm" id="btnStopServantCam" onclick="stopServantCamera()" style="display:none;">⏹️ إيقاف الكاميرا</button>
-            <label class="btn btn-primary btn-sm" style="margin:0; cursor:pointer;">
-              🖼️ رفع صورة QR
-              <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="scanQrFromUploadedImage(event)" />
-            </label>
+          <div>
+            <span id="quizTimerBadge" class="pill pill-info">⏱️ الوقت: 0 ث</span>
+            <span id="quizScoreBadge" class="pill pill-ok">نقاط الجولة: 0</span>
           </div>
         </div>
 
-        <div class="form-group" style="margin-bottom:6px;">
-          <label>إدخال / لصق كود QR يدوياً:</label>
-          <div style="display:flex; gap:8px;">
-            <input type="text" id="servantQrCodeInput" placeholder="مثال: CHR-1001 أو نص QR..." onkeydown="if(event.key==='Enter') handleServantCodeSubmit()" />
-            <button class="btn btn-success btn-sm" onclick="handleServantCodeSubmit()">✅ تسجيل بالوضع المختار</button>
-          </div>
-        </div>
-        <div id="servantLastScanBanner" style="font-weight:700; min-height:24px; margin-top:6px;"></div>
-      </div>
+        <div id="quizArenaHost"></div>
 
-      <div class="card">
-        <h2>📋 سجل آخر عمليات المسح للخادم</h2>
-        <div id="recentScansFeedList"></div>
-      </div>
-
-      <div class="card">
-        <h2>✍️ كشف الحضور والغياب اليدوى (للخادم فقط)</h2>
-        <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
-          <div class="stat-box">إجمالي الأعضاء<strong id="manualStatTotal">0</strong></div>
-          <div class="stat-box">حضور الموكب (+10)<strong id="manualStatProcession">0</strong></div>
-          <div class="stat-box">حضور الكنيسة (+25)<strong id="manualStatChurch">0</strong></div>
-        </div>
-
-        <div class="grid-2" style="margin-bottom:12px;">
-          <input type="text" id="manualSearchInput" placeholder="🔍 ابحث بالاسم أو الهاتف..." oninput="renderServantRoster()" />
-          <select id="manualGroupFilter" onchange="renderServantRoster()">
-            <option value="الكل">كل المراحل</option>
-            <option value="إعدادي">إعدادي</option>
-            <option value="ثانوي">ثانوي</option>
-            <option value="شباب وجامعة">شباب وجامعة</option>
-            <option value="خدام">خدام</option>
-            <option value="عام">اجتماع عام</option>
-          </select>
-        </div>
-
-        <div style="overflow-x:auto;">
+        <h3 style="margin-top:16px;">سجل محاولات المسابقة</h3>
+        <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>الاسم</th>
-                <th>المرحلة</th>
+                <th>العضو</th>
+                <th>المجال / المستوى</th>
+                <th>النتيجة</th>
                 <th>النقاط</th>
-                <th>حالة اليوم</th>
-                <th>تسجيل الخادم (موكب +10 / كنيسة +25 / غياب)</th>
+                <th>الوقت</th>
               </tr>
             </thead>
-            <tbody id="servantRosterTableBody"></tbody>
+            <tbody id="quizHistoryBody"></tbody>
           </table>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- 4. المسابقة المستقلة مع تحكم الخادم (مؤقت / استبعاد / جدول صح وخطأ) -->
-  <div id="quiz" class="section">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-        <h2 style="margin:0; border:none; padding:0;">🎯 المسابقة اليومية (تحكم الخادم + جدول المحاولات)</h2>
-        <span class="badge badge-gold" id="indQuizTimerBadge">⏱️ الوقت المتبقي: مفتوح</span>
-      </div>
-
-      <div id="indQuizBlockedNotice" style="display:none; background:#fee2e2; color:#7f1d1d; padding:12px; border-radius:12px; font-weight:700; margin-bottom:10px;"></div>
-
-      <div class="grid-2" style="margin-bottom:12px;">
-        <div class="form-group" style="margin:0;">
-          <label>تحديد مدة المسابقة (دقائق — 0 لإلغاء المؤقت):</label>
-          <div style="display:flex; gap:8px;">
-            <input type="number" id="indQuizMinutesInput" min="0" max="180" value="0" />
-            <button class="btn btn-primary btn-sm" onclick="setIndQuizTimerByServant()">⏱️ ضبط المدة</button>
-          </div>
-        </div>
-        <div class="form-group" style="margin:0;">
-          <label>حوش / استبعاد أو إعادة عضو مؤقتاً:</label>
-          <div style="display:flex; gap:8px;">
-            <select id="indQuizTargetMemberSelect"></select>
-            <button class="btn btn-danger btn-sm" onclick="toggleExcludeMemberFromQuiz()">🚫 حوش / إعادة</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="indQuizQuestionPrompt" style="font-weight:800; font-size:1.02rem; margin-bottom:8px;"></div>
-      <div id="indQuizOptionsBox"></div>
-      <div id="indQuizFeedback" style="font-weight:700; margin-top:8px;"></div>
-      <button class="btn btn-dark btn-sm" style="margin-top:10px;" onclick="nextIndQuizQuestion()">السؤال التالي ➡️</button>
-    </div>
-
-    <div class="card">
-      <h2>📊 جدول متابعة حل الأعضاء (صح / غلط)</h2>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>العضو</th>
-              <th>المرحلة</th>
-              <th>الحالة</th>
-              <th>أسئلة محلولة</th>
-              <th>صح</th>
-              <th>غلط</th>
-              <th>آخر نتيجة</th>
-            </tr>
-          </thead>
-          <tbody id="indQuizAttemptsTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- 5. كأس العالم الروحية -->
-  <div id="worldcup" class="section">
-    <div class="card">
-      <h2>🌍 بطولة كأس العالم الروحية للكنيسة</h2>
-      <p style="color:var(--muted); font-size:0.84rem; margin-top:0;">
-        تُحسب نقاط المنتخبات من نقاط الأعضاء + الأسئلة + الحضور (+25 عن كل يوم حضور إضافي).
-      </p>
-      <div class="awards-grid" style="grid-template-columns: repeat(3, 1fr);">
-        <div class="award-box"><span>⚽ الهداف</span><strong id="wcTopScorer">-</strong></div>
-        <div class="award-box"><span>🛡️ الأكثر التزاماً بالحضور</span><strong id="wcTopAttended">-</strong></div>
-        <div class="award-box"><span>🏆 المنتخب المتصدر</span><strong id="wcTopTeam">-</strong></div>
-      </div>
-      <div id="worldCupStandingsList"></div>
-    </div>
-
-    <div class="card">
-      <h2>⚽ أسئلة كأس العالم (+50 سؤالاً) وركلات الترجيح والمواجهات</h2>
-      <div class="grid-2">
-        <div class="game-puzzle-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <strong>سؤال كأس العالم #<span id="wcQNum">1</span> من 50</strong>
-            <span class="badge badge-gold">+15 نقطة</span>
-          </div>
-          <div id="wcQText" style="font-weight:700; margin-bottom:8px;"></div>
-          <div id="wcQOpts"></div>
-          <div id="wcQFeedback" style="font-weight:700; margin-top:6px;"></div>
-          <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="nextWorldCupQuestion()">سؤال كأس عالم آخر ➡️</button>
-        </div>
-
-        <div class="game-puzzle-box">
-          <strong>🥅 تحدي ركلات الترجيح اليومي (+20 نقطة)</strong>
-          <p style="font-size:0.84rem; color:var(--muted); margin:6px 0 10px;">اختر زاوية التسديد للتغلب على الحارس:</p>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-gold btn-sm" onclick="shootPenalty('يسار')">⬅️ تسديد يسار</button>
-            <button class="btn btn-gold btn-sm" onclick="shootPenalty('وسط')">🎯 تسديد وسط</button>
-            <button class="btn btn-gold btn-sm" onclick="shootPenalty('يمين')">➡️ تسديد يمين</button>
-          </div>
-          <div id="penaltyResultText" style="font-weight:700; margin-top:8px;"></div>
-
-          <h3 style="margin:14px 0 6px; font-size:0.95rem; color:var(--gold);">📅 جدول مواجهات المنتخبات:</h3>
-          <div id="wcMatchesList" style="font-size:0.84rem; line-height:1.8;"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 6. القضايا (٢٠+ قضية مصوّرة بما فيها «ليلة انقطاع السيرفر» المستمرة بـ ٣ ألعاب) -->
-  <div id="cases20" class="section">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-        <h2 style="margin:0; border:none; padding:0;" id="caseHeadingTitle">القضية #1</h2>
-        <span class="badge badge-gold" id="casePositionBadge">قضية 1 من 21</span>
-      </div>
-
-      <div class="case-picker-grid" id="twentyCasesGrid"></div>
-
-      <div class="case-scene-banner">
-        <img id="caseSceneImage" class="case-scene-photo" alt="صورة موقع القضية" />
-        <div>
-          <div style="font-weight:800; color:var(--gold); margin-bottom:6px;" id="casePlaceLabel"></div>
-          <div id="caseStoryBody" style="line-height:1.75; font-size:0.9rem;"></div>
-        </div>
-      </div>
-
-      <h3 style="margin:8px 0; font-size:1rem; color:var(--gold);">🖼️ الشخصيات والمشتبه بهم في القضية:</h3>
-      <div class="suspects-grid" id="caseSuspectsCards"></div>
-
-      <div id="serverNightGamesBox"></div>
-
-      <div class="grid-2" style="margin-top:10px;">
-        <div class="form-group">
-          <label>اختر المشتبه به المسؤول:</label>
-          <select id="caseSuspectSelect"></select>
-        </div>
-        <div class="form-group">
-          <label>ملاحظتك أو دليلك (يُحفظ محلياً):</label>
-          <input type="text" id="caseNoteInput" placeholder="اكتب ملاحظتك في القضية..." oninput="saveCaseNote()" />
-        </div>
-      </div>
-
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-dark btn-sm" onclick="prevCase()">⬅️ القضية السابقة</button>
-        <button class="btn btn-primary btn-sm" onclick="nextCase()">القضية التالية ➡️</button>
-        <button class="btn btn-success btn-sm" onclick="submitCaseVote()">⚖️ تسجيل الاتهام (+15 نقطة)</button>
-        <button class="btn btn-gold btn-sm" onclick="toggleCaseSolutionVault()">🔓 إظهار / إخفاء الحل والإجابات</button>
-      </div>
-      <div id="caseVoteFeedback" style="margin-top:8px; font-weight:700;"></div>
-
-      <div class="vault-box" id="caseSolutionVault" style="display:none;">
-        <strong style="color:var(--gold);">🔑 الحل الكامل والإجابات:</strong>
-        <div id="caseSolutionContent" style="margin-top:6px; line-height:1.8;"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 7. شرائح وصور -->
-  <div id="slides" class="section">
-    <div class="card">
-      <h2>🖼️ عارض الشرائح ومعرض الصور</h2>
-      <div class="slide-stage">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-          <span class="badge badge-gold" id="slideIndexBadge">شريحة 1 / 3</span>
-          <span class="badge badge-info" id="slideVerseBadge">متى 18: 20</span>
-        </div>
-        <h3 id="slideTitleText" style="margin:8px 0 6px;"></h3>
-        <p id="slideBodyText" style="margin:0 0 8px; line-height:1.7;"></p>
-        <img id="slideImgElement" class="slide-image-preview" alt="صورة الشريحة" />
-      </div>
-
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-dark btn-sm" onclick="prevSlide()">⬅️ السابقة</button>
-        <button class="btn btn-primary btn-sm" onclick="nextSlide()">التالية ➡️</button>
-        <button class="btn btn-gold btn-sm" id="btnAutoSlides" onclick="toggleAutoSlides()">▶️ تشغيل تلقائي</button>
-      </div>
-
-      <h3 style="margin:14px 0 6px; font-size:0.98rem; color:var(--gold);">➕ إضافة شريحة جديدة:</h3>
-      <div class="grid-2">
-        <input type="text" id="newSlideTitleInput" placeholder="عنوان الشريحة..." />
-        <input type="text" id="newSlideVerseInput" placeholder="شاهد أو آية..." />
-      </div>
-      <div class="form-group" style="margin-top:8px;">
-        <input type="text" id="newSlideBodyInput" placeholder="نص الشريحة أو شرح الصورة..." />
-      </div>
-      <button class="btn btn-success btn-sm" onclick="addNewSlide()">➕ إضافة للمعرض</button>
-
-      <div class="gallery-grid" id="slidesGalleryGrid"></div>
-    </div>
-  </div>
-
-  <!-- 8. مساعد ذكي -->
-  <div id="assistant" class="section">
-    <div class="card">
-      <h2>🤖 مساعد الكنيسة الذكي (يعمل أوفلاين وأونلاين)</h2>
-      <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">
-        اسأل عن رمز القعدة، أو آية أو تفسير، أو أسئلة الـ ١٥٠ سؤال، أو قضية «ليلة انقطاع السيرفر».
-      </p>
-      <div class="chat-box" id="assistantChatBox"></div>
-      <div style="display:flex; gap:8px;">
-        <input type="text" id="assistantPromptInput" placeholder="اكتب سؤالك هنا..." onkeydown="if(event.key==='Enter') askSmartAssistant()" />
-        <button class="btn btn-primary btn-sm" onclick="askSmartAssistant()">إرسال</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 9. المتصدرين -->
-  <div id="leaderboard" class="section">
-    <div class="card">
-      <h2>🏆 لوحة المتصدرين</h2>
-      <div id="leaderboardList"></div>
-    </div>
-  </div>
-
-  <!-- 10. تواصل وصلاة -->
-  <div id="chat" class="section">
-    <div class="card">
-      <h2>💬 دردشة الأعضاء والخدام (تعمل أونلاين وأوفلاين)</h2>
-      <div class="chat-box" id="chatMessagesBox"></div>
-      <div style="display:flex; gap:8px;">
-        <input type="text" id="chatInput" placeholder="اكتب رسالتك أو تشجيعك..." onkeydown="if(event.key==='Enter') sendChatMessage()" />
-        <button class="btn btn-primary btn-sm" onclick="sendChatMessage()">إرسال</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>🙏 صندوق طلبات الصلاة</h2>
-      <div class="form-group">
-        <textarea id="prayerInput" rows="2" placeholder="اكتب طلب صلاة..."></textarea>
-      </div>
-      <label style="display:flex; align-items:center; gap:6px; margin-bottom:10px; font-weight:600;">
-        <input type="checkbox" id="prayerAnon" style="width:auto;" /> إرسال مجهول
-      </label>
-      <button class="btn btn-gold btn-block" onclick="submitPrayer()">📨 حفظ طلب الصلاة</button>
-      <div id="prayerStatusMsg" style="font-weight:700; color:var(--success); margin-top:6px;"></div>
-    </div>
-  </div>
-
-  <!-- لوحة تحكم الخادم -->
-  <div id="admin" class="section">
-    <div id="adminPassGate" class="card">
-      <h2>🔐 دخول لوحة الخادم (كلمة السر الافتراضية: 1234)</h2>
-      <div class="form-group">
-        <input type="password" id="adminPassInput" placeholder="أدخل كلمة السر..." onkeydown="if(event.key==='Enter') unlockAdmin()" />
-      </div>
-      <button class="btn btn-primary btn-block" onclick="unlockAdmin()">🔓 فتح لوحة الخادم</button>
-      <div id="adminPassError" style="color:var(--danger); font-weight:700; margin-top:6px;"></div>
-    </div>
-
-    <div id="adminPanelContent" style="display:none;">
+    <!-- 3. قسم كأس العالم الروحي (منفصل تماماً عن المسابقة وبدون أي أسماء بلاد أو أعلام أو رموز وطنية) -->
+    <section id="tab-worldcup" class="section">
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <h2 style="margin:0; border:none; padding:0;">🛡️ لوحة تحكم الخادم ورمز القعدة والتصدير والنسخ الاحتياطي</h2>
-          <button class="btn btn-danger btn-sm" onclick="lockAdmin()">🔒 قفل اللوحة</button>
+        <h2>🏆 كأس العالم الروحي للخدمة</h2>
+        <p style="margin:0 0 12px;color:var(--muted);font-size:0.88rem;">بطولة فرق خدمة داخلية مستقلة تماماً عن المسابقة، تعتمد على الأسماء الروحية للفرق فقط دون أي أسماء بلاد أو أعلام أو شعارات دولية.</p>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <button type="button" class="btn btn-primary btn-sm wc-subtab" data-wc="standings">📊 المجموعات والترتيب</button>
+          <button type="button" class="btn btn-dark btn-sm wc-subtab" data-wc="matches">⚔️ جدول ونتائج المباريات</button>
+          <button type="button" class="btn btn-dark btn-sm wc-subtab" data-wc="penalties">🥅 ركلات الترجيح المعرفية</button>
+          <button type="button" class="btn btn-dark btn-sm wc-subtab" data-wc="trivia">❓ بنك أسئلة البطولة (+50 سؤال)</button>
+          <button type="button" class="btn btn-dark btn-sm wc-subtab" data-wc="awards">🏅 جوائز البطولة</button>
         </div>
 
-        <div class="grid-2" style="margin-top:12px;">
-          <div class="form-group">
-            <label>رمز القعدة الحالي:</label>
-            <div style="display:flex; gap:8px;">
-              <input type="text" id="adminGatheringCodeInput" placeholder="مثال: QA-101" />
-              <button class="btn btn-primary btn-sm" onclick="saveGatheringCodeFromAdmin()">💾 حفظ</button>
-              <button class="btn btn-gold btn-sm" onclick="generateNewGatheringCode()">🎲 جديد</button>
-            </div>
-          </div>
-          <div class="form-group">
-            <label>عنوان / وصف القعدة:</label>
-            <input type="text" id="adminGatheringLabelInput" placeholder="مثال: قعدة الخدمة والموكب اليومية" />
+        <div id="wcStandingsView" class="wc-view">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الفريق الروحي</th>
+                  <th>المجموعة</th>
+                  <th>لعب</th>
+                  <th>فوز</th>
+                  <th>تعادل</th>
+                  <th>خسارة</th>
+                  <th>نقاط البطولة</th>
+                </tr>
+              </thead>
+              <tbody id="wcStandingsBody"></tbody>
+            </table>
           </div>
         </div>
 
-        <div class="grid-2">
-          <div class="form-group">
-            <label>إعلان عاجل</label>
-            <input type="text" id="adminAnnouncementInput" placeholder="اكتب إعلاناً..." />
-          </div>
-          <div class="form-group">
-            <label>تغيير كلمة سر الخادم</label>
-            <input type="text" id="adminNewPassInput" placeholder="كلمة سر جديدة..." />
-          </div>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
-          <button class="btn btn-primary btn-sm" onclick="saveAdminAnnouncement()">📣 حفظ الإعلان</button>
-          <button class="btn btn-gold btn-sm" onclick="saveNewAdminPassword()">🔑 حفظ كلمة السر</button>
-          <button class="btn btn-success btn-sm" onclick="exportAttendanceCsv()">📥 تصدير الحضور CSV (موكب + كنيسة)</button>
-          <button class="btn btn-dark btn-sm" onclick="copyAbsentWhatsAppSummary()">📲 نسخ الغائبين للواتساب</button>
-          <button class="btn btn-dark btn-sm" onclick="downloadFullBackupJson()">💾 نسخة احتياطية JSON</button>
+        <div id="wcMatchesView" class="wc-view" style="display:none;">
+          <div id="wcMatchesList"></div>
         </div>
 
-        <h3 style="margin:8px 0; font-size:1rem; color:var(--gold);">⚡ تعديل نقاط عضو:</h3>
-        <div class="grid-2">
-          <div class="form-group">
-            <label>اختر العضو:</label>
-            <select id="adminMemberSelect"></select>
-          </div>
-          <div class="form-group">
-            <label>تعديل النقاط (+/-):</label>
-            <div style="display:flex; gap:8px;">
-              <input type="number" id="adminPointsDeltaInput" value="10" />
-              <button class="btn btn-success btn-sm" onclick="applyAdminPointsDelta(1)">+ إضافة</button>
-              <button class="btn btn-danger btn-sm" onclick="applyAdminPointsDelta(-1)">- خصم</button>
+        <div id="wcPenaltiesView" class="wc-view" style="display:none;">
+          <div class="puzzle-box">
+            <h3>🥅 محاكي ركلات الترجيح المعرفية</h3>
+            <p id="wcPenaltyQuestionText" style="font-weight:800;"></p>
+            <div id="wcPenaltyOptions"></div>
+            <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button id="wcNextPenaltyBtn" type="button" class="btn btn-primary btn-sm">ركلة جديدة ➡️</button>
+              <span id="wcPenaltyStatus" class="pill pill-info">ركلات ناجحة: 0 / 5</span>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="card">
-        <h2>🙏 طلبات الصلاة الواردة</h2>
-        <div id="adminPrayersContainer"></div>
+        <div id="wcTriviaView" class="wc-view" style="display:none;">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+            <button id="wcPrevTriviaBtn" type="button" class="btn btn-dark btn-sm">⬅️ السابق</button>
+            <button id="wcNextTriviaBtn" type="button" class="btn btn-dark btn-sm">التالي ➡️</button>
+            <span id="wcTriviaCounter" class="pill pill-info">سؤال 1 / 52</span>
+          </div>
+          <div id="wcTriviaCard"></div>
+        </div>
+
+        <div id="wcAwardsView" class="wc-view" style="display:none;">
+          <div class="grid-3" id="wcAwardsGrid"></div>
+        </div>
       </div>
+    </section>
+
+    <!-- 4. قسم القضايا المصوّرة (21 قضية شاملة قضية ليلة انقطاع السيرفر المستمرة بـ 3 ألعاب وحل عند الطلب) -->
+    <section id="tab-cases" class="section">
+      <div class="card">
+        <h2>🕵️ القضايا المصوّرة والبحثية (21 قضية)</h2>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="caseSearchInput">بحث في القضايا</label>
+            <input id="caseSearchInput" type="text" placeholder="ابحث باسم القضية أو اللغز أو الأدلة..." />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="caseStatusFilter">حالة القضية</label>
+            <select id="caseStatusFilter">
+              <option value="all">كل القضايا (21)</option>
+              <option value="ongoing">قضية مستمرة (ليلة انقطاع السيرفر)</option>
+              <option value="solved">قضايا محلولة من قبلي</option>
+              <option value="unsolved">قضايا لم تُحل بعد</option>
+            </select>
+          </div>
+        </div>
+        <div id="casesContainer"></div>
+      </div>
+    </section>
+
+    <!-- 5. قسم عضويتي و QR الخاص بالعضو فقط -->
+    <section id="tab-profile" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <h2>👤 تسجيل / تبديل عضوية العضو</h2>
+          <form id="memberAuthForm">
+            <div class="form-group">
+              <label for="memberNameInput">الاسم الكامل</label>
+              <input id="memberNameInput" type="text" placeholder="مثال: مينا أشرف" required />
+            </div>
+            <div class="form-group">
+              <label for="memberCodeInput">كود العضوية الفردي</label>
+              <input id="memberCodeInput" type="text" placeholder="مثال: MEM-201" required />
+            </div>
+            <div class="form-group">
+              <label for="memberStageSelect">المرحلة / الخدمة</label>
+              <select id="memberStageSelect">
+                <option value="إعدادي">إعدادي</option>
+                <option value="ثانوي">ثانوي</option>
+                <option value="جامعي">جامعي</option>
+                <option value="خريجين">خريجين</option>
+                <option value="خدام">خدام</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary">✅ حفظ وتفعيل العضوية</button>
+              <button id="memberLogoutBtn" type="button" class="btn btn-dark">🚪 تسجيل خروج</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>🪪 كارت QR الخاص بي فقط</h2>
+          <div id="privateQrHost"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. قسم حضور الخادم (موكب +10، كنيسة +25، تسجيل غياب، كاميرا + يدوي) -->
+    <section id="tab-attendance" class="section">
+      <div class="card">
+        <h2>📷 تسجيل حضور الموكب والكنيسة والغياب (للخادم فقط)</h2>
+        <div id="servantGateBanner" class="banner">🔒 تسجيل الحضور والغياب متاح للخادم فقط (كلمة السر الافتراضية: <strong>1234</strong> أو عضو في مرحلة «خدام»).</div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
+          <input id="servantPassInput" type="password" placeholder="أدخل كلمة سر الخادم (1234)" style="max-width:240px;" />
+          <button id="unlockServantBtn" type="button" class="btn btn-primary">🔓 تفعيل وضع الخادم</button>
+          <button id="lockServantBtn" type="button" class="btn btn-dark">🔒 قفل وضع الخادم</button>
+          <span id="servantModeBadge" class="pill pill-warn">وضع الخادم: مغلق</span>
+        </div>
+
+        <div id="servantAttendanceWorkspace" style="display:none;">
+          <div class="grid-2">
+            <div class="card" style="background:var(--surface-2);">
+              <h3>📸 مسح QR بالكاميرا أو رفع صورة</h3>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <button id="startCameraBtn" type="button" class="btn btn-success btn-sm">📷 تشغيل الكاميرا</button>
+                <button id="stopCameraBtn" type="button" class="btn btn-danger btn-sm">⏹️ إيقاف الكاميرا</button>
+                <label class="btn btn-dark btn-sm" style="margin:0;cursor:pointer;">
+                  🖼️ فحص QR من صورة
+                  <input id="qrImageInput" type="file" accept="image/*" style="display:none;" />
+                </label>
+              </div>
+              <video id="qrVideoPreview" playsinline muted style="width:100%;max-height:220px;border-radius:10px;background:#000;display:none;"></video>
+              <div id="cameraScanStatus" class="pill pill-info" style="margin-top:8px;">الكاميرا متوقفة</div>
+            </div>
+
+            <div class="card" style="background:var(--surface-2);">
+              <h3>⌨️ تسجيل سريع بالكود أو الاسم</h3>
+              <div class="form-group">
+                <label for="quickAttCodeInput">كود العضو أو اسمه</label>
+                <input id="quickAttCodeInput" type="text" placeholder="مثال: MEM-201 أو مينا أشرف" />
+              </div>
+              <div class="form-group">
+                <label for="quickAttTypeSelect">نوع التسجيل</label>
+                <select id="quickAttTypeSelect">
+                  <option value="mawkib">حضور الموكب (+10 نقاط)</option>
+                  <option value="church">حضور الكنيسة (+25 نقطة)</option>
+                  <option value="absent">تسجيل غياب (إرجاع نقاط اليوم إن وُجدت)</option>
+                </select>
+              </div>
+              <button id="applyQuickAttBtn" type="button" class="btn btn-primary">✔️ تنفيذ التسجيل</button>
+            </div>
+          </div>
+
+          <h3>📋 كشف أعضاء الخدمة للتسجيل المباشر</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>العضو</th>
+                  <th>الكود</th>
+                  <th>المرحلة</th>
+                  <th>النقاط</th>
+                  <th>حالة اليوم</th>
+                  <th>إجراءات الخادم</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceRosterBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. قسم متابعة الخادم لإجابات الأعضاء (صح / غلط / غلط فيه وتعديل النقاط) -->
+    <section id="tab-audit" class="section">
+      <div class="card">
+        <h2>📋 متابعة الخادم لإجابات ومحاولات الأعضاء (صح • غلط • غلط فيه)</h2>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="auditStatusFilter">تصفية حسب حالة التقييم</label>
+            <select id="auditStatusFilter">
+              <option value="all">الكل</option>
+              <option value="صح">صح</option>
+              <option value="غلط">غلط</option>
+              <option value="غلط فيه">غلط فيه</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="auditSearchInput">بحث باسم العضو أو السؤال</label>
+            <input id="auditSearchInput" type="text" placeholder="ابحث باسم العضو أو نص الإجابة..." />
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>العضو</th>
+                <th>القسم / السؤال</th>
+                <th>الإجابة المقدمة</th>
+                <th>النقاط الحالية</th>
+                <th>الحالة</th>
+                <th>تبديل الحالة والنقاط</th>
+              </tr>
+            </thead>
+            <tbody id="servantAuditBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. قسم المتصدرين -->
+    <section id="tab-leaderboard" class="section">
+      <div class="card">
+        <h2>🥇 لوحة المتصدرين</h2>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="lbSearchInput">بحث عن عضو</label>
+            <input id="lbSearchInput" type="text" placeholder="ابحث بالاسم أو الكود..." />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="lbStageFilter">تصفية بالمرحلة</label>
+            <select id="lbStageFilter">
+              <option value="all">كل المراحل</option>
+              <option value="إعدادي">إعدادي</option>
+              <option value="ثانوي">ثانوي</option>
+              <option value="جامعي">جامعي</option>
+              <option value="خريجين">خريجين</option>
+              <option value="خدام">خدام</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الترتيب</th>
+                <th>العضو</th>
+                <th>الكود</th>
+                <th>المرحلة</th>
+                <th>النقاط</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. قسم شرائح وصور -->
+    <section id="tab-slides" class="section">
+      <div class="card">
+        <h2>🖼️ شرائح الخدمة والمعرض المصوّر</h2>
+        <div id="slideViewerHost" class="slide-box"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button id="prevSlideBtn" type="button" class="btn btn-dark btn-sm">⬅️ الشريحة السابقة</button>
+          <button id="nextSlideBtn" type="button" class="btn btn-primary btn-sm">الشريحة التالية ➡️</button>
+          <span id="slideCounterBadge" class="pill pill-info">شريحة 1 / 4</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. قسم المساعد الذكي -->
+    <section id="tab-assistant" class="section">
+      <div class="card">
+        <h2>🤖 مساعد الخدمة الذكي (يعمل أوفلاين)</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button type="button" class="btn btn-dark btn-sm assistant-quick" data-q="كيف أجمع نقاط اليوم؟">كيف أجمع نقاط اليوم؟</button>
+          <button type="button" class="btn btn-dark btn-sm assistant-quick" data-q="أين أجد قضية ليلة انقطاع السيرفر؟">قضية ليلة انقطاع السيرفر</button>
+          <button type="button" class="btn btn-dark btn-sm assistant-quick" data-q="كيف يعمل الأوفلاين والمزامنة؟">الأوفلاين والمزامنة</button>
+        </div>
+        <div class="form-group">
+          <label for="assistantInput">اسأل المساعد عن الخدمة أو الكتاب المقدس أو المنصة</label>
+          <input id="assistantInput" type="text" placeholder="اكتب سؤالك هنا..." />
+        </div>
+        <button id="askAssistantBtn" type="button" class="btn btn-primary">💡 إرسال السؤال</button>
+        <div id="assistantReplyBox" class="puzzle-box" style="margin-top:12px;">أهلاً بك! اسألني عن نقاط الأسئلة، القضايا المصوّرة، كارت QR، أو العمل بدون إنترنت.</div>
+      </div>
+    </section>
+
+    <!-- 11. قسم دردشة وصلوات -->
+    <section id="tab-chat" class="section">
+      <div class="card">
+        <h2>💬 الدردشة وطلبات الصلاة</h2>
+        <div id="chatMessagesHost" class="chat-box"></div>
+        <form id="chatForm">
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="chatTypeSelect">نوع الرسالة</label>
+              <select id="chatTypeSelect">
+                <option value="تشجيع">كلمة تشجيع</option>
+                <option value="طلب صلاة">طلب صلاة</option>
+                <option value="استفسار خدمة">استفسار خدمة</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="chatTextInput">نص الرسالة أو طلب الصلاة</label>
+              <input id="chatTextInput" type="text" placeholder="اكتب رسالتك هنا..." required />
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary">📨 نشر الرسالة</button>
+            <button id="shareLastPrayerWhatsappBtn" type="button" class="btn btn-success">📤 مشاركة آخر طلب صلاة عبر واتساب</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 12. لوحة الخادم -->
+    <section id="tab-admin" class="section">
+      <div class="card">
+        <h2>🛡️ لوحة إدارة الخادم والنسخ الاحتياطي</h2>
+        <div id="adminLockedNotice" class="banner">🔒 أدخل كلمة سر الخادم (<strong>1234</strong>) في قسم «حضور الخادم» أو هنا لفتح أدوات الإدارة الكاملة.</div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
+          <input id="adminPassQuickInput" type="password" placeholder="كلمة سر الخادم (1234)" style="max-width:240px;" />
+          <button id="adminUnlockBtn" type="button" class="btn btn-primary btn-sm">🔓 فتح لوحة الخادم</button>
+          <button id="exportJsonBtn" type="button" class="btn btn-accent btn-sm">💾 تصدير JSON</button>
+          <button id="exportCsvBtn" type="button" class="btn btn-dark btn-sm">📊 تصدير CSV للأعضاء</button>
+          <label class="btn btn-success btn-sm" style="margin:0;cursor:pointer;">
+            📥 استيراد JSON
+            <input id="importJsonFileInput" type="file" accept="application/json" style="display:none;" />
+          </label>
+        </div>
+
+        <div id="adminControlsHost" style="display:none;">
+          <div class="grid-2">
+            <div class="card" style="background:var(--surface-2);">
+              <h3>📢 تحديث إعلان المنصة</h3>
+              <div class="form-group">
+                <label for="adminAnnouncementInput">نص الإعلان</label>
+                <input id="adminAnnouncementInput" type="text" placeholder="اكتب إعلان الخدمة الجديد..." />
+              </div>
+              <button id="saveAnnouncementBtn" type="button" class="btn btn-primary btn-sm">💾 حفظ الإعلان</button>
+            </div>
+
+            <div class="card" style="background:var(--surface-2);">
+              <h3>➕ إضافة أو تعديل نقاط عضو</h3>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="adminMemberSelect">اختر العضو</label>
+                  <select id="adminMemberSelect"></select>
+                </div>
+                <div class="form-group">
+                  <label for="adminPointDeltaInput">تعديل النقاط (+/-)</label>
+                  <input id="adminPointDeltaInput" type="number" value="10" />
+                </div>
+              </div>
+              <button id="applyAdminPointsBtn" type="button" class="btn btn-success btn-sm">✔️ تطبيق تعديل النقاط</button>
+            </div>
+          </div>
+
+          <div class="card" style="background:var(--surface-2);">
+            <h3>🗄️ رمز قاعدة البيانات ومخطط الجداول (DB_CONFIG / DB_SCHEMA)</h3>
+            <p style="margin:0 0 8px;font-size:0.86rem;color:var(--muted);">
+              معرّف قاعدة البيانات الموحد: <strong id="adminDbIdDisplay"></strong> •
+              المساحة المحلية: <strong id="adminDbNamespaceDisplay"></strong>
+            </p>
+            <div id="adminDbSchemaPreview" style="font-size:0.82rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px;overflow-x:auto;"></div>
+          </div>
+
+          <h3>إدارة الأعضاء</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>الكود</th>
+                  <th>المرحلة</th>
+                  <th>النقاط</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="adminMembersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- نافذة تنبيه بديلة لـ alert -->
+  <div id="infoModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="infoModalTitle" style="margin:0 0 8px;color:var(--primary);">تنبيه</h3>
+      <p id="infoModalBody" style="margin:0 0 14px;"></p>
+      <button id="closeInfoModalBtn" type="button" class="btn btn-primary btn-sm">حسناً</button>
     </div>
   </div>
-</div>
 
-<script>
-  // ==================== إعدادات السحابة والكاش المحلي ====================
-  const SUPABASE_URL = "https://kdxmrxcymeuzoxxmccgg.supabase.co";
-  const SUPABASE_ANON_KEY = "sb_publishable_N3YDAUjaKH5rjmTMbAdZPA_c3JHhOrH";
+  <script>
+    (function () {
+      "use strict";
 
-  const STATE_CACHE_KEY = "church_full_platform_v6_state";
-  const QUEUE_CACHE_KEY = "church_full_platform_v6_queue";
-  const Q150_HISTORY_KEY = "church_q150_90day_history_v6";
-  const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
-
-  const PROCESSION_POINTS = 10;
-  const CHURCH_POINTS = 25;
-
-  const todayKey = new Date().toISOString().split("T")[0];
-  document.getElementById("todayDateBadge").textContent = todayKey;
-  document.getElementById("servantAttDateInput").value = todayKey;
-
-  let isAdminUnlocked = sessionStorage.getItem("church_admin_unlocked_v6") === "1";
-  let currentUser = JSON.parse(localStorage.getItem("church_current_user_v6") || "null");
-
-  let appState = {
-    dark: false,
-    announcement: "",
-    servantPassword: "1234",
-    gatheringCode: "QA-101",
-    gatheringLabel: "قعدة الخدمة والموكب اليومية",
-    members: [
-      { id: "m_1001", qrCode: "CHR-1001", name: "مينا جرجس فهيم", phone: "01200001001", group: "شباب وجامعة", points: 60, joinedAt: todayKey },
-      { id: "m_1002", qrCode: "CHR-1002", name: "مريم سامي حنا", phone: "01200001002", group: "ثانوي", points: 45, joinedAt: todayKey },
-      { id: "m_1003", qrCode: "CHR-1003", name: "أندرو عادل نجيب", phone: "01200001003", group: "إعدادي", points: 35, joinedAt: todayKey },
-      { id: "m_1004", qrCode: "CHR-1004", name: "بيشوي كمال صادق", phone: "01200001004", group: "خدام", points: 80, joinedAt: todayKey }
-    ],
-    attendanceByType: {},
-    recentScans: [],
-    messages: [
-      { sender: "الخدمة", text: "أهلاً بكم في منصة الكنيسة الرسولية الأولى بالعزية — تعمل أوفلاين وأونلاين.", time: "اليوم" }
-    ],
-    prayers: [],
-    assistantHistory: [
-      { role: "المساعد", text: "أهلاً بك! يمكنني مساعدتك في رمز القعدة، أو أسئلة الـ ١٥٠ سؤال، أو قضية «ليلة انقطاع السيرفر»، أو مشاركة آيات وتأملات." }
-    ],
-    slides: [
-      { title: "شركة المحبة في الكنيسة الأولى", verse: "أعمال الرسل 2: 42", body: "كانوا يواظبون على تعليم الرسل والشركة وكسر الخبز والصلوات." },
-      { title: "النور في وسط الظلمة", verse: "يوحنا 8: 12", body: "أنا هو نور العالم. من يتبعني فلا يمشي في الظلام بل يكون له نور الحياة." },
-      { title: "الثبات في الخدمة والرجاء", verse: "1 كورنثوس 15: 58", body: "كونوا راسخين، غير متزلزلين، مكثرين في عمل الرب كل حين." }
-    ],
-    activeSlide: 0,
-    activeCase: 1,
-    caseVotes: {},
-    caseNotes: {},
-    caseGameAnswers: {},
-    indQuizConfig: {
-      endTime: 0,
-      excludedMemberIds: [],
-      qIndex: 0
-    },
-    indQuizAttempts: {}
-  };
-
-  let offlineQueue = [];
-  let caseVaultRevealed = false;
-  let servantScanMode = "procession";
-  let qrCameraStream = null;
-  let qrCameraRafId = null;
-  let qrFacingMode = "environment";
-  let lastScannedCooldown = { key: "", ts: 0 };
-  let autoSlideInterval = null;
-
-  function isCurrentUserServant() {
-    if (isAdminUnlocked) return true;
-    if (!currentUser) return false;
-    const m = appState.members.find(x => x.id === currentUser.id);
-    return Boolean(m && m.group === "خدام");
-  }
-
-  function showToast(msg) {
-    const el = document.getElementById("toastNotice");
-    if (!el) return;
-    el.textContent = msg;
-    el.style.display = "block";
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => { el.style.display = "none"; }, 3000);
-  }
-
-  function playScanBeep() {
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(880, ctx.currentTime);
-      gain.gain.setValueAtTime(0.08, ctx.currentTime);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.12);
-      setTimeout(() => { ctx.close().catch(() => {}); }, 200);
-    } catch (_) {}
-  }
-
-  function ensureDateAttendanceRecord(dateKey) {
-    if (!appState.attendanceByType[dateKey] || typeof appState.attendanceByType[dateKey] !== "object") {
-      appState.attendanceByType[dateKey] = { procession: [], church: [] };
-    }
-    if (!Array.isArray(appState.attendanceByType[dateKey].procession)) appState.attendanceByType[dateKey].procession = [];
-    if (!Array.isArray(appState.attendanceByType[dateKey].church)) appState.attendanceByType[dateKey].church = [];
-    return appState.attendanceByType[dateKey];
-  }
-
-  function saveStateLocally() {
-    try {
-      localStorage.setItem(STATE_CACHE_KEY, JSON.stringify(appState));
-      localStorage.setItem(QUEUE_CACHE_KEY, JSON.stringify(offlineQueue));
-    } catch (_) {}
-  }
-
-  function loadStateLocally() {
-    try {
-      const rawState = localStorage.getItem(STATE_CACHE_KEY);
-      if (rawState) {
-        const parsed = JSON.parse(rawState);
-        if (parsed && typeof parsed === "object") {
-          appState = {
-            ...appState,
-            ...parsed,
-            gatheringCode: String(parsed.gatheringCode || appState.gatheringCode || "QA-101").trim(),
-            gatheringLabel: String(parsed.gatheringLabel || appState.gatheringLabel || "قعدة الخدمة والموكب اليومية").trim(),
-            indQuizConfig: { ...appState.indQuizConfig, ...(parsed.indQuizConfig || {}) }
-          };
-        }
-      }
-      const rawQueue = localStorage.getItem(QUEUE_CACHE_KEY);
-      if (rawQueue) {
-        const q = JSON.parse(rawQueue);
-        if (Array.isArray(q)) offlineQueue = q;
-      }
-    } catch (_) {}
-    if (appState.dark) document.body.classList.add("dark");
-  }
-
-  function enqueueCloudOp(table, query, method, body) {
-    offlineQueue.push({
-      id: "q_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-      table, query, method, body
-    });
-    saveStateLocally();
-    updateConnectionBar(false);
-  }
-
-  async function sbRequestDirect(table, query = "", method = "GET", body = null) {
-    if (typeof navigator !== "undefined" && navigator.onLine === false) throw new Error("OFFLINE");
-    const headers = {
-      "apikey": SUPABASE_ANON_KEY,
-      "Content-Type": "application/json",
-      "Prefer": "return=representation"
-    };
-    if (SUPABASE_ANON_KEY.startsWith("eyJ")) headers["Authorization"] = `Bearer ${SUPABASE_ANON_KEY}`;
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}${query}`, {
-      method,
-      headers,
-      body: body ? JSON.stringify(body) : null
-    });
-    const text = await res.text();
-    if (!res.ok) throw new Error(`(${res.status}) ${text}`);
-    return text ? JSON.parse(text) : [];
-  }
-
-  async function writeCloudOrOffline(table, query, method, body) {
-    saveStateLocally();
-    try {
-      await sbRequestDirect(table, query, method, body);
-      updateConnectionBar(true);
-    } catch (_) {
-      enqueueCloudOp(table, query, method, body);
-    }
-  }
-
-  async function flushQueue() {
-    if (!offlineQueue.length || (typeof navigator !== "undefined" && navigator.onLine === false)) return;
-    const stillPending = [];
-    for (let i = 0; i < offlineQueue.length; i++) {
-      const op = offlineQueue[i];
-      try {
-        await sbRequestDirect(op.table, op.query, op.method, op.body);
-      } catch (_) {
-        stillPending.push(...offlineQueue.slice(i));
-        break;
-      }
-    }
-    offlineQueue = stillPending;
-    saveStateLocally();
-  }
-
-  async function manualSyncNow(showFeedback = false) {
-    await flushQueue();
-    try {
-      const mRows = await sbRequestDirect("members", "?order=points.desc");
-      if (Array.isArray(mRows) && mRows.length) {
-        appState.members = mRows.map((r, idx) => ({
-          id: r.id,
-          qrCode: r.qr_code || `CHR-${1001 + idx}`,
-          name: r.name,
-          phone: r.phone || "",
-          group: r.member_group || "عام",
-          points: Number(r.points) || 0,
-          joinedAt: r.joined_at || todayKey
-        }));
-      }
-      saveStateLocally();
-      updateConnectionBar(true);
-      document.getElementById("lastSyncTime").textContent = "آخر مزامنة: " + new Date().toLocaleTimeString("ar-EG");
-      renderAll();
-      if (showFeedback) showToast("✅ تمت المزامنة بنجاح");
-    } catch (_) {
-      updateConnectionBar(false);
-      document.getElementById("lastSyncTime").textContent = "وضع أوفلاين (حفظ محلي)";
-      renderAll();
-      if (showFeedback) showToast("🟠 وضع أوفلاين — البيانات محفوظة محلياً");
-    }
-  }
-
-  function updateConnectionBar(onlineOk) {
-    const st = document.getElementById("syncStatus");
-    const qBadge = document.getElementById("offlineQueueBadge");
-    if (onlineOk && navigator.onLine !== false) {
-      st.innerHTML = "🟢 متصل بالسحابة + جاهز للأوفلاين";
-    } else {
-      st.innerHTML = "🟠 وضع أوفلاين (يعمل بالكامل بدون إنترنت ويُزامن تلقائياً)";
-    }
-    if (offlineQueue.length > 0) {
-      qBadge.style.display = "inline-block";
-      qBadge.textContent = `📥 معلّق للمزامنة: ${offlineQueue.length}`;
-    } else {
-      qBadge.style.display = "none";
-    }
-  }
-
-  function toggleDarkMode() {
-    document.body.classList.toggle("dark");
-    appState.dark = document.body.classList.contains("dark");
-    saveStateLocally();
-  }
-
-  function switchTab(tabId, btnEl) {
-    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-    document.getElementById(tabId).classList.add("active");
-    if (btnEl) btnEl.classList.add("active");
-    if (tabId !== "qrAttendance") stopServantCamera();
-    if (tabId === "quiz150") startQ150Timer();
-    else stopQ150Timer();
-    renderAll();
-  }
-
-  // ==================== إدارة رمز القعدة ====================
-  function renderGatheringCodeUI() {
-    const code = String(appState.gatheringCode || "QA-101").trim().toUpperCase();
-    const label = String(appState.gatheringLabel || "قعدة الخدمة والموكب اليومية").trim();
-    const topCode = document.getElementById("topGatheringCodeValue");
-    const topLabel = document.getElementById("topGatheringLabelValue");
-    const memberBadge = document.getElementById("memberCardGatheringBadge");
-    if (topCode) topCode.textContent = code;
-    if (topLabel) topLabel.textContent = label;
-    if (memberBadge) memberBadge.textContent = `🪑 رمز القعدة: ${code}`;
-
-    const sCode = document.getElementById("servantGatheringCodeInput");
-    const sLabel = document.getElementById("servantGatheringLabelInput");
-    const aCode = document.getElementById("adminGatheringCodeInput");
-    const aLabel = document.getElementById("adminGatheringLabelInput");
-    if (sCode && document.activeElement !== sCode) sCode.value = code;
-    if (sLabel && document.activeElement !== sLabel) sLabel.value = label;
-    if (aCode && document.activeElement !== aCode) aCode.value = code;
-    if (aLabel && document.activeElement !== aLabel) aLabel.value = label;
-  }
-
-  function copyGatheringCode() {
-    const code = String(appState.gatheringCode || "QA-101").trim();
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(code).catch(() => {});
-    }
-    showToast(`📋 تم نسخ رمز القعدة: ${code}`);
-  }
-
-  function verifyGatheringCodeByUser() {
-    const inp = document.getElementById("memberVerifyGatheringInput");
-    const fb = document.getElementById("gatheringVerifyFeedback");
-    const entered = (inp?.value || "").trim().toUpperCase();
-    const current = String(appState.gatheringCode || "QA-101").trim().toUpperCase();
-    if (!entered) {
-      if (fb) { fb.style.color = "var(--danger)"; fb.textContent = "⚠️ أدخل رمز القعدة للتحقق."; }
-      return;
-    }
-    if (entered === current) {
-      if (fb) { fb.style.color = "var(--success)"; fb.textContent = `✅ رمز القعدة (${current}) مطابق للقعدة الحالية (${appState.gatheringLabel}).`; }
-      showToast(`✅ رمز القعدة (${current}) صحيح`);
-    } else {
-      if (fb) { fb.style.color = "var(--danger)"; fb.textContent = `❌ الرمز (${entered}) لا يطابق رمز القعدة الحالي.`; }
-    }
-  }
-
-  function saveGatheringCodeFromServant() {
-    if (!isCurrentUserServant()) {
-      showToast("🔒 الخادم فقط هو من يعدل رمز القعدة");
-      return;
-    }
-    const newCode = (document.getElementById("servantGatheringCodeInput")?.value || "").trim().toUpperCase();
-    const newLabel = (document.getElementById("servantGatheringLabelInput")?.value || "").trim();
-    if (!newCode) {
-      showToast("⚠️ اكتب رمز القعدة أولاً");
-      return;
-    }
-    appState.gatheringCode = newCode;
-    if (newLabel) appState.gatheringLabel = newLabel;
-    saveStateLocally();
-    renderGatheringCodeUI();
-    showToast(`💾 تم حفظ رمز القعدة: ${newCode}`);
-  }
-
-  function saveGatheringCodeFromAdmin() {
-    if (!isAdminUnlocked) return;
-    const newCode = (document.getElementById("adminGatheringCodeInput")?.value || "").trim().toUpperCase();
-    const newLabel = (document.getElementById("adminGatheringLabelInput")?.value || "").trim();
-    if (!newCode) {
-      showToast("⚠️ اكتب رمز القعدة أولاً");
-      return;
-    }
-    appState.gatheringCode = newCode;
-    if (newLabel) appState.gatheringLabel = newLabel;
-    saveStateLocally();
-    renderGatheringCodeUI();
-    showToast(`💾 تم حفظ رمز القعدة: ${newCode}`);
-  }
-
-  function generateNewGatheringCode() {
-    if (!isCurrentUserServant() && !isAdminUnlocked) {
-      showToast("🔒 الخادم فقط هو من يولد رمز القعدة");
-      return;
-    }
-    const rnd = Math.floor(100 + Math.random() * 900);
-    appState.gatheringCode = `QA-${rnd}`;
-    saveStateLocally();
-    renderGatheringCodeUI();
-    showToast(`🎲 تم توليد رمز قعدة جديد: ${appState.gatheringCode}`);
-  }
-
-  // ==================== 1. بنك الـ ١٥٠ سؤال يومي بثلاث مراحل (سهل +10 / وسط +15 / صعب +25) ====================
-  const BIBLICAL_DATA = {
-    kings: [
-      { n: "داود", k: "مملكة إسرائيل الموحدة", f: "كاتب أغلب المزامير الذي هزم جليات" },
-      { n: "سليمان", k: "مملكة إسرائيل الموحدة", f: "باني الهيكل الأول وصاحب سفر الأمثال" },
-      { n: "حزقيا", k: "مملكة يهوذا", f: "أصلح العبادة فمدّ الرب في عمره ١٥ سنة" },
-      { n: "يوشيا", k: "مملكة يهوذا", f: "ملك وعمره ٨ سنوات ووجد سفر الشريعة" },
-      { n: "يهوشافاط", k: "مملكة يهوذا", f: "تقدّم جيشه بالتسبيح فانتصر" },
-      { n: "آسا", k: "مملكة يهوذا", f: "أزال الأوثان واعتمد على الرب" },
-      { n: "عزيا", k: "مملكة يهوذا", f: "ملك قوياً ثم تشمخ قلبه في الهيكل" },
-      { n: "منسى", k: "مملكة يهوذا", f: "تواضع وتاب في السبي فأعاده الرب" }
-    ],
-    prophets: [
-      { n: "إشعياء", b: "سفر إشعياء", d: "تنبأ عن ولادة المسيح من العذراء وآلامه في الأصحاح ٥٣" },
-      { n: "إرميا", b: "سفر إرميا", d: "لُقّب بالنبي الباكي وتنبأ بالسبي البابلي ٧٠ سنة" },
-      { n: "حزقيال", b: "سفر حزقيال", d: "رأى رؤيا العظام اليابسة التي عادت للحياة" },
-      { n: "دانيال", b: "سفر دانيال", d: "حفظه الرب في جب الأسود وفسّر الأحلام" },
-      { n: "يونان", b: "سفر يونان", d: "أرسله الرب ليكرز في نينوى فتاب أهلها" },
-      { n: "إيليا", b: "ملوك الأول", d: "صعد في مركبة نارية بعد تحدي جبل الكرمل" },
-      { n: "أليشع", b: "ملوك الثاني", d: "طلب نصيب اثنين من روح إيليا وشفى نعمان" },
-      { n: "صموئيل", b: "صموئيل الأول", d: "خدم في الهيكل منذ صغره ومسح داود" }
-    ],
-    disciples: [
-      { n: "بطرس", j: "صياد سمك", e: "اعترف أن يسوع هو المسيح ابن الله الحي" },
-      { n: "يوحنا", j: "صياد سمك", e: "التلميذ الذي كان يسوع يحبه وكتب الإنجيل الرابع" },
-      { n: "متى", j: "عشّار", e: "ترك الجباية وتبع يسوع وكتب الإنجيل الأول" },
-      { n: "أندراوس", j: "صياد سمك", e: "أحضر أخاه سمعان بطرس إلى يسوع أولاً" },
-      { n: "فيلبس", j: "من بيت صيدا", e: "دعا نثنائيل قائلاً: تعال وانظر" },
-      { n: "توما", j: "من الاثني عشر", e: "قال بعد القيامة: ربي وإلهي" },
-      { n: "بولس", j: "صانع خيام", e: "رسول الأمم الذي كتب ١٤ رسالة" },
-      { n: "لوقا", j: "طبيب", e: "كتب إنجيل لوقا وسفر أعمال الرسل" }
-    ],
-    miracles: [
-      { m: "تحويل الماء إلى خمر", p: "قانا الجليل", d: "أول معجزة صنعها السيد المسيح" },
-      { m: "إقامة لعازر من الموت", p: "بيت عنيا", d: "أقامه بعد أربعة أيام في القبر" },
-      { m: "إشباع الخمسة آلاف", p: "برية بيت صيدا", d: "من خمس خبزات وسمكتين وفضل ١٢ قفة" },
-      { m: "تهدئة العاصفة", p: "بحر الجليل", d: "انتهر الريح والبحر فصار هدوء عظيم" },
-      { m: "شفاء المولود أعمى", p: "بركة سلوام", d: "صنع طيناً وطلى عينيه وأمره بالاغتسال" },
-      { m: "شفاء المفلوج", p: "كفرناحوم", d: "دلاه أصدقاؤه من السقف فغفر الرب خطاياه" }
-    ],
-    books: [
-      { b: "التكوين", c: 50, t: "الخليقة والآباء إبراهيم وإسحق ويعقوب ويوسف" },
-      { b: "الخروج", c: 40, t: "خروج الشعب من مصر والوصايا العشر" },
-      { b: "المزامير", c: 150, t: "صلوات وتسابيح الروح والانتصار" },
-      { b: "الأمثال", c: 31, t: "الحكمة العملية ومخافة الرب رأس المعرفة" },
-      { b: "أعمال الرسل", c: 28, t: "حلول الروح القدس وانتشار الكنيسة الأولى" },
-      { b: "رومية", c: 16, t: "التبرير بالإيمان وحياة النعمة" },
-      { b: "كورنثوس الأولى", c: 16, t: "المحبة في الأصحاح ١٣ ومواهب الروح" },
-      { b: "العبرانيين", c: 13, t: "سحابة الشهود والإيمان في الأصحاح ١١" }
-    ],
-    verses: [
-      { v: "«الرَّبُّ رَاعِيَّ فَلَا يُعْوِزُنِي شَيْءٌ»", r: "مزمور 23: 1" },
-      { v: "«أَسْتَطِيعُ كُلَّ شَيْءٍ فِي الْمَسِيحِ الَّذِي يُقَوِّينِي»", r: "فيلبي 4: 13" },
-      { v: "«اَللهُ مَحَبَّةٌ»", r: "1 يوحنا 4: 8" },
-      { v: "«سِرَاجٌ لِرِجْلِي كَلَامُكَ وَنُورٌ لِسَبِيلِي»", r: "مزمور 119: 105" },
-      { v: "«لَا تَخَفْ لِأَنِّي مَعَكَ»", r: "إشعياء 41: 10" },
-      { v: "«اِفْرَحُوا فِي الرَّبِّ كُلَّ حِينٍ»", r: "فيلبي 4: 4" }
-    ]
-  };
-
-  function hashStringSeed(str) {
-    let h = 2166136261;
-    for (let i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
-    return h >>> 0;
-  }
-
-  function makeSeededRng(seed) {
-    let s = seed >>> 0;
-    return () => {
-      s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-      return s / 4294967296;
-    };
-  }
-
-  function seededShuffle(arr, rng) {
-    const a = [...arr];
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(rng() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
-
-  function load90DayHistory() {
-    try {
-      const raw = JSON.parse(localStorage.getItem(Q150_HISTORY_KEY) || "{}");
-      const now = Date.now();
-      const cleaned = {};
-      Object.entries(raw).forEach(([fp, ts]) => {
-        if (typeof ts === "number" && (now - ts) < NINETY_DAYS_MS) cleaned[fp] = ts;
+      /* =========================================================================
+         1. رمز قاعدة البيانات الموحد ومخطط الجداول (DB_CONFIG / DB_SCHEMA)
+         ========================================================================= */
+      const DB_CONFIG = Object.freeze({
+        dbCode: "FAC_IZBAH_DB_V4",
+        namespace: "fac_al_izbah.first_apostolic_church",
+        storageKey: "FAC_IZBAH_DB_V4_STORE",
+        supabaseUrl: "",
+        supabaseAnonKey: "",
+        syncTimeoutMs: 2500
       });
-      return cleaned;
-    } catch (_) {
-      return {};
-    }
-  }
 
-  function save90DayHistory(map) {
-    try { localStorage.setItem(Q150_HISTORY_KEY, JSON.stringify(map)); } catch (_) {}
-  }
-
-  function build150QuestionsForDate(dateStr, extraSalt = 0, excludeSet = new Set()) {
-    const rng = makeSeededRng(hashStringSeed(`${dateStr}_150_3STAGES_${extraSalt}`));
-    const result = [];
-    const usedFps = new Set(excludeSet);
-
-    function pickWrong(pool, correctVal, count = 3) {
-      return seededShuffle(pool.filter(x => x !== correctVal), rng).slice(0, count);
-    }
-
-    function addQ(stage, category, qText, correctOpt, wrongOpts, fp) {
-      if (usedFps.has(fp)) return;
-      usedFps.add(fp);
-      const pts = stage === "سهل" ? 10 : stage === "وسط" ? 15 : 25;
-      const opts = seededShuffle([correctOpt, ...wrongOpts], rng);
-      result.push({ fp, stage, category, pts, q: qText, opts, a: opts.indexOf(correctOpt) });
-    }
-
-    const kingNames = BIBLICAL_DATA.kings.map(x => x.n);
-    const prophetNames = BIBLICAL_DATA.prophets.map(x => x.n);
-    const discipleNames = BIBLICAL_DATA.disciples.map(x => x.n);
-    const miraclePlaces = [...new Set(BIBLICAL_DATA.miracles.map(x => x.p))];
-    const bookNames = BIBLICAL_DATA.books.map(x => x.b);
-    const verseRefs = BIBLICAL_DATA.verses.map(x => x.r);
-
-    // 50 سؤال سهل (+10)
-    for (let i = 0; result.filter(x => x.stage === "سهل").length < 50 && i < 360; i++) {
-      const m = i % 4;
-      const v = Math.floor(i / 8);
-      if (m === 0) {
-        const k = BIBLICAL_DATA.kings[i % BIBLICAL_DATA.kings.length];
-        addQ("سهل", "ملوك الكتاب المقدس", `من الملك الذي حكم ${k.k} وعُرف بأنه: ${k.f}؟`, k.n, pickWrong(kingNames, k.n), `e_k_${k.n}_${v}`);
-      } else if (m === 1) {
-        const d = BIBLICAL_DATA.disciples[i % BIBLICAL_DATA.disciples.length];
-        addQ("سهل", "تلاميذ ورسل", `من التلميذ/الرسول الذي عمل كـ (${d.j}) و${d.e}؟`, d.n, pickWrong(discipleNames, d.n), `e_d_${d.n}_${v}`);
-      } else if (m === 2) {
-        const b = BIBLICAL_DATA.books[i % BIBLICAL_DATA.books.length];
-        addQ("سهل", "أسفار الكتاب المقدس", `أي سفر يتناول: «${b.t}»؟`, `سفر ${b.b}`, pickWrong(bookNames, b.b).map(x => `سفر ${x}`), `e_b_${b.b}_${v}`);
-      } else {
-        const vr = BIBLICAL_DATA.verses[i % BIBLICAL_DATA.verses.length];
-        addQ("سهل", "آيات ذهبية", `أين وردت هذه الآية: ${vr.v}؟`, vr.r, pickWrong(verseRefs, vr.r), `e_v_${vr.r}_${v}`);
-      }
-    }
-
-    // 50 سؤال وسط (+15)
-    for (let i = 0; result.filter(x => x.stage === "وسط").length < 50 && i < 360; i++) {
-      const m = i % 3;
-      const v = Math.floor(i / 8);
-      if (m === 0) {
-        const p = BIBLICAL_DATA.prophets[i % BIBLICAL_DATA.prophets.length];
-        addQ("وسط", "أنبياء العهد القديم", `من النبي الذي ${p.d}؟`, p.n, pickWrong(prophetNames, p.n), `m_p_${p.n}_${v}`);
-      } else if (m === 1) {
-        const mir = BIBLICAL_DATA.miracles[i % BIBLICAL_DATA.miracles.length];
-        addQ("وسط", "معجزات المسيح", `أين تمت معجزة «${mir.m}»؟`, mir.p, pickWrong(miraclePlaces, mir.p), `m_m_${mir.m}_${v}`);
-      } else {
-        const b = BIBLICAL_DATA.books[i % BIBLICAL_DATA.books.length];
-        addQ("وسط", "أصحاحات الأسفار", `كم عدد أصحاحات سفر «${b.b}»؟`, `${b.c} أصحاحاً`, [`${b.c + 5} أصحاحاً`, `${Math.max(5, b.c - 4)} أصحاحاً`, `${b.c + 10} أصحاحاً`], `m_bc_${b.b}_${v}`);
-      }
-    }
-
-    // 50 سؤال صعب (+25)
-    for (let i = 0; result.filter(x => x.stage === "صعب").length < 50 && i < 400; i++) {
-      const m = i % 3;
-      const v = Math.floor(i / 8);
-      if (m === 0) {
-        const p = BIBLICAL_DATA.prophets[i % BIBLICAL_DATA.prophets.length];
-        addQ("صعب", "تحدي النبوات", `في أي سفر وردت خدمة «${p.n}» (${p.d})؟`, p.b, pickWrong(BIBLICAL_DATA.prophets.map(x => x.b), p.b), `h_pb_${p.n}_${v}`);
-      } else if (m === 1) {
-        const mir = BIBLICAL_DATA.miracles[i % BIBLICAL_DATA.miracles.length];
-        addQ("صعب", "تحدي المعجزات", `ما اسم المعجزة في «${mir.p}» والتي (${mir.d})؟`, mir.m, pickWrong(BIBLICAL_DATA.miracles.map(x => x.m), mir.m), `h_md_${mir.m}_${v}`);
-      } else {
-        const a = 11 + (i % 24);
-        const b = 6 + ((i * 3) % 17);
-        const ans = a * b;
-        addQ("صعب", "تحدي الحساب والمنطق", `إذا سجل فريق ${a} نقطة في ${b} جولات متساوية، فما إجمالي النقاط؟`, `${ans} نقطة`, [`${ans + a} نقطة`, `${ans - b} نقطة`, `${ans + 12} نقطة`], `h_math_${dateStr}_${i}`);
-      }
-    }
-
-    return result.slice(0, 150);
-  }
-
-  let q150State = {
-    date: todayKey,
-    stageFilter: "all",
-    currentIdx: 0,
-    answered: {},
-    earnedPoints: 0,
-    mistakes: [],
-    bonusAwarded: false,
-    salt: 0
-  };
-
-  let daily150Bank = [];
-  let q150SecondsLeft = 20;
-  let q150TimerInterval = null;
-
-  function loadOrInitQ150Daily() {
-    const key = `church_q150_daily_v6_${todayKey}`;
-    try {
-      const saved = JSON.parse(localStorage.getItem(key) || "null");
-      if (saved && saved.date === todayKey) q150State = { ...q150State, ...saved };
-    } catch (_) {}
-
-    const hist90 = load90DayHistory();
-    daily150Bank = build150QuestionsForDate(todayKey, q150State.salt || 0, new Set(Object.keys(hist90)));
-    if (daily150Bank.length < 150) {
-      daily150Bank = build150QuestionsForDate(todayKey, (q150State.salt || 0) + 99, new Set());
-    }
-    const now = Date.now();
-    daily150Bank.forEach(q => { hist90[q.fp] = now; });
-    save90DayHistory(hist90);
-    saveQ150Daily();
-  }
-
-  function saveQ150Daily() {
-    try { localStorage.setItem(`church_q150_daily_v6_${todayKey}`, JSON.stringify(q150State)); } catch (_) {}
-  }
-
-  function getFilteredQ150Indices() {
-    const out = [];
-    daily150Bank.forEach((q, idx) => {
-      if (q150State.stageFilter === "all" || q.stage === q150State.stageFilter) out.push(idx);
-    });
-    return out.length ? out : daily150Bank.map((_, i) => i);
-  }
-
-  function setQ150StageFilter(stage) {
-    q150State.stageFilter = stage;
-    const filtered = getFilteredQ150Indices();
-    if (!filtered.includes(q150State.currentIdx)) q150State.currentIdx = filtered[0] || 0;
-    document.getElementById("q150FeedbackBanner").textContent = "";
-    saveQ150Daily();
-    startQ150Timer();
-    renderQ150();
-  }
-
-  function startQ150Timer() {
-    stopQ150Timer();
-    if (typeof q150State.answered[q150State.currentIdx] === "number") {
-      document.getElementById("q150TimerStat").textContent = "مُجاب";
-      return;
-    }
-    q150SecondsLeft = 20;
-    document.getElementById("q150TimerStat").textContent = `${q150SecondsLeft} ث`;
-    q150TimerInterval = setInterval(() => {
-      q150SecondsLeft--;
-      const el = document.getElementById("q150TimerStat");
-      if (el) el.textContent = q150SecondsLeft > 0 ? `${q150SecondsLeft} ث` : "انتهى";
-      if (q150SecondsLeft <= 0) stopQ150Timer();
-    }, 1000);
-  }
-
-  function stopQ150Timer() {
-    if (q150TimerInterval) {
-      clearInterval(q150TimerInterval);
-      q150TimerInterval = null;
-    }
-  }
-
-  function renderQ150() {
-    if (!daily150Bank.length) return;
-    const map = {
-      all: ["stageBtnAll", "active-all"],
-      "سهل": ["stageBtnEasy", "active-easy"],
-      "وسط": ["stageBtnMedium", "active-medium"],
-      "صعب": ["stageBtnHard", "active-hard"]
-    };
-    Object.entries(map).forEach(([k, [id, cls]]) => {
-      const el = document.getElementById(id);
-      if (el) el.className = "stage-pill-btn" + (q150State.stageFilter === k ? ` ${cls}` : "");
-    });
-
-    const filtered = getFilteredQ150Indices();
-    if (!filtered.includes(q150State.currentIdx)) q150State.currentIdx = filtered[0];
-    const pos = filtered.indexOf(q150State.currentIdx) + 1;
-    const qObj = daily150Bank[q150State.currentIdx];
-
-    const solvedIndices = Object.keys(q150State.answered).map(Number);
-    const easySolved = solvedIndices.filter(i => daily150Bank[i]?.stage === "سهل").length;
-    const medSolved = solvedIndices.filter(i => daily150Bank[i]?.stage === "وسط").length;
-    const hardSolved = solvedIndices.filter(i => daily150Bank[i]?.stage === "صعب").length;
-
-    document.getElementById("q150CounterStat").textContent = `${pos} / ${filtered.length}`;
-    document.getElementById("q150SolvedTotalStat").textContent = `${solvedIndices.length} / 150`;
-    document.getElementById("q150PointsStat").textContent = String(q150State.earnedPoints || 0);
-    document.getElementById("q150StageCountsLabel").textContent = `سهل: ${easySolved}/50 • وسط: ${medSolved}/50 • صعب: ${hardSolved}/50`;
-    document.getElementById("q150ProgressFill").style.width = `${Math.round((solvedIndices.length / 150) * 100)}%`;
-
-    const tag = document.getElementById("q150StageTag");
-    if (qObj.stage === "سهل") {
-      tag.className = "badge badge-ok";
-      tag.textContent = "🟢 سهل (+10 نقاط)";
-    } else if (qObj.stage === "وسط") {
-      tag.className = "badge badge-gold";
-      tag.textContent = "🟡 وسط (+15 نقطة)";
-    } else {
-      tag.className = "badge badge-danger";
-      tag.textContent = "🔴 صعب (+25 نقطة)";
-    }
-    document.getElementById("q150CategoryTag").textContent = `${qObj.category} • سؤال #${q150State.currentIdx + 1}`;
-    document.getElementById("q150QuestionPrompt").textContent = qObj.q;
-
-    const optsBox = document.getElementById("q150OptionsContainer");
-    optsBox.innerHTML = "";
-    const prevAns = q150State.answered[q150State.currentIdx];
-    const done = typeof prevAns === "number";
-
-    qObj.opts.forEach((opt, idx) => {
-      const btn = document.createElement("button");
-      btn.className = "quiz-option";
-      btn.textContent = opt;
-      if (done) {
-        btn.disabled = true;
-        if (idx === qObj.a) btn.classList.add("correct");
-        else if (idx === prevAns) btn.classList.add("wrong");
-      } else {
-        btn.onclick = () => answerQ150(idx, btn, qObj);
-      }
-      optsBox.appendChild(btn);
-    });
-
-    const mCard = document.getElementById("q150MistakesCard");
-    const mList = document.getElementById("q150MistakesList");
-    if (q150State.mistakes && q150State.mistakes.length) {
-      mCard.style.display = "block";
-      mList.innerHTML = q150State.mistakes.slice(-10).map((m, i) => `
-        <div style="padding:10px; border-radius:12px; background:var(--soft); border:1px solid var(--border); margin-bottom:8px;">
-          <strong>${i + 1}. [${m.stage}] ${m.q}</strong>
-          <div style="color:var(--danger); font-size:0.83rem;">إجابتك: ${m.chosen}</div>
-          <div style="color:var(--success); font-size:0.83rem; font-weight:700;">الصحيح: ${m.correct}</div>
-        </div>
-      `).join("");
-    } else {
-      mCard.style.display = "none";
-    }
-  }
-
-  async function answerQ150(selectedIdx, btnEl, qObj) {
-    if (typeof q150State.answered[q150State.currentIdx] === "number") return;
-    stopQ150Timer();
-    q150State.answered[q150State.currentIdx] = selectedIdx;
-    document.querySelectorAll("#q150OptionsContainer .quiz-option").forEach(b => b.disabled = true);
-
-    const fb = document.getElementById("q150FeedbackBanner");
-    let gained = 0;
-
-    if (selectedIdx === qObj.a) {
-      btnEl.classList.add("correct");
-      const speedBonus = q150SecondsLeft > 0 ? 5 : 0;
-      gained = qObj.pts + speedBonus;
-      q150State.earnedPoints = (q150State.earnedPoints || 0) + gained;
-      fb.style.color = "var(--success)";
-      fb.textContent = `✅ أحسنت! +${qObj.pts} نقطة (${qObj.stage}) ${speedBonus ? "+ 5 مكافأة سرعة" : ""}`;
-    } else {
-      btnEl.classList.add("wrong");
-      document.querySelectorAll("#q150OptionsContainer .quiz-option")[qObj.a].classList.add("correct");
-      fb.style.color = "var(--danger)";
-      fb.textContent = `❌ إجابة غير صحيحة — الصحيح: ${qObj.opts[qObj.a]}`;
-      q150State.mistakes.push({ stage: qObj.stage, q: qObj.q, chosen: qObj.opts[selectedIdx], correct: qObj.opts[qObj.a] });
-    }
-
-    if (Object.keys(q150State.answered).length >= 150 && !q150State.bonusAwarded) {
-      q150State.bonusAwarded = true;
-      gained += 75;
-      q150State.earnedPoints += 75;
-      showToast("🎉 مبروك! أتممت الـ 150 سؤال اليوم وحصلت على +75 نقطة إضافية!");
-    }
-
-    if (gained > 0 && currentUser) {
-      const m = appState.members.find(x => x.id === currentUser.id);
-      if (m) {
-        m.points = (Number(m.points) || 0) + gained;
-        await writeCloudOrOffline("members", `?id=eq.${encodeURIComponent(m.id)}`, "PATCH", { points: m.points });
-      }
-    }
-
-    saveQ150Daily();
-    renderAll();
-  }
-
-  function nextQ150() {
-    const filtered = getFilteredQ150Indices();
-    const pos = filtered.indexOf(q150State.currentIdx);
-    q150State.currentIdx = filtered[(pos + 1) % filtered.length];
-    document.getElementById("q150FeedbackBanner").textContent = "";
-    saveQ150Daily();
-    startQ150Timer();
-    renderQ150();
-  }
-
-  function prevQ150() {
-    const filtered = getFilteredQ150Indices();
-    const pos = filtered.indexOf(q150State.currentIdx);
-    q150State.currentIdx = filtered[(pos - 1 + filtered.length) % filtered.length];
-    document.getElementById("q150FeedbackBanner").textContent = "";
-    saveQ150Daily();
-    startQ150Timer();
-    renderQ150();
-  }
-
-  function jumpToNextUnsolvedQ150() {
-    const filtered = getFilteredQ150Indices();
-    const nextIdx = filtered.find(i => typeof q150State.answered[i] !== "number");
-    if (typeof nextIdx === "number") {
-      q150State.currentIdx = nextIdx;
-      document.getElementById("q150FeedbackBanner").textContent = "";
-      saveQ150Daily();
-      startQ150Timer();
-      renderQ150();
-    } else {
-      showToast("✅ تم حل جميع أسئلة هذه المرحلة!");
-    }
-  }
-
-  function useQ150Hint() {
-    if (typeof q150State.answered[q150State.currentIdx] === "number") return;
-    const qObj = daily150Bank[q150State.currentIdx];
-    const btns = [...document.querySelectorAll("#q150OptionsContainer .quiz-option")];
-    const wrong = btns.filter((b, i) => i !== qObj.a && !b.disabled);
-    if (wrong.length <= 1) return;
-    wrong[0].disabled = true;
-    wrong[0].style.opacity = "0.45";
-    q150State.earnedPoints = Math.max(0, (q150State.earnedPoints || 0) - 2);
-    document.getElementById("q150FeedbackBanner").style.color = "var(--gold)";
-    document.getElementById("q150FeedbackBanner").textContent = "💡 تم حذف خيار خاطئ (-2 نقطة).";
-    saveQ150Daily();
-    renderQ150();
-  }
-
-  function replaceCurrentQ150() {
-    if (typeof q150State.answered[q150State.currentIdx] === "number") {
-      showToast("ℹ️ هذا السؤال تم حله بالفعل؛ انتقل للسؤال التالي.");
-      return;
-    }
-    const targetStage = daily150Bank[q150State.currentIdx].stage;
-    const hist90 = load90DayHistory();
-    const alt = build150QuestionsForDate(todayKey, Date.now() % 99991, new Set(Object.keys(hist90)));
-    const rep = alt.find(x => x.stage === targetStage) || alt[0];
-    if (rep) {
-      daily150Bank[q150State.currentIdx] = rep;
-      hist90[rep.fp] = Date.now();
-      save90DayHistory(hist90);
-      document.getElementById("q150FeedbackBanner").textContent = "";
-      startQ150Timer();
-      renderQ150();
-      showToast("🔄 تم تبديل السؤال بسؤال جديد غير مكرر!");
-    }
-  }
-
-  // ==================== 2. العضوية وكارت QR الخاص بكل عضو ====================
-  async function registerOrLoginMember() {
-    const name = document.getElementById("regName").value.trim();
-    const phone = document.getElementById("regPhone").value.trim();
-    const group = document.getElementById("regGroup").value;
-    if (!name) {
-      showToast("⚠️ اكتب اسمك الكامل أولاً");
-      return;
-    }
-
-    let member = appState.members.find(m =>
-      (phone && m.phone === phone) || m.name.trim().toLowerCase() === name.toLowerCase()
-    );
-
-    if (!member) {
-      const nextNum = 1001 + appState.members.length;
-      member = {
-        id: "m_" + Date.now(),
-        qrCode: "CHR-" + nextNum,
-        name,
-        phone: phone || "",
-        group,
-        points: 0,
-        joinedAt: todayKey
-      };
-      appState.members.push(member);
-      await writeCloudOrOffline("members", "", "POST", [{
-        id: member.id, qr_code: member.qrCode, name: member.name,
-        phone: member.phone, member_group: member.group, points: member.points, joined_at: member.joinedAt
-      }]);
-    } else {
-      member.group = group;
-      if (phone) member.phone = phone;
-      await writeCloudOrOffline("members", `?id=eq.${encodeURIComponent(member.id)}`, "PATCH", {
-        member_group: member.group, phone: member.phone
+      const DB_SCHEMA = Object.freeze({
+        dbCode: DB_CONFIG.dbCode,
+        tables: {
+          members: "members",
+          attendance: "attendance_logs",
+          quiz_attempts: "quiz_attempts",
+          audit_submissions: "servant_audit_submissions",
+          cases: "mystery_cases_state",
+          world_cup: "spiritual_world_cup",
+          chat_prayers: "chat_and_prayers",
+          offline_queue: "offline_sync_queue"
+        }
       });
-    }
 
-    currentUser = { id: member.id, name: member.name };
-    localStorage.setItem("church_current_user_v6", JSON.stringify(currentUser));
-    saveStateLocally();
-    renderAll();
-    showToast(`✅ أهلاً بك يا ${member.name} — كارت QR الخاص بك جاهز`);
-  }
+      const STORAGE_KEY = DB_CONFIG.storageKey;
+      const SERVANT_PASS_DEFAULT = "1234";
+      const SUPABASE_URL = DB_CONFIG.supabaseUrl;
+      const SUPABASE_ANON_KEY = DB_CONFIG.supabaseAnonKey;
 
-  function logoutCurrentMember() {
-    currentUser = null;
-    localStorage.removeItem("church_current_user_v6");
-    stopServantCamera();
-    renderAll();
-    showToast("🚪 تم تسجيل الخروج وإخفاء كارت QR");
-  }
+      const VERSES = [
+        "«لأَنَّهُ حَيْثُمَا اجْتَمَعَ اثْنَانِ أَوْ ثَلاَثَةٌ بِاسْمِي، فَهُنَاكَ أَكُونُ فِي وَسَطِهِمْ» (متى 18: 20) — قراءة اليوم: مزمور 23 وإنجيل يوحنا 15",
+        "«اجْتَهِدْ أَنْ تُقِيمَ نَفْسَكَ لِلَّهِ مُزَكًّى، عَامِلاً لاَ يُخْزَى، مُفَصِّلاً كَلِمَةَ الْحَقِّ بِالاسْتِقَامَةِ» (2 تيموثاوس 2: 15) — قراءة اليوم: أعمال الرسل 2",
+        "«فَرِحِينَ فِي الرَّجَاءِ، صَابِرِينَ فِي الضَّيْقِ، مُواظِبِينَ عَلَى الصَّلاَةِ» (رومية 12: 12) — قراءة اليوم: مزمور 121 وفيلبي 4"
+      ];
 
-  function generateQrMatrix(text) {
-    const size = 25;
-    const matrix = Array.from({ length: size }, () => Array(size).fill(0));
-    function drawFinder(r0, c0) {
-      for (let r = -1; r <= 7; r++) {
-        for (let c = -1; c <= 7; c++) {
-          const rr = r0 + r, cc = c0 + c;
-          if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
-          const border = r === 0 || r === 6 || c === 0 || c === 6;
-          const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-          matrix[rr][cc] = (border || center) ? 1 : 0;
-        }
-      }
-    }
-    drawFinder(0, 0);
-    drawFinder(0, size - 7);
-    drawFinder(size - 7, 0);
-
-    let hash = 2166136261;
-    for (let i = 0; i < text.length; i++) {
-      hash ^= text.charCodeAt(i);
-      hash = Math.imul(hash, 16777619);
-    }
-    for (let r = 0; r < size; r++) {
-      for (let c = 0; c < size; c++) {
-        if ((r < 8 && c < 8) || (r < 8 && c >= size - 8) || (r >= size - 8 && c < 8)) continue;
-        hash = Math.imul(hash ^ (r * 31 + c * 17), 1664525) + 1013904223;
-        matrix[r][c] = ((hash >>> 30) & 1) === 1 ? 1 : 0;
-      }
-    }
-    return matrix;
-  }
-
-  function renderQrCanvas(canvasId, payloadText) {
-    const canvas = document.getElementById(canvasId);
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    const matrix = generateQrMatrix(payloadText || "CHR-0000");
-    const n = matrix.length;
-    const pad = 10;
-    const cell = Math.floor((canvas.width - pad * 2) / n);
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = "#0f172a";
-    for (let r = 0; r < n; r++) {
-      for (let c = 0; c < n; c++) {
-        if (matrix[r][c]) ctx.fillRect(pad + c * cell, pad + r * cell, cell, cell);
-      }
-    }
-  }
-
-  function getMemberAttendanceStats(memberId) {
-    let processionDays = 0;
-    let churchDays = 0;
-    const history = [];
-    Object.keys(appState.attendanceByType).sort().reverse().forEach(dateKey => {
-      const rec = appState.attendanceByType[dateKey];
-      if (!rec) return;
-      if (Array.isArray(rec.procession) && rec.procession.includes(memberId)) {
-        processionDays++;
-        history.push({ date: dateKey, type: "الموكب (+10)" });
-      }
-      if (Array.isArray(rec.church) && rec.church.includes(memberId)) {
-        churchDays++;
-        history.push({ date: dateKey, type: "الكنيسة (+25)" });
-      }
-    });
-    return { processionDays, churchDays, history };
-  }
-
-  function renderMemberPrivateProfile() {
-    const box = document.getElementById("currentUserBox");
-    const card = document.getElementById("memberPrivateQrCard");
-    const logoutBtn = document.getElementById("btnLogoutMember");
-    if (!currentUser) {
-      box.style.display = "none";
-      card.style.display = "none";
-      logoutBtn.style.display = "none";
-      return;
-    }
-    const m = appState.members.find(x => x.id === currentUser.id);
-    if (!m) {
-      box.style.display = "none";
-      card.style.display = "none";
-      logoutBtn.style.display = "none";
-      return;
-    }
-    logoutBtn.style.display = "inline-flex";
-    box.style.display = "block";
-    box.textContent = `👋 ${m.name} • المرحلة: ${m.group} • النقاط: ${m.points || 0}`;
-
-    card.style.display = "block";
-    renderQrCanvas("myPrivateQrCanvas", JSON.stringify({
-      church: "FIRST_APOSTOLIC_IZBAH",
-      gatheringCode: appState.gatheringCode,
-      id: m.id,
-      code: m.qrCode,
-      name: m.name
-    }));
-
-    const stats = getMemberAttendanceStats(m.id);
-    document.getElementById("myPrivateQrCodeBadge").textContent = `كودك: ${m.qrCode}`;
-    document.getElementById("myPrivateQrName").textContent = m.name;
-    document.getElementById("myPrivateQrMeta").textContent = `المرحلة: ${m.group} • النقاط الكلية: ${m.points || 0}`;
-    document.getElementById("memberCardGatheringBadge").textContent = `🪑 رمز القعدة: ${appState.gatheringCode || "QA-101"}`;
-    document.getElementById("myPrivateBadgesArea").innerHTML =
-      `<span class="badge badge-gold">🚶 الموكب: ${stats.processionDays}</span> ` +
-      `<span class="badge badge-ok">⛪ الكنيسة: ${stats.churchDays}</span>`;
-
-    document.getElementById("myPrivateAttHistory").innerHTML = stats.history.length
-      ? stats.history.map(h => `<span class="badge ${h.type.includes("الكنيسة") ? "badge-ok" : "badge-gold"}">✅ ${h.date} — ${h.type}</span>`).join("")
-      : "<span style='color:var(--muted); font-size:0.84rem;'>لم يسجل لك الخادم حضوراً بعد.</span>";
-  }
-
-  function downloadMyPrivateQrPng() {
-    if (!currentUser) return;
-    const m = appState.members.find(x => x.id === currentUser.id);
-    const canvas = document.getElementById("myPrivateQrCanvas");
-    if (!m || !canvas) return;
-    const a = document.createElement("a");
-    a.download = `QR_${m.qrCode}_${m.name}.png`;
-    a.href = canvas.toDataURL("image/png");
-    a.click();
-  }
-
-  // ==================== 3. حضور الخادم فقط (موكب +10 / كنيسة +25 / غياب) ====================
-  function unlockServantFromAttendance() {
-    const val = document.getElementById("quickServantPassInput").value.trim();
-    if (val === (appState.servantPassword || "1234")) {
-      isAdminUnlocked = true;
-      sessionStorage.setItem("church_admin_unlocked_v6", "1");
-      document.getElementById("quickServantPassInput").value = "";
-      document.getElementById("quickServantPassErr").textContent = "";
-      renderAll();
-      showToast("🔓 تم فتح أدوات الخادم لتسجيل الحضور والغياب");
-    } else {
-      document.getElementById("quickServantPassErr").textContent = "❌ كلمة سر الخادم غير صحيحة.";
-    }
-  }
-
-  function setServantScanMode(mode) {
-    servantScanMode = mode === "church" ? "church" : "procession";
-    const btnProc = document.getElementById("btnModeProcession");
-    const btnChurch = document.getElementById("btnModeChurch");
-    const lbl = document.getElementById("activeScanModeLabel");
-    if (btnProc && btnChurch) {
-      btnProc.className = "att-mode-btn" + (servantScanMode === "procession" ? " active-procession" : "");
-      btnChurch.className = "att-mode-btn" + (servantScanMode === "church" ? " active-church" : "");
-    }
-    if (lbl) {
-      lbl.style.color = servantScanMode === "church" ? "#4ade80" : "#fbbf24";
-      lbl.textContent = servantScanMode === "church" ? "حضور الكنيسة (+25 نقطة)" : "حضور الموكب (+10 نقاط)";
-    }
-  }
-
-  function getActiveServantDate() {
-    return document.getElementById("servantAttDateInput")?.value || todayKey;
-  }
-
-  function findMemberByQrPayload(rawText) {
-    const clean = String(rawText || "").trim();
-    if (!clean) return null;
-    try {
-      const obj = JSON.parse(clean);
-      if (obj && (obj.id || obj.code)) {
-        const f = appState.members.find(m =>
-          (obj.id && m.id === obj.id) || (obj.code && String(m.qrCode).toUpperCase() === String(obj.code).toUpperCase())
-        );
-        if (f) return f;
-      }
-    } catch (_) {}
-    const up = clean.toUpperCase();
-    return appState.members.find(m => m.id.toUpperCase() === up || String(m.qrCode || "").toUpperCase() === up) || null;
-  }
-
-  async function servantMarkAttendance(memberId, type, dateKey, sourceLabel = "يدوى") {
-    if (!isCurrentUserServant()) {
-      showToast("🔒 الخادم فقط هو من يسجل الحضور والغياب");
-      return;
-    }
-    const member = appState.members.find(m => m.id === memberId);
-    if (!member) return;
-    const rec = ensureDateAttendanceRecord(dateKey);
-    const isChurch = type === "church";
-    const list = isChurch ? rec.church : rec.procession;
-    const ptsDelta = isChurch ? CHURCH_POINTS : PROCESSION_POINTS;
-    const typeArabic = isChurch ? "حضور الكنيسة (+25 نقطة)" : "حضور الموكب (+10 نقاط)";
-    const gCode = String(appState.gatheringCode || "QA-101").trim();
-
-    if (list.includes(member.id)) {
-      showToast(`ℹ️ (${member.name}) مسجل بالفعل في ${typeArabic}`);
-      return;
-    }
-
-    list.push(member.id);
-    member.points = (Number(member.points) || 0) + ptsDelta;
-    await writeCloudOrOffline("members", `?id=eq.${encodeURIComponent(member.id)}`, "PATCH", { points: member.points });
-    await writeCloudOrOffline("attendance", "", "POST", [{ date_key: `${dateKey}_${type}_${gCode}`, member_id: member.id }]);
-
-    appState.recentScans.unshift({
-      id: "sc_" + Date.now(),
-      memberName: member.name,
-      group: member.group,
-      typeArabic,
-      gatheringCode: gCode,
-      sourceLabel,
-      date: dateKey,
-      time: new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" })
-    });
-    appState.recentScans = appState.recentScans.slice(0, 15);
-    saveStateLocally();
-
-    const banner = document.getElementById("servantLastScanBanner");
-    if (banner) {
-      banner.style.color = "var(--success)";
-      banner.textContent = `✅ تم تسجيل ${typeArabic} للمخدوم (${member.name}) • رمز القعدة: ${gCode} [${sourceLabel}]`;
-    }
-    showToast(`✅ ${typeArabic}: ${member.name} (${gCode})`);
-    renderAll();
-  }
-
-  async function servantMarkAbsentOrClear(memberId, dateKey) {
-    if (!isCurrentUserServant()) {
-      showToast("🔒 الخادم فقط هو من يسجل الغياب");
-      return;
-    }
-    const member = appState.members.find(m => m.id === memberId);
-    if (!member) return;
-    const rec = ensureDateAttendanceRecord(dateKey);
-    let deducted = 0;
-    const ip = rec.procession.indexOf(memberId);
-    if (ip >= 0) { rec.procession.splice(ip, 1); deducted += PROCESSION_POINTS; }
-    const ic = rec.church.indexOf(memberId);
-    if (ic >= 0) { rec.church.splice(ic, 1); deducted += CHURCH_POINTS; }
-
-    if (deducted > 0) {
-      member.points = Math.max(0, (Number(member.points) || 0) - deducted);
-      await writeCloudOrOffline("members", `?id=eq.${encodeURIComponent(member.id)}`, "PATCH", { points: member.points });
-      showToast(`❌ تم تسجيل (${member.name}) غائباً وخصم ${deducted} نقطة`);
-    } else {
-      showToast(`ℹ️ (${member.name}) غائب بالفعل في ${dateKey}`);
-    }
-    saveStateLocally();
-    renderAll();
-  }
-
-  async function processServantQrScan(rawPayload, sourceLabel = "كاميرا QR") {
-    if (!isCurrentUserServant()) return;
-    const ck = `${rawPayload}_${servantScanMode}`;
-    const now = Date.now();
-    if (lastScannedCooldown.key === ck && (now - lastScannedCooldown.ts) < 2200) return;
-    lastScannedCooldown = { key: ck, ts: now };
-
-    const member = findMemberByQrPayload(rawPayload);
-    const banner = document.getElementById("servantLastScanBanner");
-    const stage = document.getElementById("servantScannerStage");
-    if (!member) {
-      if (banner) {
-        banner.style.color = "var(--danger)";
-        banner.textContent = "❌ كارت QR غير معروف.";
-      }
-      return;
-    }
-    if (stage) {
-      stage.classList.add("flash-success");
-      setTimeout(() => stage.classList.remove("flash-success"), 550);
-    }
-    playScanBeep();
-    await servantMarkAttendance(member.id, servantScanMode, getActiveServantDate(), sourceLabel);
-  }
-
-  async function handleServantCodeSubmit() {
-    const inp = document.getElementById("servantQrCodeInput");
-    const val = (inp?.value || "").trim();
-    if (!val) return;
-    await processServantQrScan(val, "إدخال QR");
-    if (inp) inp.value = "";
-  }
-
-  async function scanQrFromUploadedImage(event) {
-    const file = event?.target?.files?.[0];
-    if (!file) return;
-    if (typeof window.BarcodeDetector === "function") {
-      try {
-        const bitmap = await createImageBitmap(file);
-        const detector = new window.BarcodeDetector({ formats: ["qr_code"] });
-        const codes = await detector.detect(bitmap);
-        if (codes && codes.length && codes[0].rawValue) {
-          await processServantQrScan(codes[0].rawValue, "صورة QR");
-          event.target.value = "";
-          return;
-        }
-      } catch (_) {}
-    }
-    showToast("⚠️ تعذر قراءة QR من الصورة؛ استخدم الكاميرا المباشرة أو إدخال الكود.");
-    event.target.value = "";
-  }
-
-  async function startServantCamera() {
-    if (!isCurrentUserServant()) return;
-    const statusEl = document.getElementById("servantScannerStatus");
-    const videoEl = document.getElementById("servantQrVideo");
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      if (statusEl) statusEl.textContent = "⚠️ الكاميرا غير مدعومة هنا؛ استخدم إدخال الكود أو الجدول اليدوى.";
-      return;
-    }
-    stopServantCamera();
-    try {
-      qrCameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: qrFacingMode } });
-      if (videoEl) {
-        videoEl.srcObject = qrCameraStream;
-        videoEl.style.display = "block";
-        await videoEl.play();
-      }
-      document.getElementById("btnStartServantCam").style.display = "none";
-      document.getElementById("btnStopServantCam").style.display = "inline-flex";
-      const detector = typeof window.BarcodeDetector === "function" ? new window.BarcodeDetector({ formats: ["qr_code"] }) : null;
-      const tick = async () => {
-        if (!qrCameraStream || !videoEl) return;
-        if (videoEl.readyState >= 2 && detector) {
-          try {
-            const codes = await detector.detect(videoEl);
-            if (codes && codes.length && codes[0].rawValue) {
-              await processServantQrScan(codes[0].rawValue, "كاميرا QR");
-            }
-          } catch (_) {}
-        }
-        qrCameraRafId = requestAnimationFrame(tick);
-      };
-      qrCameraRafId = requestAnimationFrame(tick);
-    } catch (_) {
-      if (statusEl) statusEl.textContent = "⚠️ تعذر فتح الكاميرا؛ تأكد من منح الإذن.";
-    }
-  }
-
-  function switchServantCameraFacing() {
-    qrFacingMode = qrFacingMode === "environment" ? "user" : "environment";
-    if (qrCameraStream) startServantCamera();
-  }
-
-  function stopServantCamera() {
-    if (qrCameraRafId) { cancelAnimationFrame(qrCameraRafId); qrCameraRafId = null; }
-    if (qrCameraStream) { qrCameraStream.getTracks().forEach(t => t.stop()); qrCameraStream = null; }
-    const v = document.getElementById("servantQrVideo");
-    if (v) { v.style.display = "none"; v.srcObject = null; }
-    const b1 = document.getElementById("btnStartServantCam");
-    const b2 = document.getElementById("btnStopServantCam");
-    if (b1) b1.style.display = "inline-flex";
-    if (b2) b2.style.display = "none";
-  }
-
-  function renderServantAttendanceSection() {
-    const lock = document.getElementById("servantOnlyLockBox");
-    const work = document.getElementById("servantOnlyWorkspace");
-    if (!isCurrentUserServant()) {
-      lock.style.display = "block";
-      work.style.display = "none";
-      return;
-    }
-    lock.style.display = "none";
-    work.style.display = "block";
-    setServantScanMode(servantScanMode);
-
-    document.getElementById("recentScansFeedList").innerHTML = appState.recentScans.length
-      ? appState.recentScans.slice(0, 6).map(item => `
-        <div class="scan-feed-item">
-          <strong>${item.memberName}</strong>
-          <span class="badge ${item.typeArabic.includes("الكنيسة") ? "badge-ok" : "badge-gold"}">${
+      function todayKey() {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd =
+```
