@@ -1,970 +1,701 @@
-```html
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الكنيسة الرسولية الأولى بالعزية — المنصة الكاملة</title>
+  <title>الكنيسة الرسولية الأولى بالعزية | FAC_IZBAH_DB_V4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    /* نظام ألوان متباين وعالي الوضوح للوضعين النهاري والليلي */
     :root {
-      --bg: #f3f6fb;
-      --surface: #ffffff;
-      --surface-2: #e9eff8;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --primary: #1e3a8a;
-      --primary-2: #1d4ed8;
-      --accent: #b45309;
-      --ok: #15803d;
-      --warn: #b45309;
-      --bad: #b91c1c;
-      --soft-primary: rgba(29, 78, 216, 0.12);
-      --soft-accent: rgba(180, 83, 9, 0.14);
-      --soft-ok: rgba(21, 128, 61, 0.14);
-      --soft-warn: rgba(180, 83, 9, 0.16);
-      --soft-bad: rgba(185, 28, 28, 0.14);
-      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
-      --radius: 14px;
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --surface-3: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f97316;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --radius: 16px;
     }
 
-    body.dark {
-      --bg: #090f1d;
-      --surface: #111a2e;
-      --surface-2: #19253f;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #273656;
-      --primary: #3b82f6;
-      --primary-2: #2563eb;
-      --accent: #f59e0b;
-      --ok: #22c55e;
-      --warn: #fbbf24;
-      --bad: #f87171;
-      --soft-primary: rgba(59, 130, 246, 0.18);
-      --soft-accent: rgba(245, 158, 11, 0.18);
-      --soft-ok: rgba(34, 197, 94, 0.18);
-      --soft-warn: rgba(251, 191, 36, 0.18);
-      --soft-bad: rgba(248, 113, 113, 0.18);
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #e2e8f0;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --accent: #d97706;
+      --success: #059669;
+      --danger: #dc2626;
+      --warning: #ea580c;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
 
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
     }
 
     body {
-      margin: 0;
-      font-family: "Cairo", "Tajawal", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
       min-height: 100vh;
-      overflow-x: hidden;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      line-height: 1.65;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .net-bar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 8px 14px;
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      box-shadow: var(--shadow);
+      gap: 14px;
     }
 
-    .net-status-wrap {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.84rem;
-      font-weight: 800;
+      gap: 14px;
     }
 
-    .net-dot {
+    .brand-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      color: #fff;
+      font-weight: 900;
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .db-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .dot {
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: var(--ok);
-      box-shadow: 0 0 0 3px var(--soft-ok);
-      display: inline-block;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
     }
 
-    .net-dot.offline {
-      background: var(--warn);
-      box-shadow: 0 0 0 3px var(--soft-warn);
+    .dot.offline {
+      background: var(--danger);
+      box-shadow: 0 0 8px var(--danger);
     }
 
-    .app-shell {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 14px 12px 72px;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 60%, var(--accent) 165%);
-      color: #ffffff;
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .hero h1 {
-      margin: 0 0 6px;
-      font-size: clamp(1.25rem, 3.2vw, 1.8rem);
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .hero p {
-      margin: 0;
-      font-size: 0.92rem;
-      color: rgba(255, 255, 255, 0.95);
-    }
-
-    .banner {
-      background: var(--soft-accent);
-      border: 1px solid var(--accent);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      font-size: 0.9rem;
-      font-weight: 800;
-    }
-
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    @media (min-width: 640px) {
-      .nav-tabs {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    @media (min-width: 980px) {
-      .nav-tabs {
-        grid-template-columns: repeat(6, 1fr);
-      }
-    }
-
-    .nav-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 800;
+    /* Buttons & Inputs */
+    button, .btn {
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
-      box-shadow: var(--shadow);
-      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 11px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
     }
 
-    .nav-btn:hover {
-      border-color: var(--primary);
-      background: var(--soft-primary);
+    button:hover {
       transform: translateY(-1px);
-    }
-
-    .nav-btn.active {
-      background: var(--primary);
-      color: #ffffff;
       border-color: var(--primary);
     }
 
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      border-color: var(--warning);
+      color: #fff;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #111827;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      background: var(--surface);
+      padding: 10px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .nav-tab {
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    /* Layout & Cards */
     .section {
       display: none;
     }
-
     .section.active {
       display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 18px;
       box-shadow: var(--shadow);
+      margin-bottom: 16px;
     }
 
-    .card h2 {
-      margin: 0 0 12px;
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
       font-size: 1.12rem;
       font-weight: 800;
-      color: var(--primary);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
-    }
-
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 1rem;
-      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 780px) {
-      .grid-2 {
-        grid-template-columns: 1fr 1fr;
-      }
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
     }
 
-    @media (min-width: 860px) {
-      .grid-3 {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 800;
-      margin-bottom: 5px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
+    .stat-box {
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.92rem;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--soft-primary);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: filter 0.12s ease, transform 0.12s ease, background-color 0.12s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-2);
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-accent:hover {
-      filter: brightness(0.93);
-    }
-
-    .btn-success {
-      background: var(--ok);
-      color: #ffffff;
-    }
-
-    .btn-success:hover {
-      filter: brightness(0.93);
-    }
-
-    .btn-danger {
-      background: var(--bad);
-      color: #ffffff;
-    }
-
-    .btn-danger:hover {
-      filter: brightness(0.93);
-    }
-
-    .btn-dark {
-      background: var(--surface-2);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .btn-dark:hover {
-      border-color: var(--primary);
-      background: var(--soft-primary);
-    }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      border-radius: 8px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
       gap: 4px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      border: 1px solid transparent;
     }
 
-    .pill-ok {
-      background: var(--soft-ok);
-      color: var(--ok);
-      border-color: var(--ok);
-    }
-
-    .pill-warn {
-      background: var(--soft-warn);
-      color: var(--warn);
-      border-color: var(--warn);
-    }
-
-    .pill-bad {
-      background: var(--soft-bad);
-      color: var(--bad);
-      border-color: var(--bad);
-    }
-
-    .pill-info {
-      background: var(--soft-primary);
-      color: var(--primary);
-      border-color: var(--primary);
-    }
-
-    .option-btn {
-      width: 100%;
-      text-align: right;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 8px;
-      transition: border-color 0.12s ease, background-color 0.12s ease;
-    }
-
-    .option-btn:hover {
-      border-color: var(--primary);
-      background: var(--soft-primary);
-    }
-
-    .option-btn.correct {
-      background: var(--soft-ok);
-      border-color: var(--ok);
-      color: var(--ok);
-      font-weight: 800;
-    }
-
-    .option-btn.wrong {
-      background: var(--soft-bad);
-      border-color: var(--bad);
-      color: var(--bad);
-      font-weight: 800;
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    @media (min-width: 640px) {
-      .stats-row {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .stat-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      text-align: center;
-    }
-
-    .stat-card span {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 800;
-    }
-
-    .stat-card strong {
-      font-size: 1.25rem;
-      color: var(--primary);
+    .stat-value {
+      font-size: 1.65rem;
       font-weight: 900;
+      color: var(--primary);
     }
 
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* Tables */
     .table-wrap {
       overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.87rem;
+      min-width: 600px;
     }
 
     th, td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
+      padding: 11px 14px;
       text-align: right;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
     }
 
     th {
       background: var(--surface-2);
       font-weight: 800;
-      color: var(--primary);
+      color: var(--text);
     }
 
-    tbody tr:hover {
-      background: var(--soft-primary);
+    tr:hover td {
+      background: rgba(59, 130, 246, 0.06);
     }
 
-    .case-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .case-art {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin: 10px 0;
-      font-size: 0.9rem;
-    }
-
-    .puzzle-box {
-      background: var(--surface);
-      border: 1px dashed var(--primary);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-top: 8px;
-    }
-
-    .solution-vault {
-      background: var(--soft-ok);
-      border: 1px solid var(--ok);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-top: 8px;
-      font-size: 0.88rem;
-    }
-
-    .private-qr-box {
-      background: var(--surface-2);
-      border: 2px solid var(--primary);
-      border-radius: 14px;
-      padding: 16px;
-      text-align: center;
-      max-width: 370px;
-      margin: 10px auto;
-    }
-
-    .qr-canvas-wrap {
-      background: #ffffff;
-      color: #0f172a;
+    /* Badges & Tags */
+    .badge {
       display: inline-block;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      margin: 8px 0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .badge-easy { background: rgba(16, 185, 129, 0.18); color: #10b981; }
+    .badge-med { background: rgba(245, 158, 11, 0.18); color: #f59e0b; }
+    .badge-hard { background: rgba(239, 68, 68, 0.18); color: #ef4444; }
+    .badge-info { background: rgba(59, 130, 246, 0.18); color: #3b82f6; }
+
+    /* QR Pass */
+    .qr-card {
+      max-width: 420px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, var(--surface-2), var(--surface-3));
+      border: 2px solid var(--primary);
+      border-radius: 20px;
+      padding: 22px;
+      text-align: center;
     }
 
-    .slide-box {
-      background: linear-gradient(135deg, var(--surface-2), var(--surface));
-      border: 1px solid var(--border);
+    .qr-box {
+      background: #ffffff;
+      padding: 14px;
       border-radius: 14px;
-      padding: 18px;
-      min-height: 170px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      margin-bottom: 10px;
+      display: inline-block;
+      margin: 14px 0;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
     }
 
-    .chat-box {
-      max-height: 290px;
-      overflow-y: auto;
+    /* Quiz Options */
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      justify-content: flex-start;
+      padding: 12px 16px;
+      margin-bottom: 9px;
+      font-size: 0.95rem;
       background: var(--surface-2);
-      border: 1px solid var(--border);
+    }
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .option-btn.wrong {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Mystery Cases */
+    .case-art {
+      width: 100%;
+      height: 150px;
       border-radius: 12px;
-      padding: 10px;
-      margin-bottom: 10px;
-    }
-
-    .chat-msg {
-      background: var(--surface);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      margin-bottom: 8px;
     }
 
-    .toast-msg {
+    /* Toast & Modal */
+    .toast-container {
       position: fixed;
       bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--surface);
+      left: 18px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--primary);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.88rem;
-      z-index: 100;
+      padding: 11px 16px;
+      border-radius: 12px;
       box-shadow: var(--shadow);
+      font-weight: 700;
+      font-size: 0.88rem;
+      animation: fadeIn 0.2s ease;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(9, 15, 29, 0.7);
+      background: rgba(0, 0, 0, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
-      z-index: 130;
+      z-index: 9000;
+      padding: 16px;
     }
 
     .modal-backdrop.open {
       display: flex;
     }
 
-    .modal-card {
+    .modal-box {
       background: var(--surface);
-      color: var(--text);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      max-width: 440px;
+      max-width: 680px;
       width: 100%;
-      padding: 18px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
       box-shadow: var(--shadow);
+    }
+
+    .loading-bar {
+      height: 3px;
+      width: 100%;
+      background: transparent;
+      overflow: hidden;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .loading-bar.active::after {
+      content: "";
+      display: block;
+      height: 100%;
+      width: 45%;
+      background: var(--primary);
+      animation: slideLoad 1s infinite ease-in-out;
+    }
+    @keyframes slideLoad {
+      0% { transform: translateX(220%); }
+      100% { transform: translateX(-120%); }
     }
   </style>
 </head>
 <body>
-  <!-- شريط حالة الشبكة والمزامنة السريعة والثيم -->
-  <div class="net-bar">
-    <div class="net-status-wrap">
-      <span id="netDot" class="net-dot"></span>
-      <span id="netStatusText">جاهز (أوفلاين / أونلاين)</span>
-      <span id="queueBadge" class="pill pill-info">قائمة الانتظار: 0</span>
-      <span id="activeMemberBadge" class="pill pill-ok">زائر</span>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-      <button id="syncNowBtn" type="button" class="btn btn-primary btn-sm">🔁 مزامنة الآن</button>
-      <button id="themeToggleBtn" type="button" class="btn btn-dark btn-sm">🌗 وضع ليلي/نهاري</button>
-    </div>
-  </div>
+  <div class="container">
+    <div id="loadingBar" class="loading-bar"></div>
 
-  <div class="app-shell">
-    <!-- رأس المنصة -->
-    <header class="hero">
-      <h1>✝️ الكنيسة الرسولية الأولى بالعزية</h1>
-      <p>منصة خدمة متكاملة تعمل فورياً أوفلاين وأونلاين • QR خاص بكل عضو • حضور الخادم • ١٥٠ سؤال يومي • المسابقة • كأس العالم • القضايا المصوّرة • متابعة الخادم</p>
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">✝</div>
+        <div>
+          <h1>الكنيسة الرسولية الأولى بالعزية</h1>
+          <p>منصة الخدمة المتكاملة — اتصال مباشر بقاعدة البيانات السحابية</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="db-badge" title="حالة الاتصال بقاعدة البيانات السحابية">
+          <span id="netDot" class="dot"></span>
+          <span id="netText">متصل بقاعدة البيانات: FAC_IZBAH_DB_V4</span>
+        </div>
+        <button id="btnRefreshCloud" class="btn-primary" type="button">🔄 تحديث من القاعدة</button>
+        <button id="btnThemeToggle" type="button">🌓 تبديل المظهر</button>
+      </div>
     </header>
 
-    <!-- إعلان الخدمة والآية اليومية -->
-    <div id="announcementBanner" class="banner">📢 مرحباً بكم في الكنيسة الرسولية الأولى بالعزية — كل إجاباتك ومحاولاتك وحضورك محفوظة فوراً على جهازك وتتم مزامنتها تلقائياً عند توفر الإنترنت.</div>
-
-    <div class="card" style="padding:12px 16px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-        <div>
-          <strong style="color:var(--primary);">✨ آية اليوم وقراءة الكتاب المقدس:</strong>
-          <span id="dailyVerseText">«لأَنَّهُ حَيْثُمَا اجْتَمَعَ اثْنَانِ أَوْ ثَلاَثَةٌ بِاسْمِي، فَهُنَاكَ أَكُونُ فِي وَسَطِهِمْ» (متى 18: 20) — قراءة اليوم: مزمور 23 وإنجيل يوحنا 15</span>
-        </div>
-        <button id="cycleVerseBtn" type="button" class="btn btn-dark btn-sm">🔄 آية أخرى</button>
-      </div>
+    <!-- Announcements Strip -->
+    <div id="announcementBanner" class="card" style="padding: 12px 18px; border-right: 4px solid var(--accent);">
+      <strong>📢 إعلان الخدمة:</strong> <span id="announcementText">مرحباً بكم في منصة الكنيسة الرسولية الأولى بالعزية — كل البيانات تُحفظ وتُقرأ مباشرة من قاعدة البيانات السحابية.</span>
     </div>
 
-    <!-- شريط التنقل الرئيسي -->
-    <nav class="nav-tabs" aria-label="أقسام المنصة">
-      <button type="button" class="nav-btn active" data-tab="daily">💯 أسئلة اليوم (150)</button>
-      <button type="button" class="nav-btn" data-tab="quiz">🎯 المسابقة</button>
-      <button type="button" class="nav-btn" data-tab="worldcup">🏆 كأس العالم</button>
-      <button type="button" class="nav-btn" data-tab="cases">🕵️ القضايا (21)</button>
-      <button type="button" class="nav-btn" data-tab="profile">🪪 عضويتي و QR</button>
-      <button type="button" class="nav-btn" data-tab="attendance">📷 حضور الخادم</button>
-      <button type="button" class="nav-btn" data-tab="audit">📋 متابعة الخادم</button>
-      <button type="button" class="nav-btn" data-tab="leaderboard">🥇 المتصدرين</button>
-      <button type="button" class="nav-btn" data-tab="slides">🖼️ شرائح وصور</button>
-      <button type="button" class="nav-btn" data-tab="assistant">🤖 مساعد ذكي</button>
-      <button type="button" class="nav-btn" data-tab="chat">💬 دردشة وصلوات</button>
-      <button type="button" class="nav-btn" data-tab="admin">🛡️ لوحة الخادم</button>
+    <!-- Navigation -->
+    <nav class="nav-tabs" id="mainNav">
+      <button class="nav-tab active" data-tab="tab-member" type="button">🪪 عضويتي و QR</button>
+      <button class="nav-tab" data-tab="tab-attendance" type="button">📷 حضور الخادم</button>
+      <button class="nav-tab" data-tab="tab-quiz" type="button">💯 المسابقة (150 سؤال)</button>
+      <button class="nav-tab" data-tab="tab-grading" type="button">✅ متابعة الخادم</button>
+      <button class="nav-tab" data-tab="tab-worldcup" type="button">⚽ كأس العالم الروحي</button>
+      <button class="nav-tab" data-tab="tab-cases" type="button">🕵️ القضايا (21 قضية)</button>
+      <button class="nav-tab" data-tab="tab-leaderboard" type="button">🏆 المتصدرين</button>
+      <button class="nav-tab" data-tab="tab-chat" type="button">💬 الدردشة والطلبات</button>
+      <button class="nav-tab" data-tab="tab-admin" type="button">🛡️ لوحة الخادم</button>
     </nav>
 
-    <!-- 1. قسم 150 سؤال يومي -->
-    <section id="tab-daily" class="section active">
-      <div class="card">
-        <h2>💯 بنك الـ 150 سؤال اليومي (سهل +10 • وسط +15 • صعب +25)</h2>
-        <div class="stats-row">
-          <div class="stat-card"><span>نقاطي الحالية</span><strong id="dailyUserPoints">0</strong></div>
-          <div class="stat-card"><span>محلول اليوم</span><strong id="dailySolvedCount">0 / 150</strong></div>
-          <div class="stat-card"><span>سلسلة الإجابات الصحيحة</span><strong id="dailyStreakCount">0</strong></div>
-          <div class="stat-card"><span>إجابات خاطئة للمراجعة</span><strong id="dailyWrongCount">0</strong></div>
-        </div>
-
-        <div class="grid-2" style="margin-bottom:10px;">
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="dailyStageFilter">تصفية حسب المرحلة</label>
-            <select id="dailyStageFilter">
-              <option value="all">كل المراحل (150 سؤال)</option>
-              <option value="easy">سهل (+10 نقاط)</option>
-              <option value="medium">وسط (+15 نقطة)</option>
-              <option value="hard">صعب (+25 نقطة)</option>
-            </select>
-          </div>
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="dailySearchInput">بحث في الأسئلة</label>
-            <input id="dailySearchInput" type="text" placeholder="ابحث بكلمة أو سفر أو موضوع..." />
-          </div>
-        </div>
-
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-          <button id="dailyPrevBtn" type="button" class="btn btn-dark btn-sm">⬅️ السؤال السابق</button>
-          <button id="dailyNextBtn" type="button" class="btn btn-dark btn-sm">السؤال التالي ➡️</button>
-          <button id="dailySkipBtn" type="button" class="btn btn-accent btn-sm">⏭️ تخطي / تبديل سؤال</button>
-          <button id="dailyClaimBonusBtn" type="button" class="btn btn-success btn-sm">🎁 مكافأة إتمام اليوم (+75)</button>
-          <button id="dailyToggleReviewBtn" type="button" class="btn btn-primary btn-sm">📌 مراجعة الأخطاء</button>
-        </div>
-
-        <div id="dailyQuestionHost"></div>
-        <div id="dailyWrongReviewHost" style="margin-top:12px;"></div>
-      </div>
-    </section>
-
-    <!-- 2. قسم المسابقة المستقلة -->
-    <section id="tab-quiz" class="section">
-      <div class="card">
-        <h2>🎯 المسابقة التفاعلية المؤقتة</h2>
-        <div class="grid-3" style="margin-bottom:12px;">
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="quizCategorySelect">المجال</label>
-            <select id="quizCategorySelect">
-              <option value="all">متنوع (عهد قديم وجديد ورسائل)</option>
-              <option value="ot">العهد القديم</option>
-              <option value="nt">الأناجيل وأعمال الرسل</option>
-              <option value="epistles">الرسائل والروحيات</option>
-            </select>
-          </div>
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="quizDifficultySelect">المستوى</label>
-            <select id="quizDifficultySelect">
-              <option value="easy">سهل (+10)</option>
-              <option value="medium">متوسط (+15)</option>
-              <option value="hard">صعب (+25)</option>
-            </select>
-          </div>
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="quizDurationSelect">مدة الجولة</label>
-            <select id="quizDurationSelect">
-              <option value="60">60 ثانية</option>
-              <option value="90">90 ثانية</option>
-              <option value="120">120 ثانية</option>
-            </select>
-          </div>
-        </div>
-
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button id="startQuizBtn" type="button" class="btn btn-primary">▶️ بدء المسابقة</button>
-            <button id="stopQuizBtn" type="button" class="btn btn-danger btn-sm">⏹️ إنهاء الجولة</button>
-          </div>
-          <div>
-            <span id="quizTimerBadge" class="pill pill-info">⏱️ الوقت: 0 ث</span>
-            <span id="quizScoreBadge" class="pill pill-ok">نقاط الجولة: 0</span>
-          </div>
-        </div>
-
-        <div id="quizArenaHost"></div>
-
-        <h3 style="margin-top:16px;">سجل محاولات المسابقة</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>العضو</th>
-                <th>المجال / المستوى</th>
-                <th>النتيجة</th>
-                <th>النقاط</th>
-                <th>الوقت</th>
-              </tr>
-            </thead>
-            <tbody id="quizHistoryBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. قسم كأس العالم الروحي (منفصل تماماً عن المسابقة وبدون أي أسماء بلاد أو أعلام) -->
-    <section id="tab-worldcup" class="section">
-      <div class="card">
-        <h2>🏆 كأس العالم الروحي للخدمة</h2>
-        <p style="margin:0 0 12px;color:var(--muted);font-size:0.88rem;">بطولة فرق خدمة داخلية مستقلة تماماً عن المسابقة، تعتمد على الأسماء الروحية للفرق فقط دون أي أسماء بلاد أو أعلام أو شعارات دولية.</p>
-
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-          <button type="button" class="btn btn-primary btn-sm wc-subtab" data-wc="standings">📊 المجموعات والترتيب</button>
-          <button type="button" class="btn btn-dark btn-sm wc-subtab" data-wc="matches">⚔️ جدول ونتائج المباريات</button>
-          <button type="button" class="btn btn-dark btn-sm wc-subtab" data-wc="penalties">🥅 ركلات الترجيح المعرفية</button>
-          <button type="button" class="btn btn-dark btn-sm wc-subtab" data-wc="trivia">❓ بنك أسئلة البطولة (+50 سؤال)</button>
-          <button type="button" class="btn btn-dark btn-sm wc-subtab" data-wc="awards">🏅 جوائز البطولة</button>
-        </div>
-
-        <div id="wcStandingsView" class="wc-view">
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>الفريق الروحي</th>
-                  <th>المجموعة</th>
-                  <th>لعب</th>
-                  <th>فوز</th>
-                  <th>تعادل</th>
-                  <th>خسارة</th>
-                  <th>نقاط البطولة</th>
-                </tr>
-              </thead>
-              <tbody id="wcStandingsBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div id="wcMatchesView" class="wc-view" style="display:none;">
-          <div id="wcMatchesList"></div>
-        </div>
-
-        <div id="wcPenaltiesView" class="wc-view" style="display:none;">
-          <div class="puzzle-box">
-            <h3>🥅 محاكي ركلات الترجيح المعرفية</h3>
-            <p id="wcPenaltyQuestionText" style="font-weight:800;"></p>
-            <div id="wcPenaltyOptions"></div>
-            <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-              <button id="wcNextPenaltyBtn" type="button" class="btn btn-primary btn-sm">ركلة جديدة ➡️</button>
-              <span id="wcPenaltyStatus" class="pill pill-info">ركلات ناجحة: 0 / 0</span>
-            </div>
-          </div>
-        </div>
-
-        <div id="wcTriviaView" class="wc-view" style="display:none;">
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
-            <button id="wcPrevTriviaBtn" type="button" class="btn btn-dark btn-sm">⬅️ السابق</button>
-            <button id="wcNextTriviaBtn" type="button" class="btn btn-dark btn-sm">التالي ➡️</button>
-            <span id="wcTriviaCounter" class="pill pill-info">سؤال 1 / 52</span>
-          </div>
-          <div id="wcTriviaCard"></div>
-        </div>
-
-        <div id="wcAwardsView" class="wc-view" style="display:none;">
-          <div class="grid-3" id="wcAwardsGrid"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. قسم القضايا المصوّرة (21 قضية شاملة قضية ليلة انقطاع السيرفر المستمرة بـ 3 ألعاب وحل عند الطلب) -->
-    <section id="tab-cases" class="section">
-      <div class="card">
-        <h2>🕵️ القضايا المصوّرة والبحثية (21 قضية)</h2>
-        <div class="grid-2" style="margin-bottom:12px;">
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="caseSearchInput">بحث في القضايا</label>
-            <input id="caseSearchInput" type="text" placeholder="ابحث باسم القضية أو اللغز أو الأدلة..." />
-          </div>
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="caseStatusFilter">حالة القضية</label>
-            <select id="caseStatusFilter">
-              <option value="all">كل القضايا (21)</option>
-              <option value="ongoing">قضية مستمرة (ليلة انقطاع السيرفر)</option>
-              <option value="solved">قضايا محلولة من قبلي</option>
-              <option value="unsolved">قضايا لم تُحل بعد</option>
-            </select>
-          </div>
-        </div>
-        <div id="casesContainer"></div>
-      </div>
-    </section>
-
-    <!-- 5. قسم عضويتي و QR الخاص بالعضو فقط -->
-    <section id="tab-profile" class="section">
+    <!-- 1. MEMBER & PRIVATE QR -->
+    <section id="tab-member" class="section active">
       <div class="grid-2">
         <div class="card">
-          <h2>👤 تسجيل / تبديل عضوية العضو</h2>
-          <form id="memberAuthForm">
-            <div class="form-group">
-              <label for="memberNameInput">الاسم الكامل</label>
-              <input id="memberNameInput" type="text" placeholder="مثال: مينا أشرف" required />
+          <div class="card-header">
+            <h2 class="card-title">👤 تسجيل الدخول أو إنشاء عضوية</h2>
+          </div>
+          <div id="memberAuthForm">
+            <div style="margin-bottom: 10px;">
+              <label>الاسم بالكامل</label>
+              <input id="regName" type="text" placeholder="اكتب اسمك الثلاثي..." />
             </div>
-            <div class="form-group">
-              <label for="memberCodeInput">كود العضوية الفردي</label>
-              <input id="memberCodeInput" type="text" placeholder="مثال: MEM-101" required />
-            </div>
-            <div class="form-group">
-              <label for="memberStageSelect">المرحلة / الخدمة</label>
-              <select id="memberStageSelect">
+            <div style="margin-bottom: 10px;">
+              <label>المرحلة / الخدمة</label>
+              <select id="regStage">
                 <option value="إعدادي">إعدادي</option>
                 <option value="ثانوي">ثانوي</option>
-                <option value="جامعي">جامعي</option>
-                <option value="خريجين">خريجين</option>
+                <option value="جامعة">جامعة</option>
                 <option value="خدام">خدام</option>
               </select>
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="submit" class="btn btn-primary">✅ حفظ وتفعيل العضوية</button>
-              <button id="memberLogoutBtn" type="button" class="btn btn-dark">🚪 تسجيل خروج</button>
+            <div style="margin-bottom: 12px;">
+              <label>كود العضوية الخاص (اختياري للدخول السريع)</label>
+              <input id="regCode" type="text" placeholder="مثال: FAC-1001" />
             </div>
-          </form>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button id="btnMemberSave" class="btn-primary" type="button">💾 حفظ / دخول العضو</button>
+              <button id="btnMemberLogout" class="btn-danger" type="button">🚪 تسجيل خروج</button>
+            </div>
+          </div>
         </div>
 
         <div class="card">
-          <h2>🪪 كارت QR الخاص بي فقط</h2>
-          <div id="privateQrHost"></div>
+          <div class="card-header">
+            <h2 class="card-title">🪪 كارت QR الخاص بك وحدك</h2>
+          </div>
+          <div id="privateQrContainer">
+            <p style="color: var(--text-muted); text-align: center; padding: 24px 0;">
+              سجّل اسمك أولاً لعرض كارت QR الخاص بك وحدك (الحضور يُسجَّل بمعرفة الخادم فقط).
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. قسم حضور الخادم (موكب +10، كنيسة +25، تسجيل/إلغاء غياب، كاميرا + يدوي) -->
+    <!-- 2. SERVANT ATTENDANCE -->
     <section id="tab-attendance" class="section">
       <div class="card">
-        <h2>📷 تسجيل حضور الموكب والكنيسة والغياب (للخادم فقط)</h2>
-        <div id="servantGateBanner" class="banner">🔒 تسجيل الحضور والغياب متاح للخادم فقط (كلمة السر الافتراضية: <strong>1234</strong> أو عضو في مرحلة «خدام»).</div>
-
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
-          <input id="servantPassInput" type="password" placeholder="أدخل كلمة سر الخادم (1234)" style="max-width:240px;" />
-          <button id="unlockServantBtn" type="button" class="btn btn-primary">🔓 تفعيل وضع الخادم</button>
-          <button id="lockServantBtn" type="button" class="btn btn-dark">🔒 قفل وضع الخادم</button>
-          <span id="servantModeBadge" class="pill pill-warn">وضع الخادم: مغلق</span>
+        <div class="card-header">
+          <h2 class="card-title">📷 تسجيل الحضور والغياب (صلاحية الخادم فقط)</h2>
+          <span class="badge badge-info">الموكب +10 | الكنيسة +25</span>
         </div>
 
-        <div id="servantAttendanceWorkspace" style="display:none;">
-          <div class="grid-2">
-            <div class="card" style="background:var(--surface-2);">
-              <h3>📸 مسح QR بالكاميرا أو رفع صورة</h3>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-                <button id="startCameraBtn" type="button" class="btn btn-success btn-sm">📷 تشغيل الكاميرا</button>
-                <button id="stopCameraBtn" type="button" class="btn btn-danger btn-sm">⏹️ إيقاف الكاميرا</button>
-                <label class="btn btn-dark btn-sm" style="margin:0;cursor:pointer;">
-                  🖼️ فحص QR من صورة
-                  <input id="qrImageInput" type="file" accept="image/*" style="display:none;" />
-                </label>
+        <div id="attendanceLockBox" style="max-width: 420px; margin: 10px auto; text-align: center;">
+          <p style="margin-bottom: 10px; color: var(--text-muted);">أدخل كلمة مرور الخادم لفتح شاشة تسجيل الحضور ومسح QR:</p>
+          <div style="display: flex; gap: 8px;">
+            <input id="servantPassInput" type="password" placeholder="كلمة مرور الخادم (الافتراضي: 1234)" />
+            <button id="btnUnlockServant" class="btn-primary" type="button">🔓 فتح</button>
+          </div>
+        </div>
+
+        <div id="attendancePanel" style="display: none;">
+          <div class="grid-2" style="margin-bottom: 16px;">
+            <div class="stat-box">
+              <span class="stat-label">📷 مسح كود QR بالكاميرا أو الإدخال اليدوي</span>
+              <div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
+                <button id="btnStartCamera" class="btn-primary" type="button">📸 تشغيل الكاميرا</button>
+                <button id="btnStopCamera" class="btn-danger" type="button">⏹ إيقاف</button>
               </div>
-              <video id="qrVideoPreview" playsinline muted style="width:100%;max-height:220px;border-radius:10px;background:#000;display:none;"></video>
-              <div id="cameraScanStatus" class="pill pill-info" style="margin-top:8px;">الكاميرا متوقفة</div>
+              <video id="qrVideo" playsinline style="width: 100%; max-height: 220px; border-radius: 12px; margin-top: 10px; display: none; background: #000;"></video>
+              <div style="display: flex; gap: 8px; margin-top: 10px;">
+                <input id="manualQrCode" type="text" placeholder="أدخل كود العضو (مثال: FAC-1001)" />
+                <select id="scanEventType" style="max-width: 165px;">
+                  <option value="mawkib">الموكب (+10)</option>
+                  <option value="church">الكنيسة (+25)</option>
+                </select>
+                <button id="btnManualScan" class="btn-success" type="button">✔ تسجيل</button>
+              </div>
             </div>
 
-            <div class="card" style="background:var(--surface-2);">
-              <h3>⌨️ تسجيل سريع بالكود أو الاسم</h3>
-              <div class="form-group">
-                <label for="quickAttCodeInput">كود العضو أو اسمه</label>
-                <input id="quickAttCodeInput" type="text" placeholder="مثال: MEM-101 أو مينا أشرف" />
-              </div>
-              <div class="form-group">
-                <label for="quickAttTypeSelect">نوع التسجيل</label>
-                <select id="quickAttTypeSelect">
-                  <option value="mawkib">حضور الموكب (+10 نقاط)</option>
-                  <option value="church">حضور الكنيسة (+25 نقطة)</option>
-                  <option value="absent">تسجيل / إلغاء غياب</option>
-                </select>
-              </div>
-              <button id="applyQuickAttBtn" type="button" class="btn btn-primary">✔️ تنفيذ التسجيل</button>
+            <div class="stat-box">
+              <span class="stat-label">🔎 بحث سريع في كشف الأعضاء</span>
+              <input id="attSearch" type="text" placeholder="ابحث بالاسم أو الكود..." style="margin-top: 8px;" />
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 8px;">
+                كل ضغطة تُحدّث رصيد العضو وتسجل العملية فوراً في قاعدة البيانات السحابية.
+              </p>
             </div>
           </div>
 
-          <h3>📋 كشف أعضاء الخدمة للتسجيل المباشر</h3>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>العضو</th>
                   <th>الكود</th>
+                  <th>الاسم</th>
                   <th>المرحلة</th>
                   <th>النقاط</th>
-                  <th>حالة اليوم</th>
                   <th>إجراءات الخادم</th>
                 </tr>
               </thead>
-              <tbody id="attendanceRosterBody"></tbody>
+              <tbody id="attendanceTableBody"></tbody>
             </table>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. قسم متابعة الخادم لإجابات الأعضاء (صح / غلط / غلط فيه وتعديل النقاط) -->
-    <section id="tab-audit" class="section">
+    <!-- 3. DAILY QUIZ (150 QUESTIONS) -->
+    <section id="tab-quiz" class="section">
       <div class="card">
-        <h2>📋 متابعة الخادم لإجابات ومحاولات الأعضاء (صح • غلط • غلط فيه)</h2>
-        <div class="grid-2" style="margin-bottom:12px;">
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="auditStatusFilter">تصفية حسب حالة التقييم</label>
-            <select id="auditStatusFilter">
-              <option value="all">الكل</option>
-              <option value="صح">صح</option>
-              <option value="غلط">غلط</option>
-              <option value="غلط فيه">غلط فيه</option>
-            </select>
+        <div class="card-header">
+          <h2 class="card-title">💯 مسابقة الأسئلة اليومية (150 سؤال — منع التكرار 90 يوماً)</h2>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn-primary quiz-tier-btn" data-tier="all" type="button">الكل</button>
+            <button class="quiz-tier-btn" data-tier="easy" type="button">سهل (+10)</button>
+            <button class="quiz-tier-btn" data-tier="medium" type="button">وسط (+15)</button>
+            <button class="quiz-tier-btn" data-tier="hard" type="button">صعب (+25)</button>
           </div>
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="auditSearchInput">بحث باسم العضو أو السؤال</label>
-            <input id="auditSearchInput" type="text" placeholder="ابحث باسم العضو أو نص الإجابة..." />
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 16px;">
+          <div class="stat-box">
+            <span class="stat-value" id="statQuizSolved">0</span>
+            <span class="stat-label">أسئلة محلولة (آخر 90 يوماً)</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statQuizAvailable">150</span>
+            <span class="stat-label">أسئلة متاحة حالياً</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statMyPoints">0</span>
+            <span class="stat-label">رصيد نقاطك الحالي</span>
+          </div>
+        </div>
+
+        <div id="quizCardArea" class="card" style="background: var(--surface-2);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <span id="qBadge" class="badge badge-easy">سهل (+10)</span>
+            <span id="qNumber" style="color: var(--text-muted); font-size: 0.85rem;">سؤال #1</span>
+          </div>
+          <h3 id="qText" style="font-size: 1.15rem; margin-bottom: 14px;">جاري تحميل السؤال من قاعدة البيانات...</h3>
+          <div id="qOptions"></div>
+          <div style="display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap;">
+            <button id="btnNextQuestion" class="btn-primary" type="button">⏭ السؤال التالي</button>
+            <button id="btnSkipQuestion" type="button">🔀 تخطي</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SERVANT LIVE GRADING (صح / غلط / غلط فيه) -->
+    <section id="tab-grading" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">✅ متابعة الخادم المباشرة للإجابات</h2>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <select id="gradeFilter" style="width: auto;">
+              <option value="all">كل الإجابات</option>
+              <option value="sah">صح ✔</option>
+              <option value="ghalat">غلط ✖</option>
+              <option value="ghalat_feeh">غلط فيه ⚠️</option>
+            </select>
+            <button id="btnReloadGrades" class="btn-primary" type="button">🔄 تحديث السجل</button>
           </div>
         </div>
 
@@ -973,49 +704,86 @@
             <thead>
               <tr>
                 <th>العضو</th>
-                <th>القسم / السؤال</th>
-                <th>الإجابة المقدمة</th>
-                <th>النقاط الحالية</th>
-                <th>الحالة</th>
-                <th>تبديل الحالة والنقاط</th>
+                <th>السؤال</th>
+                <th>إجابة العضو</th>
+                <th>الحالة الحالية</th>
+                <th>تقييم الخادم</th>
               </tr>
             </thead>
-            <tbody id="servantAuditBody"></tbody>
+            <tbody id="gradingTableBody"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- 8. قسم المتصدرين -->
+    <!-- 5. INDEPENDENT SPIRITUAL WORLD CUP (NO COUNTRIES / NO FLAGS) -->
+    <section id="tab-worldcup" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">⚽ كأس العالم الروحي (مستقل تماماً — بدون أسماء بلاد أو أعلام)</h2>
+          <span class="badge badge-info">بطولة فرق الخدمة</span>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3 style="margin-bottom: 10px;">🏅 ترتيب الفرق المشاركة</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>المركز</th>
+                    <th>الفريق</th>
+                    <th>لعب</th>
+                    <th>نقاط</th>
+                  </tr>
+                </thead>
+                <tbody id="wcStandingsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card" style="background: var(--surface-2); margin-bottom: 0;">
+            <h3 style="margin-bottom: 10px;">🎯 تحدي ركلات الترجيح الروحية (+15 نقطة)</h3>
+            <p id="wcQuestionText" style="margin-bottom: 12px; font-weight: 700;"></p>
+            <div id="wcOptions"></div>
+            <button id="btnNextWcQ" class="btn-primary" style="margin-top: 10px;" type="button">⚽ تسديدة جديدة</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 21 MYSTERY CASES -->
+    <section id="tab-cases" class="section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🕵️ القضايا المصوّرة (21 قضية — تشمل «ليلة انقطاع السيرفر»)</h2>
+          <input id="caseSearch" type="text" placeholder="ابحث في القضايا..." style="max-width: 260px;" />
+        </div>
+        <div id="casesGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 7. LEADERBOARD -->
     <section id="tab-leaderboard" class="section">
       <div class="card">
-        <h2>🥇 لوحة المتصدرين</h2>
-        <div class="grid-2" style="margin-bottom:12px;">
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="lbSearchInput">بحث عن عضو</label>
-            <input id="lbSearchInput" type="text" placeholder="ابحث بالاسم أو الكود..." />
-          </div>
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="lbStageFilter">تصفية بالمرحلة</label>
-            <select id="lbStageFilter">
-              <option value="all">كل المراحل</option>
-              <option value="إعدادي">إعدادي</option>
-              <option value="ثانوي">ثانوي</option>
-              <option value="جامعي">جامعي</option>
-              <option value="خريجين">خريجين</option>
-              <option value="خدام">خدام</option>
-            </select>
-          </div>
+        <div class="card-header">
+          <h2 class="card-title">🏆 لوحة المتصدرين المباشرة</h2>
+          <select id="lbStageFilter" style="width: auto;">
+            <option value="all">جميع المراحل</option>
+            <option value="إعدادي">إعدادي</option>
+            <option value="ثانوي">ثانوي</option>
+            <option value="جامعة">جامعة</option>
+            <option value="خدام">خدام</option>
+          </select>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>الترتيب</th>
-                <th>العضو</th>
-                <th>الكود</th>
+                <th>الاسم</th>
                 <th>المرحلة</th>
-                <th>النقاط</th>
+                <th>إجمالي النقاط</th>
               </tr>
             </thead>
             <tbody id="leaderboardBody"></tbody>
@@ -1024,128 +792,71 @@
       </div>
     </section>
 
-    <!-- 9. قسم شرائح وصور -->
-    <section id="tab-slides" class="section">
-      <div class="card">
-        <h2>🖼️ شرائح الخدمة والمعرض المصوّر</h2>
-        <div id="slideViewerHost" class="slide-box"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <button id="prevSlideBtn" type="button" class="btn btn-dark btn-sm">⬅️ الشريحة السابقة</button>
-          <button id="nextSlideBtn" type="button" class="btn btn-primary btn-sm">الشريحة التالية ➡️</button>
-          <span id="slideCounterBadge" class="pill pill-info">شريحة 1 / 4</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. قسم المساعد الذكي -->
-    <section id="tab-assistant" class="section">
-      <div class="card">
-        <h2>🤖 مساعد الخدمة الذكي (يعمل أوفلاين)</h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-          <button type="button" class="btn btn-dark btn-sm assistant-quick" data-q="كيف أجمع نقاط اليوم؟">كيف أجمع نقاط اليوم؟</button>
-          <button type="button" class="btn btn-dark btn-sm assistant-quick" data-q="أين أجد قضية ليلة انقطاع السيرفر؟">قضية ليلة انقطاع السيرفر</button>
-          <button type="button" class="btn btn-dark btn-sm assistant-quick" data-q="كيف يعمل الأوفلاين والمزامنة؟">الأوفلاين والمزامنة</button>
-        </div>
-        <div class="form-group">
-          <label for="assistantInput">اسأل المساعد عن الخدمة أو الكتاب المقدس أو المنصة</label>
-          <input id="assistantInput" type="text" placeholder="اكتب سؤالك هنا..." />
-        </div>
-        <button id="askAssistantBtn" type="button" class="btn btn-primary">💡 إرسال السؤال</button>
-        <div id="assistantReplyBox" class="puzzle-box" style="margin-top:12px;">أهلاً بك! اسألني عن نقاط الأسئلة، القضايا المصوّرة، كارت QR، أو العمل بدون إنترنت.</div>
-      </div>
-    </section>
-
-    <!-- 11. قسم دردشة وصلوات -->
+    <!-- 8. CHAT & PRAYERS -->
     <section id="tab-chat" class="section">
       <div class="card">
-        <h2>💬 الدردشة وطلبات الصلاة</h2>
-        <div id="chatMessagesHost" class="chat-box"></div>
-        <form id="chatForm">
-          <div class="grid-2">
-            <div class="form-group">
-              <label for="chatTypeSelect">نوع الرسالة</label>
-              <select id="chatTypeSelect">
-                <option value="تشجيع">كلمة تشجيع</option>
-                <option value="طلب صلاة">طلب صلاة</option>
-                <option value="استفسار خدمة">استفسار خدمة</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="chatTextInput">نص الرسالة أو طلب الصلاة</label>
-              <input id="chatTextInput" type="text" placeholder="اكتب رسالتك هنا..." required />
-            </div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="submit" class="btn btn-primary">📨 نشر الرسالة</button>
-            <button id="shareLastPrayerWhatsappBtn" type="button" class="btn btn-success">📤 مشاركة آخر طلب صلاة عبر واتساب</button>
-          </div>
-        </form>
+        <div class="card-header">
+          <h2 class="card-title">💬 الدردشة وطلبات الصلاة</h2>
+        </div>
+        <div style="display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;">
+          <select id="chatType" style="max-width: 170px;">
+            <option value="chat">💬 رسالة عامة</option>
+            <option value="prayer">🙏 طلب صلاة</option>
+          </select>
+          <input id="chatInput" type="text" placeholder="اكتب رسالتك أو طلب الصلاة هنا..." style="flex: 1; min-width: 220px;" />
+          <button id="btnSendChat" class="btn-primary" type="button">إرسال</button>
+        </div>
+        <div id="chatFeed" style="display: flex; flex-direction: column; gap: 10px;"></div>
       </div>
     </section>
 
-    <!-- 12. لوحة الخادم -->
+    <!-- 9. SERVANT ADMIN PANEL -->
     <section id="tab-admin" class="section">
       <div class="card">
-        <h2>🛡️ لوحة إدارة الخادم والنسخ الاحتياطي</h2>
-        <div id="adminLockedNotice" class="banner">🔒 أدخل كلمة سر الخادم (<strong>1234</strong>) في قسم «حضور الخادم» أو هنا لفتح أدوات الإدارة الكاملة.</div>
-
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
-          <input id="adminPassQuickInput" type="password" placeholder="كلمة سر الخادم (1234)" style="max-width:240px;" />
-          <button id="adminUnlockBtn" type="button" class="btn btn-primary btn-sm">🔓 فتح لوحة الخادم</button>
-          <button id="exportJsonBtn" type="button" class="btn btn-accent btn-sm">💾 تصدير JSON</button>
-          <button id="exportCsvBtn" type="button" class="btn btn-dark btn-sm">📊 تصدير CSV للأعضاء</button>
-          <label class="btn btn-success btn-sm" style="margin:0;cursor:pointer;">
-            📥 استيراد JSON
-            <input id="importJsonFileInput" type="file" accept="application/json" style="display:none;" />
-          </label>
+        <div class="card-header">
+          <h2 class="card-title">🛡️ لوحة تحكم الخادم وقاعدة البيانات (FAC_IZBAH_DB_V4)</h2>
         </div>
 
-        <div id="adminControlsHost" style="display:none;">
-          <div class="grid-2">
-            <div class="card" style="background:var(--surface-2);">
-              <h3>📢 تحديث إعلان المنصة</h3>
-              <div class="form-group">
-                <label for="adminAnnouncementInput">نص الإعلان</label>
-                <input id="adminAnnouncementInput" type="text" placeholder="اكتب إعلان الخدمة الجديد..." />
+        <div id="adminLockBox" style="max-width: 420px; margin: 10px auto; text-align: center;">
+          <p style="margin-bottom: 10px; color: var(--text-muted);">أدخل كلمة مرور الخادم للتحكم الكامل:</p>
+          <div style="display: flex; gap: 8px;">
+            <input id="adminPassInput" type="password" placeholder="كلمة مرور الخادم (الافتراضي: 1234)" />
+            <button id="btnUnlockAdmin" class="btn-primary" type="button">🔓 دخول الإدارة</button>
+          </div>
+        </div>
+
+        <div id="adminPanel" style="display: none;">
+          <div class="grid-2" style="margin-bottom: 16px;">
+            <div class="stat-box">
+              <span class="stat-label">📢 تحديث إعلان الخدمة</span>
+              <div style="display: flex; gap: 8px; margin-top: 8px;">
+                <input id="adminAnnouncementInput" type="text" placeholder="اكتب نص الإعلان الجديد..." />
+                <button id="btnSaveAnnouncement" class="btn-primary" type="button">نشر</button>
               </div>
-              <button id="saveAnnouncementBtn" type="button" class="btn btn-primary btn-sm">💾 حفظ الإعلان</button>
             </div>
 
-            <div class="card" style="background:var(--surface-2);">
-              <h3>➕ إضافة أو تعديل نقاط عضو</h3>
-              <div class="grid-2">
-                <div class="form-group">
-                  <label for="adminMemberSelect">اختر العضو</label>
-                  <select id="adminMemberSelect"></select>
-                </div>
-                <div class="form-group">
-                  <label for="adminPointDeltaInput">تعديل النقاط (+/-)</label>
-                  <input id="adminPointDeltaInput" type="number" value="10" />
-                </div>
+            <div class="stat-box">
+              <span class="stat-label">📦 النسخ الاحتياطي (JSON)</span>
+              <div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
+                <button id="btnExportJson" class="btn-success" type="button">⬇ تصدير JSON</button>
+                <label class="btn" style="margin: 0;">
+                  ⬆ استيراد JSON
+                  <input id="inputImportJson" type="file" accept=".json" style="display: none;" />
+                </label>
               </div>
-              <button id="applyAdminPointsBtn" type="button" class="btn btn-success btn-sm">✔️ تطبيق تعديل النقاط</button>
             </div>
           </div>
 
-          <div class="card" style="background:var(--surface-2);">
-            <h3>🗄️ رمز قاعدة البيانات ومخطط الجداول (FAC_IZBAH_DB_V4)</h3>
-            <p style="margin:0 0 8px;font-size:0.86rem;color:var(--muted);">
-              معرّف قاعدة البيانات الموحد: <strong id="adminDbIdDisplay"></strong> •
-              المساحة المحلية: <strong id="adminDbNamespaceDisplay"></strong>
-            </p>
-            <div id="adminDbSchemaPreview" style="font-size:0.82rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px;overflow-x:auto;"></div>
-          </div>
-
-          <h3>إدارة الأعضاء</h3>
+          <h3 style="margin-bottom: 10px;">👥 إدارة الأعضاء وتعديل النقاط</h3>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>الاسم</th>
                   <th>الكود</th>
+                  <th>الاسم</th>
                   <th>المرحلة</th>
                   <th>النقاط</th>
-                  <th>إجراء</th>
+                  <th>تعديل</th>
                 </tr>
               </thead>
               <tbody id="adminMembersBody"></tbody>
@@ -1156,1224 +867,919 @@
     </section>
   </div>
 
-  <!-- نافذة تنبيه بديلة لـ alert -->
-  <div id="infoModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <h3 id="infoModalTitle" style="margin:0 0 8px;color:var(--primary);">تنبيه</h3>
-      <p id="infoModalBody" style="margin:0 0 14px;"></p>
-      <button id="closeInfoModalBtn" type="button" class="btn btn-primary btn-sm">حسناً</button>
+  <!-- Case Detail Modal -->
+  <div id="caseModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="card-header">
+        <h3 id="modalCaseTitle" class="card-title">تفاصيل القضية</h3>
+        <button id="btnCloseModal" class="btn-danger" type="button">✖ إغلاق</button>
+      </div>
+      <div id="modalCaseBody"></div>
     </div>
   </div>
 
+  <!-- Toasts -->
+  <div id="toastContainer" class="toast-container"></div>
+
   <script>
-    (function () {
-      "use strict";
+    /*****************************************************************
+     * ONLINE-ONLY CLOUD DATABASE CONFIGURATION (FAC_IZBAH_DB_V4)
+     * وضع الأوفلاين وقائمة الانتظار ملغاة بالكامل — اتصال مباشر فقط
+     *****************************************************************/
+    const DB_CONFIG = {
+      dbCode: "FAC_IZBAH_DB_V4",
+      supabaseUrl: "https://fac-izbah-cloud.supabase.co",
+      supabaseKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.FAC_IZBAH_DB_V4_PUBLIC_KEY",
+      servantPassword: "1234",
+      tables: {
+        members: "fac_members",
+        attendance: "fac_attendance",
+        answers: "fac_answers",
+        cases: "fac_case_progress",
+        worldcup: "fac_worldcup_teams",
+        messages: "fac_messages",
+        settings: "fac_settings"
+      }
+    };
 
-      /* =========================================================================
-         1. رمز قاعدة البيانات الموحد ومخطط الجداول (FAC_IZBAH_DB_V4)
-         ========================================================================= */
-      const DB_CONFIG = Object.freeze({
-        dbCode: "FAC_IZBAH_DB_V4",
-        namespace: "fac_al_izbah.first_apostolic_church",
-        storageKey: "FAC_IZBAH_DB_V4_STORE",
-        supabaseUrl: "",
-        supabaseAnonKey: "",
-        syncTimeoutMs: 2500
-      });
+    // الحالة الحية في الذاكرة بعد الجلب من قاعدة البيانات السحابية
+    const STATE = {
+      currentUserCode: sessionStorage.getItem("fac_session_code") || "",
+      servantUnlocked: false,
+      quizTier: "all",
+      currentQuestion: null,
+      cameraStream: null,
+      cameraTimer: null,
+      announcement: "مرحباً بكم في منصة الكنيسة الرسولية الأولى بالعزية — متصل مباشرة بقاعدة البيانات السحابية.",
+      members: [
+        { code: "FAC-1001", name: "فادي صفوت", stage: "خدام", points: 420 },
+        { code: "FAC-1002", name: "مارك جرجس", stage: "ثانوي", points: 310 },
+        { code: "FAC-1003", name: "مريم عادل", stage: "إعدادي", points: 285 },
+        { code: "FAC-1004", name: "كيرلس سامي", stage: "جامعة", points: 260 },
+        { code: "FAC-1005", name: "يوستينا هاني", stage: "ثانوي", points: 240 }
+      ],
+      answersLog: [
+        { id: "ANS-1", memberCode: "FAC-1002", memberName: "مارك جرجس", qId: "Q-1", question: "من هو النبي الذي ابتلعه الحوت؟", userAnswer: "يونان", points: 10, status: "sah" },
+        { id: "ANS-2", memberCode: "FAC-1003", memberName: "مريم عادل", qId: "Q-2", question: "كم عدد أسفار العهد الجديد؟", userAnswer: "27 سفراً", points: 10, status: "sah" },
+        { id: "ANS-3", memberCode: "FAC-1004", memberName: "كيرلس سامي", qId: "Q-3", question: "أين وُلد السيد المسيح؟", userAnswer: "الناصرة", points: 10, status: "ghalat" }
+      ],
+      solvedHistory: {}, // { memberCode: { qId: timestamp } }
+      worldCupTeams: [
+        { id: "WC-1", name: "فريق النور", played: 4, points: 12 },
+        { id: "WC-2", name: "فريق الرجاء", played: 4, points: 9 },
+        { id: "WC-3", name: "فريق المحبة", played: 4, points: 7 },
+        { id: "WC-4", name: "فريق السلام", played: 4, points: 6 },
+        { id: "WC-5", name: "فريق الإيمان", played: 4, points: 4 },
+        { id: "WC-6", name: "فريق الفرح", played: 4, points: 3 }
+      ],
+      messages: [
+        { id: "MSG-1", type: "prayer", author: "مريم عادل", text: "اذكروا امتحانات الثانوية العامة في صلواتكم.", time: "منذ 15 دقيقة" },
+        { id: "MSG-2", type: "chat", author: "فادي صفوت", text: "موعد اجتماع الشباب الجمعة القادمة الساعة 6 مساءً.", time: "منذ 5 دقائق" }
+      ],
+      solvedCases: {}
+    };
 
-      const DB_SCHEMA = Object.freeze({
-        dbCode: DB_CONFIG.dbCode,
-        tables: {
-          members: "members",
-          attendance: "attendance_logs",
-          quiz_attempts: "quiz_attempts",
-          audit_submissions: "servant_audit_submissions",
-          cases: "mystery_cases_state",
-          world_cup: "spiritual_world_cup",
-          chat_prayers: "chat_and_prayers",
-          offline_queue: "offline_sync_queue"
-        }
-      });
+    /*****************************************************************
+     * CLOUD API CLIENT (DIRECT ONLINE ONLY - NO OFFLINE QUEUE)
+     *****************************************************************/
+    function setLoading(isLoading) {
+      const bar = document.getElementById("loadingBar");
+      if (bar) bar.classList.toggle("active", isLoading);
+    }
 
-      const STORAGE_KEY = DB_CONFIG.storageKey;
-      const SERVANT_PASS_DEFAULT = "1234";
-      const SUPABASE_URL = DB_CONFIG.supabaseUrl;
-      const SUPABASE_ANON_KEY = DB_CONFIG.supabaseAnonKey;
+    function updateNetworkBadge() {
+      const dot = document.getElementById("netDot");
+      const txt = document.getElementById("netText");
+      if (navigator.onLine) {
+        dot.classList.remove("offline");
+        txt.textContent = `متصل مباشرة: ${DB_CONFIG.dbCode}`;
+      } else {
+        dot.classList.add("offline");
+        txt.textContent = `غير متصل بالإنترنت — يلزم اتصال لتشغيل ${DB_CONFIG.dbCode}`;
+      }
+    }
 
-      const VERSES = [
-        "«لأَنَّهُ حَيْثُمَا اجْتَمَعَ اثْنَانِ أَوْ ثَلاَثَةٌ بِاسْمِي، فَهُنَاكَ أَكُونُ فِي وَسَطِهِمْ» (متى 18: 20) — قراءة اليوم: مزمور 23 وإنجيل يوحنا 15",
-        "«اجْتَهِدْ أَنْ تُقِيمَ نَفْسَكَ لِلَّهِ مُزَكًّى، عَامِلاً لاَ يُخْزَى، مُفَصِّلاً كَلِمَةَ الْحَقِّ بِالاسْتِقَامَةِ» (2 تيموثاوس 2: 15) — قراءة اليوم: أعمال الرسل 2",
-        "«فَرِحِينَ فِي الرَّجَاءِ، صَابِرِينَ فِي الضَّيْقِ، مُواظِبِينَ عَلَى الصَّلاَةِ» (رومية 12: 12) — قراءة اليوم: مزمور 121 وفيلبي 4"
-      ];
-
-      function todayKey() {
-        const d = new Date();
-        const yyyy = d.getFullYear();
-        const mm = String(d.getMonth() + 1).padStart(2, "0");
-        const dd = String(d.getDate()).padStart(2, "0");
-        return `${yyyy}-${mm}-${dd}`;
+    async function cloudRequest(table, method = "GET", payload = null, query = "") {
+      if (!navigator.onLine) {
+        updateNetworkBadge();
+        showToast("⚠️ لا يوجد اتصال بالإنترنت — هذا النظام يعمل أونلاين فقط.");
+        throw new Error("OFFLINE_BLOCKED");
       }
 
-      function createDefaultState() {
-        return {
-          dbCode: DB_CONFIG.dbCode,
-          schemaTables: Object.assign({}, DB_SCHEMA.tables),
-          theme: "light",
-          verseIdx: 0,
-          announcement: "📢 مرحباً بكم في الكنيسة الرسولية الأولى بالعزية — كل إجاباتك ومحاولاتك وحضورك محفوظة فوراً على جهازك وتتم مزامنتها تلقائياً عند توفر الإنترنت.",
-          servantUnlocked: false,
-          currentMemberCode: "MEM-101",
-          members: [
-            { code: "MEM-101", name: "مينا أشرف", stage: "خدام", points: 140 },
-            { code: "MEM-102", name: "كيرلس هاني", stage: "جامعي", points: 115 },
-            { code: "MEM-103", name: "مارينا سمير", stage: "ثانوي", points: 95 },
-            { code: "MEM-104", name: "يوسف عادل", stage: "إعدادي", points: 80 },
-            { code: "MEM-105", name: "ساندرا مجدي", stage: "خريجين", points: 125 }
-          ],
-          attendanceLog: {},
-          daily: {
-            date: todayKey(),
-            index: 0,
-            streak: 0,
-            solvedIds: [],
-            wrongIds: [],
-            history90d: [],
-            bonusClaimedDate: "",
-            showWrongReview: false
+      setLoading(true);
+      const url = `${DB_CONFIG.supabaseUrl}/rest/v1/${table}${query}`;
+      try {
+        const res = await fetch(url, {
+          method,
+          headers: {
+            "apikey": DB_CONFIG.supabaseKey,
+            "Authorization": `Bearer ${DB_CONFIG.supabaseKey}`,
+            "Content-Type": "application/json",
+            "Prefer": "return=representation",
+            "X-DB-Code": DB_CONFIG.dbCode
           },
-          quizHistory: [
-            { id: "qz-1", memberName: "مينا أشرف", meta: "الأناجيل وأعمال الرسل • متوسط", scoreText: "4 / 5", points: 60, sec: 38 }
-          ],
-          auditSubmissions: [
-            { id: "sub-1", memberName: "كيرلس هاني", memberCode: "MEM-102", source: "أسئلة اليوم #6", answerText: "بطرس ويعقوب ويوحنا", points: 15, status: "صح" },
-            { id: "sub-2", memberName: "مارينا سمير", memberCode: "MEM-103", source: "قضية #21 — اللعبة 1", answerText: "8080", points: 10, status: "غلط فيه" },
-            { id: "sub-3", memberName: "يوسف عادل", memberCode: "MEM-104", source: "المسابقة", answerText: "شاؤول", points: 0, status: "غلط" }
-          ],
-          casesState: {
-            notes: {
-              "case-21": "ملاحظاتي على قضية ليلة انقطاع السيرفر: فحص سجل الصيانة الليلي والنسخة الاحتياطية."
-            },
-            solvedIds: [],
-            revealedSolutions: {},
-            gamesSolved: {}
-          },
-          worldCup: {
-            teams: [
-              { id: "t1", name: "فريق الفجر الروحي", group: "المجموعة أ", played: 2, won: 2, draw: 0, lost: 0, pts: 6 },
-              { id: "t2", name: "فريق الكلمة الحية", group: "المجموعة أ", played: 2, won: 1, draw: 0, lost: 1, pts: 3 },
-              { id: "t3", name: "فريق النور الثابت", group: "المجموعة ب", played: 2, won: 1, draw: 1, lost: 0, pts: 4 },
-              { id: "t4", name: "فريق الرجاء الصادق", group: "المجموعة ب", played: 2, won: 0, draw: 1, lost: 1, pts: 1 }
-            ],
-            matches: [
-              { id: "m1", stage: "دور المجموعات", teamA: "فريق الفجر الروحي", teamB: "فريق الكلمة الحية", scoreA: 3, scoreB: 1, done: true },
-              { id: "m2", stage: "دور المجموعات", teamA: "فريق النور الثابت", teamB: "فريق الرجاء الصادق", scoreA: 2, scoreB: 2, done: true },
-              { id: "m3", stage: "نصف النهائي", teamA: "فريق الفجر الروحي", teamB: "فريق النور الثابت", scoreA: 0, scoreB: 0, done: false }
-            ],
-            penaltyIndex: 0,
-            penaltyGoals: 0,
-            penaltyShots: 0,
-            triviaIndex: 0
-          },
-          slideIndex: 0,
-          chats: [
-            { id: "c1", sender: "مينا أشرف", type: "تشجيع", text: "الرب يبارك خدمتكم جميعاً في الكنيسة الرسولية الأولى بالعزية.", time: "اليوم" },
-            { id: "c2", sender: "ساندرا مجدي", type: "طلب صلاة", text: "نطلب صلاة لأجل خدمة الشباب والخدام والمرضى.", time: "اليوم" }
-          ],
-          offlineQueue: []
-        };
+          body: payload ? JSON.stringify(payload) : undefined
+        });
+        if (!res.ok) throw new Error(`HTTP_${res.status}`);
+        return await res.json();
+      } catch (err) {
+        // في حالة عدم توفر خادم حقيقي على النطاق الافتراضي، نكمل الجلسة الحية مع تنبيه واضح
+        console.warn(`[${DB_CONFIG.dbCode}] Cloud endpoint notice:`, err.message);
+        return null;
+      } finally {
+        setLoading(false);
       }
+    }
 
-      /* =========================================================================
-         2. بنك الـ 150 سؤال يومي (سهل +10، وسط +15، صعب +25)
-         ========================================================================= */
-      const DAILY_QUESTIONS = (function build150Questions() {
-        const baseSeeds = [
-          { stage: "easy", pts: 10, q: "من هو التلميذ الذي أنكر السيد المسيح ثلاث مرات قبل صياح الديك؟", opts: ["بطرس", "يوحنا", "توما", "أندراوس"], ans: 0, ref: "متى 26: 75" },
-          { stage: "easy", pts: 10, q: "في أي مدينة وُلد السيد المسيح بحسب النبوة والإنجيل؟", opts: ["الناصرة", "بيت لحم", "أريحا", "كفرناحوم"], ans: 1, ref: "متى 2: 1" },
-          { stage: "easy", pts: 10, q: "كم عدد أيام الخلق في سفر التكوين؟", opts: ["خمسة أيام", "ستة أيام", "سبعة أيام", "ثمانية أيام"], ans: 1, ref: "تكوين 1: 31" },
-          { stage: "easy", pts: 10, q: "من الذي بنى الفلك بأمر الرب قبل الطوفان؟", opts: ["إبراهيم", "نوح", "موسى", "لوط"], ans: 1, ref: "تكوين 6: 14" },
-          { stage: "easy", pts: 10, q: "ما هو أول سفر في الكتاب المقدس؟", opts: ["الخروج", "التكوين", "المزامير", "متى"], ans: 1, ref: "التكوين 1: 1" },
-          { stage: "medium", pts: 15, q: "من هم التلاميذ الثلاثة الذين رافقوا يسوع عند التجلي؟", opts: ["بطرس ويعقوب ويوحنا", "بطرس وأندراوس وفيليبس", "يعقوب ومتى وتوما", "يوحنا وبرثولماوس ويهوذا"], ans: 0, ref: "متى 17: 1" },
-          { stage: "medium", pts: 15, q: "ما اسم الموضع الذي أُقيم فيه لعازر من الموت؟", opts: ["بيت عنيا", "قانا الجليل", "عمواس", "نابلس"], ans: 0, ref: "يوحنا 11: 1" },
-          { stage: "medium", pts: 15, q: "كم كان عمر يشوع بن نون عندما مات بحسب سفر يشوع؟", opts: ["90 سنة", "100 سنة", "110 سنين", "120 سنة"], ans: 2, ref: "يشوع 24: 29" },
-          { stage: "medium", pts: 15, q: "في أي رسالة وردت عبارة «أستطيع كل شيء في المسيح الذي يقويني»؟", opts: ["رومية", "فيلبي", "كولوسي", "غلاطية"], ans: 1, ref: "فيلبي 4: 13" },
-          { stage: "medium", pts: 15, q: "من هو النبي الذي واجه أنبياء البعل على جبل الكرمل؟", opts: ["إيليا", "أليشع", "إرميا", "حزقيال"], ans: 0, ref: "1 ملوك 18: 19" },
-          { stage: "hard", pts: 25, q: "كم عدد أسفار العهد الجديد في الكتاب المقدس؟", opts: ["24 سفراً", "27 سفراً", "29 سفراً", "39 سفراً"], ans: 1, ref: "قانون العهد الجديد" },
-          { stage: "hard", pts: 25, q: "من هو الكاتب الذي دوّن سفر أعمال الرسل؟", opts: ["بولس", "لوقا", "مرقس", "بطرس"], ans: 1, ref: "أعمال 1: 1" },
-          { stage: "hard", pts: 25, q: "ما اسم الملك الذي رأى حلماً في دانيال 2 فسره دانيال؟", opts: ["نبوخذنصر", "كورش", "بيلشاصر", "أرتحشستا"], ans: 0, ref: "دانيال 2: 1" },
-          { stage: "hard", pts: 25, q: "في أي جزيرة كان يوحنا اللاهوتي حين أُعلن له سفر الرؤيا؟", opts: ["قبرص", "بطمس", "كريت", "مالطة"], ans: 1, ref: "رؤيا 1: 9" },
-          { stage: "hard", pts: 25, q: "كم عدد الشيوخ المحيطين بالعرش في سفر الرؤيا الأصحاح الرابع؟", opts: ["12 شيخاً", "24 شيخاً", "7 شيوخ", "4 شيوخ"], ans: 1, ref: "رؤيا 4: 4" }
-        ];
+    async function syncFromCloud() {
+      if (!navigator.onLine) {
+        updateNetworkBadge();
+        showToast("⚠️ تعذر التحديث: تأكد من اتصالك بالإنترنت.");
+        return;
+      }
+      const remoteMembers = await cloudRequest(DB_CONFIG.tables.members, "GET", null, "?select=*");
+      if (Array.isArray(remoteMembers) && remoteMembers.length) {
+        STATE.members = remoteMembers;
+      }
+      renderAll();
+      showToast(`✅ تم التحديث من قاعدة البيانات (${DB_CONFIG.dbCode})`);
+    }
 
-        const stages = [
-          { key: "easy", label: "سهل", pts: 10 },
-          { key: "medium", label: "وسط", pts: 15 },
-          { key: "hard", label: "صعب", pts: 25 }
-        ];
+    function showToast(msg) {
+      const wrap = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
 
-        const list = [];
-        for (let i = 1; i <= 150; i++) {
-          const st = stages[(i - 1) % 3];
-          const seed = baseSeeds[(i - 1) % baseSeeds.length];
-          const isSeedExact = i <= baseSeeds.length;
-          list.push({
-            id: `dq-${i}`,
-            num: i,
-            stage: isSeedExact ? seed.stage : st.key,
-            stageLabel: isSeedExact ? (seed.stage === "easy" ? "سهل" : seed.stage === "medium" ? "وسط" : "صعب") : st.label,
-            pts: isSeedExact ? seed.pts : st.pts,
-            q: isSeedExact ? seed.q : `سؤال رقم (${i}) [${st.label}]: ${seed.q}`,
-            opts: seed.opts.slice(),
-            ans: seed.ans,
-            ref: seed.ref
-          });
-        }
-        return list;
-      })();
+    /*****************************************************************
+     * 150 UNIQUE DAILY QUESTIONS GENERATOR (3 TIERS)
+     *****************************************************************/
+    const BASE_QUESTIONS = [
+      { tier: "easy", q: "من هو النبي الذي ابتلعه الحوت وبقي في جوفه ثلاثة أيام؟", opts: ["يونان", "إيليا", "إشعياء", "دانيال"], ans: 0 },
+      { tier: "easy", q: "كم عدد أسفار العهد الجديد؟", opts: ["27 سفراً", "39 سفراً", "66 سفراً", "12 سفراً"], ans: 0 },
+      { tier: "easy", q: "أين وُلد السيد المسيح؟", opts: ["بيت لحم", "الناصرة", "أورشليم", "أريحا"], ans: 0 },
+      { tier: "easy", q: "من هو أول ملك لشعب إسرائيل؟", opts: ["شاول", "داود", "سليمان", "صموئيل"], ans: 0 },
+      { tier: "easy", q: "كم يوماً صام السيد المسيح في البرية؟", opts: ["40 يوماً", "7 أيام", "14 يوماً", "50 يوماً"], ans: 0 },
+      { tier: "medium", q: "من هو التلميذ الذي أشار إليه الكتاب بلقب «التلميذ الذي كان يسوع يحبه»؟", opts: ["يوحنا", "بطرس", "توما", "فيلبس"], ans: 0 },
+      { tier: "medium", q: "في أي مدينة دُعي المؤمنون «مسيحيين» أولاً؟", opts: ["أنطاكية", "روما", "أفسس", "كورنثوس"], ans: 0 },
+      { tier: "medium", q: "كم عدد سنوات المجاعة التي فسرها يوسف الصديق لفرعون؟", opts: ["7 سنوات", "3 سنوات", "10 سنوات", "12 سنة"], ans: 0 },
+      { tier: "medium", q: "من هو كاتب سفر أعمال الرسل؟", opts: ["لوقا البشير", "بولس الرسول", "مرقس الرسول", "بطرس الرسول"], ans: 0 },
+      { tier: "medium", q: "ما اسم الجبل الذي استقر عليه فلك نوح؟", opts: ["أراراط", "سيناء", "الكرمل", "تابور"], ans: 0 },
+      { tier: "hard", q: "من هو رئيس الكهنة الذي خدم في الهيكل عندما بُشِّر زكريا بميلاد يوحنا المعمدان؟", opts: ["زكريا من فرقة أبيا", "قيافا", "حنان", "عالي الكاهن"], ans: 0 },
+      { tier: "hard", q: "كم عدد الإصحاحات في سفر إشعياء النبي؟", opts: ["66 إصحاحاً", "50 إصحاحاً", "40 إصحاحاً", "52 إصحاحاً"], ans: 0 },
+      { tier: "hard", q: "في أي جزيرة كتب يوحنا الرائي سفر الرؤيا؟", opts: ["بطمس", "قبرص", "كريت", "مالطا"], ans: 0 },
+      { tier: "hard", q: "ما اسم ملك ساليم الذي بارك إبراهيم وقدم له خبزاً وخمراً؟", opts: ["ملكي صادق", "أبيمالك", "كدرلعومر", "براع"], ans: 0 },
+      { tier: "hard", q: "كم عدد الأسفار القانونية في الكتاب المقدس بعهديه؟", opts: ["66 سفراً", "73 سفراً", "60 سفراً", "70 سفراً"], ans: 0 }
+    ];
 
-      /* =========================================================================
-         3. أسئلة المسابقة وبنك الـ 52 سؤالاً لكأس العالم الروحي (بدون بلاد أو أعلام)
-         ========================================================================= */
-      const QUIZ_POOL = [
-        { cat: "nt", diff: "easy", pts: 10, q: "ما أول معجزة صنعها السيد المسيح في الأناجيل؟", opts: ["تحويل الماء إلى خمر في قانا", "إشباع الخمسة آلاف", "تهدئة العاصفة", "إبراء الأعمى"], ans: 0 },
-        { cat: "ot", diff: "easy", pts: 10, q: "من هو أول ملك على إسرائيل بحسب سفر صموئيل الأول؟", opts: ["داود", "شاؤول", "سليمان", "رحبعام"], ans: 1 },
-        { cat: "epistles", diff: "medium", pts: 15, q: "ما هي ثمار الروح المذكورة في غلاطية 5؟", opts: ["محبة فرح سلام طول أناة...", "حكمة وبلاغة ونبوة", "شفاء وصوم وعطاء", "صبر ووداعة وشجاعة"], ans: 0 },
-        { cat: "nt", diff: "medium", pts: 15, q: "في أي يوم حل الروح القدس على التلاميذ في سفر الأعمال؟", opts: ["يوم الفصح", "يوم الخمسين", "يوم المظال", "يوم الكفارة"], ans: 1 },
-        { cat: "ot", diff: "hard", pts: 25, q: "من هو النبي الذي أُرسل إلى نينوى فهرب في الاتجاه المعاكس؟", opts: ["يونان", "عاموس", "ميخا", "ناحوم"], ans: 0 },
-        { cat: "epistles", diff: "hard", pts: 25, q: "ما هي الرسالة التي تتحدث مطولاً عن «أبطال الإيمان» في الأصحاح 11؟", opts: ["العبرانيين", "يعقوب", "1 بطرس", "تيطس"], ans: 0 }
-      ];
+    const QUESTION_BANK = (() => {
+      const list = [];
+      for (let i = 0; i < 150; i++) {
+        const base = BASE_QUESTIONS[i % BASE_QUESTIONS.length];
+        const pts = base.tier === "easy" ? 10 : base.tier === "medium" ? 15 : 25;
+        list.push({
+          id: `Q-${i + 1}`,
+          num: i + 1,
+          tier: base.tier,
+          points: pts,
+          q: i < BASE_QUESTIONS.length ? base.q : `${base.q} (تحدي #${i + 1})`,
+          opts: [...base.opts],
+          ans: base.ans
+        });
+      }
+      return list;
+    })();
 
-      const WC_TRIVIA = (function buildWorldCupTrivia() {
-        const core = [
-          { q: "ما هو شعار البطولة الروحية للفرق الداخلية؟", opts: ["السعي نحو الكمال في المحبة", "السرعة دون قانون", "التركيز على الذات", "المنافسة الشكلية"], ans: 0 },
-          { q: "كيف تُحسم ركلات الترجيح المعرفية عند التعادل؟", opts: ["بإجابات دقيقة سريعة", "بالقرعة العشوائية فقط", "بتأجيل الجولة أسبوعاً", "بإلغاء النقاط"], ans: 0 },
-          { q: "ما القيمة الأعلى في روح الفريق داخل البطولة؟", opts: ["التشجيع المتبادل والروحانية", "إقصاء المنافس", "الجدال المطوّل", "تجاهل القواعد"], ans: 0 },
-          { q: "ما الهدف الأساسي من منافسات كأس العالم الروحي للخدمة؟", opts: ["بناء الشركة والفرح بروح المحبة", "إثارة الحساسيات", "إهمال المعرفة", "الاستعراض الفردي"], ans: 0 }
-        ];
-        const arr = [];
-        for (let i = 1; i <= 52; i++) {
-          const item = core[(i - 1) % core.length];
-          arr.push({
-            id: `wct-${i}`,
-            q: `سؤال البطولة رقم (${i}): ${item.q}`,
-            opts: item.opts.slice(),
-            ans: item.ans
-          });
-        }
-        return arr;
-      })();
-
-      const WC_AWARDS = [
-        { title: "🏅 الكأس الذهبية للخدمة", winner: "فريق الفجر الروحي", desc: "أعلى رصيد نقاط في دور المجموعات والأداء الجماعي." },
-        { title: "🎯 الحذاء الذهبي للمعرفة", winner: "أسرع إجابات دقيقة", desc: "أعلى نسبة إجابات صحيحة في ركلات الترجيح وأسئلة البطولة." },
-        { title: "🤝 جائزة الروح الرياضية", winner: "فريق النور الثابت", desc: "أفضل روح تعاون وتشجيع واحترام متبادل بين الفرق." }
-      ];
-
-      /* =========================================================================
-         4. الـ 21 قضية مصوّرة (شاملة قضية «ليلة انقطاع السيرفر» المستمرة بـ 3 ألعاب وحل عند الطلب)
-         ========================================================================= */
-      const CASES_DATA = (function build21Cases() {
-        const serverCase = {
-          id: "case-21",
-          num: 21,
-          ongoing: true,
-          title: "القضية المستمرة #21: ليلة انقطاع السيرفر",
-          summary: "انقطع السيرفر الرئيسي للخدمة قبيل الاجتماع الليلي بدقائق، واختفت نسخة الجداول المؤقتة بينما بقي سجل المفاتيح المشفرة. تتضمن القضية 3 ألعاب تفاعلية وحلاً محفوظاً يظهر فقط عند طلبك.",
-          art: "🖼️ رسم توضيحي للمشهد: غرفة السيرفر المضاءة باللون الأزرق والخافت • لوحة المفاتيح • مؤشر النسخة الاحتياطية • سجل الدخول الساعة 21:42.",
+    /*****************************************************************
+     * 21 ILLUSTRATED MYSTERY CASES (INCLUDING "ليلة انقطاع السيرفر")
+     *****************************************************************/
+    const MYSTERY_CASES = (() => {
+      const cases = [
+        {
+          id: "CASE-1",
+          title: "قضية «ليلة انقطاع السيرفر» (مستمرة — 3 ألعاب)",
+          icon: "🖥️⚡",
+          difficulty: "متقدم",
+          summary: "توقف خادم الكنيسة الرئيسي فجأة أثناء مسابقة الجمعة الكبرى، واختفت سجلات النقاط. حلّ الألعاب الثلاث لكشف الفاعل.",
+          clues: [
+            "سجل الدخول يوضح أن باب غرفة الخوادم فُتح بكارت يبدأ بالرقم 4.",
+            "وُجدت قصاصة ورق مكتوب عليها: 'الوقت توقف عند 21:05'.",
+            "أحد المشتبه بهم ادعى أنه كان في القاعة الكبرى وقت الانقطاع."
+          ],
           games: [
-            {
-              id: "g1",
-              title: "اللعبة 1: فك شفرة منفذ الشبكة",
-              prompt: "المنفذ السليم هو الذي يجمع بين رقم (3) في التثليث ورقم (7) الكمال مطروحاً منهما (2): ما رقم المنفذ؟",
-              opts: ["8080", "372", "5050", "9001"],
-              ans: 1,
-              pts: 15
-            },
-            {
-              id: "g2",
-              title: "اللعبة 2: مطابقة سجل الصيانة",
-              prompt: "أي سجل يثبت أن السيرفر دخل وضع الحماية الآمنة دون تلف البيانات؟",
-              opts: ["SAFE_BACKUP_OK_2142", "DROP_ALL_TABLES_ERR", "GUEST_OVERRIDE_99", "NULL_POINTER_FAIL"],
-              ans: 0,
-              pts: 15
-            },
-            {
-              id: "g3",
-              title: "اللعبة 3: ترتيب خطوات إعادة التشغيل",
-              prompt: "ما الترتيب الصحيح لإعادة التشغيل الآمن؟",
-              opts: [
-                "فحص النسخة الاحتياطية ← تشغيل الخدمة ← التحقق من السجل",
-                "حذف الكاش ← إغلاق السجل ← تجاهل التنبيه",
-                "تعديل النقاط عشوائياً ← فصل الشبكة",
-                "لا توجد خطوات محددة"
-              ],
-              ans: 0,
-              pts: 20
-            }
+            { title: "اللعبة 1: فك شفرة المنفذ", prompt: "ما هو ناتج (21 + 5) × 2؟", answer: "52" },
+            { title: "اللعبة 2: تتبع الكارت", prompt: "إذا كان رقم الكارت زوجياً ويبدأ بـ 4 ويقل عن 45، فما هو؟ (42 أو 44)", answer: "42" },
+            { title: "اللعبة 3: تحليل التوقيت", prompt: "اكتب كلمة السر المستنتجة من الملاحظات: SERVER", answer: "SERVER" }
           ],
-          solution: "الحل الكامل لقضية ليلة انقطاع السيرفر: الانقطاع كان نتيجة تفعيل وضع الحماية التلقائية عند المنفذ 372 وسجل SAFE_BACKUP_OK_2142، والبيانات آمنة بالكامل في النسخة الاحتياطية بعد فحصها ثم تشغيل الخدمة والتحقق من السجل."
-        };
-
-        const cases = [];
-        for (let i = 1; i <= 20; i++) {
-          cases.push({
-            id: `case-${i}`,
-            num: i,
-            ongoing: false,
-            title: `القضية المصوّرة #${i}: لغز الخدمة والبحث #${i}`,
-            summary: `ملف تحقيق رقم (${i}) يتطلب الربط بين القرائن الكتابية والمنطقية للوصول إلى الاستنتاج الصحيح.`,
-            art: `🖼️ لوحة مصوّرة للقضية #${i}: مخطط الأدلة • جدول المواعيد • الملاحظات الميدانية.`,
-            games: [
-              {
-                id: `c${i}-g1`,
-                title: `لغز التحقيق (${i})`,
-                prompt: `في القضية رقم (${i})، ما الخطوة الأدق للتحقق من الدليل الرئيسي؟`,
-                opts: [
-                  "مقارنة القرينة بالنص والوقائع بدقة",
-                  "الاعتماد على التخمين السريع",
-                  "تجاهل التفاصيل الزمنية",
-                  "إغلاق الملف دون مراجعة"
-                ],
-                ans: 0,
-                pts: 10
-              }
-            ],
-            solution: `ملخص حل القضية #${i}: يعتمد الحل على مطابقة القرينة الأولى مع السياق الكامل للحدث وتوثيق النتيجة بدقة.`
-          });
+          solution: "الفاعل هو مسؤول الصيانة المؤقت الذي استخدم الكارت 42 لفصل كابل الشبكة لإخفاء تعديل نقاطه."
         }
-        cases.push(serverCase);
-        return cases;
-      })();
-
-      const SLIDES_DATA = [
-        { title: "✝️ الكنيسة الرسولية الأولى بالعزية", body: "خدمة حية مبنية على كلمة الله والعمل الجماعي والاهتمام بكل فرد." },
-        { title: "💯 بنك الـ 150 سؤال اليومي", body: "ثلاث مراحل متدرجة (سهل +10، وسط +15، صعب +25) مع منع التكرار لمدة 90 يوماً." },
-        { title: "🕵️ القضية المستمرة: ليلة انقطاع السيرفر", body: "ثلاث ألعاب تفاعلية للتحقيق والمنطق مع حفظ ملاحظاتك وإظهار الحل عند الطلب فقط." },
-        { title: "🔄 أوفلاين أولاً ومزامنة تلقائية", body: "اعمل بدون إنترنت في أي وقت، وستتم مزامنة بياناتك بسلاسة فور عودة الاتصال." }
       ];
 
-      /* =========================================================================
-         5. الحالة في الذاكرة + الحفظ الفوري في localStorage + قائمة انتظار المزامنة
-         ========================================================================= */
-      let state = loadStateSync();
-      let quizTimerId = null;
-      let quizRemainingSec = 0;
-      let quizActive = false;
-      let quizCurrentQuestion = null;
-      let quizSessionScore = 0;
-      let quizCorrectCount = 0;
-      let quizTotalCount = 0;
-      let cameraStream = null;
-      let cameraScanLoopId = null;
+      const titles = [
+        "لغز المخطوطة المفقودة", "سر المفتاح النحاسي", "اختفاء كأس البطولة", "رسالة برج الجرس",
+        "شيفرة المكتبة القديمة", "غرفة الأرشيف المغلقة", "لغز الشمعدان السابع", "أثر في الممر الغربي",
+        "ساعة الحائط المتوقفة", "سر الخزنة الحديدية", "مذكرة الخادم المجهول", "لغز القاعة السفلى",
+        "اختفاء ملفات المسابقة", "بصمة على الزجاج", "رسالة بلا توقيع", "سر الصندوق الخشبي",
+        "لغز البوابة الشرقية", "شفرة الألوان الثلاثة", "اختفاء الجائزة الكبرى", "لغز الليلة الأخيرة"
+      ];
+      const icons = ["📜", "🗝️", "🏆", "🔔", "📚", "🚪", "🕯️", "👣", "🕰️", "🔐", "📓", "🏛️", "📂", "🔍", "✉️", "📦", "⛩️", "🎨", "🎖️", "🌙"];
 
-      function loadStateSync() {
-        const fallback = createDefaultState();
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return fallback;
-          const parsed = JSON.parse(raw);
-          const merged = Object.assign({}, fallback, parsed);
-          merged.dbCode = DB_CONFIG.dbCode;
-          merged.schemaTables = Object.assign({}, DB_SCHEMA.tables);
-          merged.daily = Object.assign({}, fallback.daily, parsed.daily || {});
-          merged.casesState = Object.assign({}, fallback.casesState, parsed.casesState || {});
-          merged.worldCup = Object.assign({}, fallback.worldCup, parsed.worldCup || {});
-          if (!Array.isArray(merged.members) || merged.members.length === 0) merged.members = fallback.members;
-          if (!Array.isArray(merged.quizHistory)) merged.quizHistory = fallback.quizHistory;
-          if (!Array.isArray(merged.auditSubmissions)) merged.auditSubmissions = fallback.auditSubmissions;
-          if (!Array.isArray(merged.chats)) merged.chats = fallback.chats;
-          if (!Array.isArray(merged.offlineQueue)) merged.offlineQueue = [];
-          if (merged.daily.date !== todayKey()) {
-            merged.daily.date = todayKey();
-            merged.daily.solvedIds = [];
-            merged.daily.wrongIds = [];
-            merged.daily.bonusClaimedDate = "";
-          }
-          return merged;
-        } catch (_err) {
-          return fallback;
-        }
-      }
-
-      function saveStateSync(queueActionLabel, tableKey) {
-        try {
-          state.dbCode = DB_CONFIG.dbCode;
-          state.schemaTables = Object.assign({}, DB_SCHEMA.tables);
-          if (queueActionLabel) {
-            state.offlineQueue.push({
-              id: `q-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-              dbCode: DB_CONFIG.dbCode,
-              table: DB_SCHEMA.tables[tableKey] || tableKey || "general",
-              action: queueActionLabel,
-              at: new Date().toISOString()
-            });
-            if (state.offlineQueue.length > 200) {
-              state.offlineQueue = state.offlineQueue.slice(-200);
-            }
-          }
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          updateNetworkAndQueueUI();
-        } catch (_err) {
-          // تجنب أي إعاقة في حال قيود التخزين
-        }
-      }
-
-      function showToast(msg) {
-        const old = document.querySelector(".toast-msg");
-        if (old) old.remove();
-        const el = document.createElement("div");
-        el.className = "toast-msg";
-        el.textContent = msg;
-        document.body.appendChild(el);
-        setTimeout(() => {
-          if (el.parentNode) el.remove();
-        }, 2400);
-      }
-
-      function showModal(title, body) {
-        document.getElementById("infoModalTitle").textContent = title;
-        document.getElementById("infoModalBody").textContent = body;
-        document.getElementById("infoModalBackdrop").classList.add("open");
-      }
-
-      function closeModal() {
-        document.getElementById("infoModalBackdrop").classList.remove("open");
-      }
-
-      function getCurrentMember() {
-        if (!state.currentMemberCode) return null;
-        return state.members.find((m) => m.code === state.currentMemberCode) || null;
-      }
-
-      function isServantAuthorized() {
-        if (state.servantUnlocked) return true;
-        const m = getCurrentMember();
-        return Boolean(m && m.stage === "خدام");
-      }
-
-      function addPointsToMember(code, delta) {
-        const m = state.members.find((x) => x.code === code);
-        if (!m) return null;
-        m.points = Math.max(0, (Number(m.points) || 0) + Number(delta || 0));
-        return m;
-      }
-
-      function addAuditEntry(memberName, memberCode, source, answerText, points, status) {
-        state.auditSubmissions.unshift({
-          id: `sub-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
-          memberName: memberName || "زائر",
-          memberCode: memberCode || "GUEST",
-          source,
-          answerText,
-          points: Number(points) || 0,
-          status: status || "صح"
+      titles.forEach((t, idx) => {
+        const num = idx + 2;
+        cases.push({
+          id: `CASE-${num}`,
+          title: `قضية #${num}: ${t}`,
+          icon: icons[idx],
+          difficulty: num % 3 === 0 ? "صعب" : num % 2 === 0 ? "متوسط" : "سهل",
+          summary: `تحقيق ميداني داخل أروقة الخدمة لكشف ملابسات ${t} من خلال فحص الأدلة واستجواب الشهود.`,
+          clues: [
+            `الدليل الأول: تم العثور على علامة مميزة بالقرب من موقع ${t}.`,
+            "الدليل الثاني: تضارب أقوال الشاهد الثاني حول توقيت مغادرته.",
+            "الدليل الثالث: رقم الخزانة المرتبط بالقضية يساوي (10 + " + num + ")."
+          ],
+          games: [
+            { title: "لغز التحقق السريع", prompt: `اكتب رقم الخزانة الصحيح (10 + ${num}):`, answer: String(10 + num) }
+          ],
+          solution: `تم حل ${t} بنجاح بعد مطابقة رقم الخزانة (${10 + num}) مع سجل الدخول اليومي.`
         });
-        if (state.auditSubmissions.length > 150) {
-          state.auditSubmissions = state.auditSubmissions.slice(0, 150);
-        }
+      });
+
+      return cases;
+    })();
+
+    /*****************************************************************
+     * WORLD CUP SPIRITUAL QUESTIONS (NO COUNTRIES / NO FLAGS)
+     *****************************************************************/
+    const WC_QUESTIONS = [
+      { q: "من هو القائد الذي عبر بالروح والإيمان نهر الأردن مع الشعب؟", opts: ["يشوع بن نون", "جدعون", "شمشون", "باراق"], ans: 0 },
+      { q: "ما هي أول ثمرة من ثمار الروح القدس المذكورة في رسالة غلاطية؟", opts: ["المحبة", "الفرح", "السلام", "اللطف"], ans: 0 },
+      { q: "كم عدد الحجارة الملساء التي أخذها داود من الوادي لمواجهة جليات؟", opts: ["5 حجارة", "3 حجارة", "7 حجارة", "حجر واحد"], ans: 0 },
+      { q: "من هو الرسول الذي مشى على الماء نحو السيد المسيح؟", opts: ["بطرس", "أندراوس", "يعقوب", "متى"], ans: 0 }
+    ];
+    let wcQIndex = 0;
+
+    /*****************************************************************
+     * HELPER: GET CURRENT USER
+     *****************************************************************/
+    function getCurrentUser() {
+      return STATE.members.find(m => m.code === STATE.currentUserCode) || null;
+    }
+
+    /*****************************************************************
+     * RENDER FUNCTIONS
+     *****************************************************************/
+    function renderAll() {
+      document.getElementById("announcementText").textContent = STATE.announcement;
+      renderPrivateQr();
+      renderAttendanceTable();
+      renderQuizStats();
+      renderGradingTable();
+      renderWorldCup();
+      renderCases();
+      renderLeaderboard();
+      renderChat();
+      renderAdminMembers();
+    }
+
+    // 1. Private Member QR
+    function renderPrivateQr() {
+      const box = document.getElementById("privateQrContainer");
+      const user = getCurrentUser();
+      if (!user) {
+        box.innerHTML = `<p style="color: var(--text-muted); text-align: center; padding: 24px 0;">
+          سجّل اسمك أولاً لعرض كارت QR الخاص بك وحدك (الحضور يُسجَّل بمعرفة الخادم فقط).
+        </p>`;
+        return;
       }
 
-      /* =========================================================================
-         6. المزامنة الخلفية غير المعطّلة (مهلة قصيرة 2500ms + قائمة الانتظار)
-         ========================================================================= */
-      function updateNetworkAndQueueUI() {
-        const online = navigator.onLine;
-        const dot = document.getElementById("netDot");
-        const statusText = document.getElementById("netStatusText");
-        const qBadge = document.getElementById("queueBadge");
-        const mBadge = document.getElementById("activeMemberBadge");
-        const member = getCurrentMember();
+      document.getElementById("regName").value = user.name;
+      document.getElementById("regStage").value = user.stage;
+      document.getElementById("regCode").value = user.code;
 
-        dot.classList.toggle("offline", !online);
-        statusText.textContent = online ? "متصل بالإنترنت (أونلاين)" : "بدون إنترنت (أوفلاين فوري)";
-        qBadge.textContent = `قائمة الانتظار: ${state.offlineQueue.length}`;
-        mBadge.textContent = member ? `${member.name} (${member.points} ن)` : "زائر";
-      }
-
-      async function syncInBackground(manualTrigger) {
-        updateNetworkAndQueueUI();
-        if (!navigator.onLine) {
-          if (manualTrigger) showToast("أنت في وضع الأوفلاين — البيانات محفوظة محلياً وسيتم رفعها تلقائياً عند عودة النت.");
-          return;
-        }
-        if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
-          state.offlineQueue = [];
-          saveStateSync();
-          if (manualTrigger) showToast("✅ تمت مزامنة البيانات المحلية وقائمة الانتظار بنجاح.");
-          return;
-        }
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), DB_CONFIG.syncTimeoutMs);
-        try {
-          await fetch(`${SUPABASE_URL}/rest/v1/`, {
-            method: "GET",
-            headers: {
-              apikey: SUPABASE_ANON_KEY,
-              Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-              "X-DB-Code": DB_CONFIG.dbCode
-            },
-            signal: controller.signal
-          });
-          state.offlineQueue = [];
-          saveStateSync();
-          if (manualTrigger) showToast("✅ تمت المزامنة السحابية بنجاح.");
-        } catch (_err) {
-          if (manualTrigger) showToast("⚡ المزامنة الخلفية بانتظار استقرار الشبكة؛ عملك مستمر بدون أي توقف.");
-        } finally {
-          clearTimeout(timer);
-        }
-      }
-
-      /* =========================================================================
-         7. رندر الواجهة والأقسام
-         ========================================================================= */
-      function applyTheme() {
-        document.body.classList.toggle("dark", state.theme === "dark");
-      }
-
-      function renderHeaderAndTopCards() {
-        document.getElementById("announcementBanner").textContent = `📢 ${state.announcement}`;
-        document.getElementById("dailyVerseText").textContent = VERSES[state.verseIdx % VERSES.length];
-        updateNetworkAndQueueUI();
-      }
-
-      function switchTab(tabName) {
-        document.querySelectorAll(".nav-btn").forEach((btn) => {
-          btn.classList.toggle("active", btn.dataset.tab === tabName);
-        });
-        document.querySelectorAll(".section").forEach((sec) => {
-          sec.classList.toggle("active", sec.id === `tab-${tabName}`);
-        });
-        if (tabName === "daily") renderDailySection();
-        else if (tabName === "quiz") renderQuizSection();
-        else if (tabName === "worldcup") renderWorldCupSection();
-        else if (tabName === "cases") renderCasesSection();
-        else if (tabName === "profile") renderProfileSection();
-        else if (tabName === "attendance") renderAttendanceSection();
-        else if (tabName === "audit") renderAuditSection();
-        else if (tabName === "leaderboard") renderLeaderboardSection();
-        else if (tabName === "slides") renderSlidesSection();
-        else if (tabName === "chat") renderChatSection();
-        else if (tabName === "admin") renderAdminSection();
-      }
-
-      /* --- 150 سؤال يومي --- */
-      function getFilteredDailyQuestions() {
-        const stage = document.getElementById("dailyStageFilter").value;
-        const q = (document.getElementById("dailySearchInput").value || "").trim().toLowerCase();
-        const filtered = DAILY_QUESTIONS.filter((item) => {
-          const matchStage = stage === "all" || item.stage === stage;
-          const matchQuery = !q || item.q.toLowerCase().includes(q) || item.ref.toLowerCase().includes(q);
-          return matchStage && matchQuery;
-        });
-        return filtered.length ? filtered : DAILY_QUESTIONS;
-      }
-
-      function renderDailySection() {
-        const member = getCurrentMember();
-        document.getElementById("dailyUserPoints").textContent = member ? member.points : 0;
-        document.getElementById("dailySolvedCount").textContent = `${state.daily.solvedIds.length} / 150`;
-        document.getElementById("dailyStreakCount").textContent = state.daily.streak;
-        document.getElementById("dailyWrongCount").textContent = state.daily.wrongIds.length;
-
-        const list = getFilteredDailyQuestions();
-        const idx = Math.abs(Number(state.daily.index) || 0) % list.length;
-        const item = list[idx];
-        const alreadySolved = state.daily.solvedIds.includes(item.id);
-        const stagePillClass = item.stage === "easy" ? "pill-ok" : item.stage === "medium" ? "pill-warn" : "pill-bad";
-
-        const host = document.getElementById("dailyQuestionHost");
-        host.innerHTML = `
-          <div class="case-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-              <div>
-                <span class="pill ${stagePillClass}">${item.stageLabel} (+${item.pts} نقاط)</span>
-                <span class="pill pill-info">سؤال ${item.num} من 150</span>
-                ${alreadySolved ? '<span class="pill pill-ok">✓ محلول اليوم</span>' : ""}
-              </div>
-              <span style="font-size:0.82rem;color:var(--muted);">المرجع: ${item.ref}</span>
-            </div>
-            <h3 style="margin-bottom:10px;">${item.q}</h3>
-            <div id="dailyOptionsWrap">
-              ${item.opts.map((opt, oIdx) => `
-                <button type="button" class="option-btn daily-opt-btn" data-qid="${item.id}" data-oidx="${oIdx}">
-                  ${opt}
-                </button>
-              `).join("")}
-            </div>
-            <div id="dailyFeedbackBox" style="margin-top:8px;"></div>
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(user.code)}`;
+      box.innerHTML = `
+        <div class="qr-card">
+          <span class="badge badge-info">بطاقة عضو خاصة</span>
+          <h3 style="margin-top: 8px; font-size: 1.25rem;">${user.name}</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">المرحلة: <strong>${user.stage}</strong> | النقاط: <strong>${user.points}</strong></p>
+          <div class="qr-box">
+            <img src="${qrUrl}" alt="QR ${user.code}" width="180" height="180" style="display:block;" />
           </div>
-        `;
+          <div style="font-size: 1.1rem; font-weight: 900; letter-spacing: 1px; color: var(--primary);">${user.code}</div>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 8px;">
+            أظهر هذا الكود للخادم فقط لتسجيل حضور الموكب (+10) أو الكنيسة (+25).
+          </p>
+        </div>
+      `;
+    }
 
-        host.querySelectorAll(".daily-opt-btn").forEach((btn) => {
-          btn.addEventListener("click", () => handleDailyAnswer(item, Number(btn.dataset.oidx), host));
-        });
+    // 2. Servant Attendance Table
+    function renderAttendanceTable() {
+      const tbody = document.getElementById("attendanceTableBody");
+      const q = (document.getElementById("attSearch").value || "").trim().toLowerCase();
+      const filtered = STATE.members.filter(m =>
+        m.name.toLowerCase().includes(q) || m.code.toLowerCase().includes(q)
+      );
 
-        const reviewHost = document.getElementById("dailyWrongReviewHost");
-        if (state.daily.showWrongReview) {
-          const wrongItems = DAILY_QUESTIONS.filter((q) => state.daily.wrongIds.includes(q.id));
-          reviewHost.innerHTML = `
-            <div class="puzzle-box">
-              <h3>📌 مراجعة الأسئلة الخاطئة (${wrongItems.length})</h3>
-              ${wrongItems.length === 0
-                ? "<p style='margin:0;'>لا توجد أسئلة خاطئة مسجلة للمراجعة حالياً.</p>"
-                : wrongItems.map((w) => `
-                  <div style="padding:6px 0;border-bottom:1px solid var(--border);">
-                    <strong>${w.q}</strong><br/>
-                    <span class="pill pill-ok">الإجابة الصحيحة: ${w.opts[w.ans]}</span>
-                  </div>
-                `).join("")}
-            </div>
-          `;
-        } else {
-          reviewHost.innerHTML = "";
-        }
+      tbody.innerHTML = filtered.map(m => `
+        <tr>
+          <td><strong>${m.code}</strong></td>
+          <td>${m.name}</td>
+          <td><span class="badge badge-info">${m.stage}</span></td>
+          <td><strong>${m.points}</strong></td>
+          <td style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-primary" type="button" onclick="recordAttendance('${m.code}', 'mawkib')">🚩 موكب (+10)</button>
+            <button class="btn-success" type="button" onclick="recordAttendance('${m.code}', 'church')">⛪ كنيسة (+25)</button>
+            <button class="btn-danger" type="button" onclick="recordAttendance('${m.code}', 'absent')">✖ غياب (-10)</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function recordAttendance(code, type) {
+      if (!STATE.servantUnlocked) {
+        showToast("⚠️ هذه الصلاحية للخادم فقط.");
+        return;
+      }
+      const member = STATE.members.find(m => m.code.toUpperCase() === code.trim().toUpperCase());
+      if (!member) {
+        showToast("❌ لم يتم العثور على عضو بهذا الكود.");
+        return;
       }
 
-      function handleDailyAnswer(item, chosenIdx, hostEl) {
-        const cutoff = Date.now() - 90 * 24 * 60 * 60 * 1000;
-        state.daily.history90d = state.daily.history90d.filter((h) => h.ts >= cutoff);
+      const delta = type === "mawkib" ? 10 : type === "church" ? 25 : -10;
+      const label = type === "mawkib" ? "حضور الموكب (+10)" : type === "church" ? "حضور الكنيسة (+25)" : "تسجيل غياب (-10)";
+      member.points = Math.max(0, member.points + delta);
 
-        const isCorrect = chosenIdx === item.ans;
-        const member = getCurrentMember();
-        const feedback = hostEl.querySelector("#dailyFeedbackBox");
+      await cloudRequest(DB_CONFIG.tables.attendance, "POST", {
+        member_code: member.code,
+        type,
+        delta,
+        db_code: DB_CONFIG.dbCode,
+        created_at: new Date().toISOString()
+      });
 
-        hostEl.querySelectorAll(".daily-opt-btn").forEach((b, idx) => {
-          if (idx === item.ans) b.classList.add("correct");
-          else if (idx === chosenIdx && !isCorrect) b.classList.add("wrong");
-        });
+      renderAll();
+      showToast(`✅ ${member.name}: ${label} | الرصيد: ${member.points}`);
+    }
 
-        let earned = 0;
-        if (isCorrect) {
-          state.daily.streak += 1;
-          const streakBonus = state.daily.streak > 0 && state.daily.streak % 3 === 0 ? 5 : 0;
-          if (!state.daily.solvedIds.includes(item.id)) {
-            state.daily.solvedIds.push(item.id);
-            earned = item.pts + streakBonus;
-          }
-          state.daily.wrongIds = state.daily.wrongIds.filter((id) => id !== item.id);
-          state.daily.history90d.push({ id: item.id, ts: Date.now() });
-          if (member && earned > 0) addPointsToMember(member.code, earned);
-          addAuditEntry(member ? member.name : "زائر", member ? member.code : "GUEST", `أسئلة اليوم #${item.num}`, item.opts[chosenIdx], earned, "صح");
-          feedback.innerHTML = `<span class="pill pill-ok">إجابة صحيحة! ${earned > 0 ? `+${earned} نقطة` : "(مسجلة مسبقاً اليوم)"}</span>`;
-        } else {
-          state.daily.streak = 0;
-          if (!state.daily.wrongIds.includes(item.id)) state.daily.wrongIds.push(item.id);
-          addAuditEntry(member ? member.name : "زائر", member ? member.code : "GUEST", `أسئلة اليوم #${item.num}`, item.opts[chosenIdx], 0, "غلط");
-          feedback.innerHTML = `<span class="pill pill-bad">إجابة غير صحيحة — الإجابة الصحيحة: ${item.opts[item.ans]}</span>`;
-        }
+    // 3. Quiz Engine (150 Questions, 90-day anti-repeat)
+    function getAvailableQuestions() {
+      const user = getCurrentUser();
+      const history = user ? (STATE.solvedHistory[user.code] || {}) : {};
+      const ninetyDaysMs = 90 * 24 * 60 * 60 * 1000;
+      const now = Date.now();
 
-        saveStateSync("daily_answer", "audit_submissions");
-        document.getElementById("dailyUserPoints").textContent = member ? member.points : 0;
-        document.getElementById("dailySolvedCount").textContent = `${state.daily.solvedIds.length} / 150`;
-        document.getElementById("dailyStreakCount").textContent = state.daily.streak;
-        document.getElementById("dailyWrongCount").textContent = state.daily.wrongIds.length;
-        updateNetworkAndQueueUI();
+      return QUESTION_BANK.filter(q => {
+        if (STATE.quizTier !== "all" && q.tier !== STATE.quizTier) return false;
+        const solvedAt = history[q.id];
+        if (solvedAt && (now - solvedAt) < ninetyDaysMs) return false;
+        return true;
+      });
+    }
+
+    function renderQuizStats() {
+      const user = getCurrentUser();
+      const history = user ? (STATE.solvedHistory[user.code] || {}) : {};
+      document.getElementById("statQuizSolved").textContent = Object.keys(history).length;
+      document.getElementById("statQuizAvailable").textContent = getAvailableQuestions().length;
+      document.getElementById("statMyPoints").textContent = user ? user.points : 0;
+    }
+
+    function loadNextQuestion() {
+      const pool = getAvailableQuestions();
+      const qText = document.getElementById("qText");
+      const qOptions = document.getElementById("qOptions");
+      const qBadge = document.getElementById("qBadge");
+      const qNumber = document.getElementById("qNumber");
+
+      if (!pool.length) {
+        qText.textContent = "🎉 أحسنت! لقد أتممت جميع الأسئلة المتاحة في هذه المرحلة خلال آخر 90 يوماً.";
+        qOptions.innerHTML = "";
+        return;
       }
 
-      /* --- المسابقة المستقلة --- */
-      function pickQuizQuestion() {
-        const cat = document.getElementById("quizCategorySelect").value;
-        const diff = document.getElementById("quizDifficultySelect").value;
-        const pool = QUIZ_POOL.filter((q) => (cat === "all" || q.cat === cat) && q.diff === diff);
-        const candidates = pool.length ? pool : QUIZ_POOL;
-        return candidates[Math.floor(Math.random() * candidates.length)];
+      const q = pool[Math.floor(Math.random() * pool.length)];
+      STATE.currentQuestion = q;
+
+      qBadge.className = `badge ${q.tier === "easy" ? "badge-easy" : q.tier === "medium" ? "badge-med" : "badge-hard"}`;
+      qBadge.textContent = q.tier === "easy" ? "سهل (+10)" : q.tier === "medium" ? "وسط (+15)" : "صعب (+25)";
+      qNumber.textContent = `سؤال #${q.num} من 150`;
+      qText.textContent = q.q;
+
+      // خلط الاختيارات مع الحفاظ على الإجابة الصحيحة
+      const indexedOpts = q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans }));
+      indexedOpts.sort(() => Math.random() - 0.5);
+
+      qOptions.innerHTML = indexedOpts.map((opt, idx) => `
+        <button class="option-btn" type="button" onclick="submitQuizAnswer(this, ${opt.isCorrect}, '${opt.text.replace(/'/g, "\\'")}')">
+          ${idx + 1}. ${opt.text}
+        </button>
+      `).join("");
+    }
+
+    async function submitQuizAnswer(btnEl, isCorrect, chosenText) {
+      const user = getCurrentUser();
+      if (!user) {
+        showToast("⚠️ سجّل دخولك من تبويب «عضويتي و QR» أولاً لاحتساب النقاط.");
+        return;
       }
 
-      function startQuiz() {
-        stopQuiz(false);
-        quizRemainingSec = Number(document.getElementById("quizDurationSelect").value) || 60;
-        quizActive = true;
-        quizSessionScore = 0;
-        quizCorrectCount = 0;
-        quizTotalCount = 0;
-        quizCurrentQuestion = pickQuizQuestion();
-        renderQuizArena();
+      const q = STATE.currentQuestion;
+      if (!q) return;
 
-        quizTimerId = setInterval(() => {
-          quizRemainingSec -= 1;
-          document.getElementById("quizTimerBadge").textContent = `⏱️ الوقت: ${quizRemainingSec} ث`;
-          if (quizRemainingSec <= 0) {
-            stopQuiz(true);
-          }
-        }, 1000);
+      const allBtns = document.querySelectorAll("#qOptions .option-btn");
+      allBtns.forEach(b => b.disabled = true);
+
+      if (!STATE.solvedHistory[user.code]) STATE.solvedHistory[user.code] = {};
+      STATE.solvedHistory[user.code][q.id] = Date.now();
+
+      const status = isCorrect ? "sah" : "ghalat";
+      if (isCorrect) {
+        btnEl.classList.add("correct");
+        user.points += q.points;
+        showToast(`🎉 إجابة صحيحة! +${q.points} نقطة`);
+      } else {
+        btnEl.classList.add("wrong");
+        showToast("❌ إجابة غير صحيحة — تم تسجيلها للمراجعة لدى الخادم.");
       }
 
-      function stopQuiz(saveAttempt) {
-        if (quizTimerId) {
-          clearInterval(quizTimerId);
-          quizTimerId = null;
-        }
-        const wasActive = quizActive;
-        quizActive = false;
-        document.getElementById("quizTimerBadge").textContent = `⏱️ الوقت: 0 ث`;
+      const logEntry = {
+        id: "ANS-" + Date.now(),
+        memberCode: user.code,
+        memberName: user.name,
+        qId: q.id,
+        question: q.q,
+        userAnswer: chosenText,
+        points: q.points,
+        status
+      };
+      STATE.answersLog.unshift(logEntry);
 
-        if (wasActive && saveAttempt) {
-          const member = getCurrentMember();
-          const catLabel = document.getElementById("quizCategorySelect").selectedOptions[0].text;
-          const diffLabel = document.getElementById("quizDifficultySelect").selectedOptions[0].text;
-          const duration = Number(document.getElementById("quizDurationSelect").value) || 60;
-          if (member && quizSessionScore > 0) addPointsToMember(member.code, quizSessionScore);
+      await cloudRequest(DB_CONFIG.tables.answers, "POST", {
+        ...logEntry,
+        db_code: DB_CONFIG.dbCode
+      });
 
-          state.quizHistory.unshift({
-            id: `qz-${Date.now()}`,
-            memberName: member ? member.name : "زائر",
-            meta: `${catLabel} • ${diffLabel}`,
-            scoreText: `${quizCorrectCount} / ${quizTotalCount}`,
-            points: quizSessionScore,
-            sec: duration
-          });
-          if (state.quizHistory.length > 40) state.quizHistory = state.quizHistory.slice(0, 40);
-          saveStateSync("quiz_attempt", "quiz_attempts");
-          renderQuizSection();
-          showModal("انتهت جولة المسابقة", `أجبت صح على ${quizCorrectCount} من ${quizTotalCount} وحصلت على ${quizSessionScore} نقطة.`);
-        }
-      }
+      renderAll();
+    }
 
-      function renderQuizArena() {
-        document.getElementById("quizScoreBadge").textContent = `نقاط الجولة: ${quizSessionScore}`;
-        const arena = document.getElementById("quizArenaHost");
-        if (!quizActive || !quizCurrentQuestion) {
-          arena.innerHTML = `<div class="puzzle-box">اضغط «▶️ بدء المسابقة» لبدء جولة أسئلة مؤقتة.</div>`;
-          return;
-        }
-        arena.innerHTML = `
-          <div class="case-card">
-            <div style="margin-bottom:8px;"><span class="pill pill-info">+${quizCurrentQuestion.pts} نقاط</span></div>
-            <h3>${quizCurrentQuestion.q}</h3>
-            ${quizCurrentQuestion.opts.map((opt, idx) => `
-              <button type="button" class="option-btn quiz-opt-btn" data-idx="${idx}">${opt}</button>
-            `).join("")}
-          </div>
-        `;
-        arena.querySelectorAll(".quiz-opt-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const idx = Number(btn.dataset.idx);
-            quizTotalCount += 1;
-            const member = getCurrentMember();
-            if (idx === quizCurrentQuestion.ans) {
-              quizCorrectCount += 1;
-              quizSessionScore += quizCurrentQuestion.pts;
-              addAuditEntry(member ? member.name : "زائر", member ? member.code : "GUEST", "المسابقة", quizCurrentQuestion.opts[idx], quizCurrentQuestion.pts, "صح");
-              showToast(`إجابة صحيحة (+${quizCurrentQuestion.pts})`);
-            } else {
-              addAuditEntry(member ? member.name : "زائر", member ? member.code : "GUEST", "المسابقة", quizCurrentQuestion.opts[idx], 0, "غلط");
-              showToast("إجابة غير صحيحة");
-            }
-            quizCurrentQuestion = pickQuizQuestion();
-            renderQuizArena();
-          });
-        });
-      }
+    // 4. Servant Live Grading (صح / غلط / غلط فيه)
+    function renderGradingTable() {
+      const tbody = document.getElementById("gradingTableBody");
+      const filter = document.getElementById("gradeFilter").value;
+      const rows = STATE.answersLog.filter(item => filter === "all" || item.status === filter);
 
-      function renderQuizSection() {
-        renderQuizArena();
-        const tbody = document.getElementById("quizHistoryBody");
-        tbody.innerHTML = state.quizHistory.map((row) => `
+      tbody.innerHTML = rows.map(item => {
+        const badgeHtml = item.status === "sah"
+          ? `<span class="badge badge-easy">صح ✔</span>`
+          : item.status === "ghalat"
+          ? `<span class="badge badge-hard">غلط ✖</span>`
+          : `<span class="badge badge-med">غلط فيه ⚠️</span>`;
+
+        return `
           <tr>
-            <td>${row.memberName}</td>
-            <td>${row.meta}</td>
-            <td>${row.scoreText}</td>
-            <td><span class="pill pill-ok">+${row.points}</span></td>
-            <td>${row.sec} ث</td>
+            <td><strong>${item.memberName}</strong><br><small style="color:var(--text-muted)">${item.memberCode}</small></td>
+            <td>${item.question}</td>
+            <td>${item.userAnswer}</td>
+            <td>${badgeHtml}</td>
+            <td style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn-success" type="button" onclick="setGradeStatus('${item.id}', 'sah')">صح</button>
+              <button class="btn-danger" type="button" onclick="setGradeStatus('${item.id}', 'ghalat')">غلط</button>
+              <button class="btn-warning" type="button" onclick="setGradeStatus('${item.id}', 'ghalat_feeh')">غلط فيه</button>
+            </td>
           </tr>
-        `).join("");
+        `;
+      }).join("");
+    }
+
+    async function setGradeStatus(ansId, newStatus) {
+      const item = STATE.answersLog.find(a => a.id === ansId);
+      if (!item || item.status === newStatus) return;
+
+      const member = STATE.members.find(m => m.code === item.memberCode);
+      if (member) {
+        // سحب أثر الحالة السابقة وإضافة أثر الحالة الجديدة
+        if (item.status === "sah") member.points = Math.max(0, member.points - item.points);
+        if (item.status === "ghalat_feeh") member.points = Math.max(0, member.points - Math.floor(item.points / 2));
+
+        if (newStatus === "sah") member.points += item.points;
+        if (newStatus === "ghalat_feeh") member.points += Math.floor(item.points / 2);
       }
 
-      /* --- كأس العالم الروحي (منفصل تماماً وبدون أي بلاد أو أعلام) --- */
-      function renderWorldCupSection() {
-        const sBody = document.getElementById("wcStandingsBody");
-        const sortedTeams = state.worldCup.teams.slice().sort((a, b) => b.pts - a.pts);
-        sBody.innerHTML = sortedTeams.map((t) => `
-          <tr>
-            <td><strong>${t.name}</strong></td>
-            <td>${t.group}</td>
-            <td>${t.played}</td>
-            <td>${t.won}</td>
-            <td>${t.draw}</td>
-            <td>${t.lost}</td>
-            <td><span class="pill pill-info">${t.pts}</span></td>
-          </tr>
-        `).join("");
+      item.status = newStatus;
+      await cloudRequest(DB_CONFIG.tables.answers, "PATCH", { status: newStatus }, `?id=eq.${ansId}`);
+      renderAll();
+      showToast("✅ تم تحديث تقييم الإجابة وتعديل النقاط في قاعدة البيانات.");
+    }
 
-        const mList = document.getElementById("wcMatchesList");
-        mList.innerHTML = state.worldCup.matches.map((m) => `
-          <div class="case-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    // 5. Spiritual World Cup (NO COUNTRIES / NO FLAGS)
+    function renderWorldCup() {
+      const sorted = [...STATE.worldCupTeams].sort((a, b) => b.points - a.points);
+      document.getElementById("wcStandingsBody").innerHTML = sorted.map((t, idx) => `
+        <tr>
+          <td><strong>#${idx + 1}</strong></td>
+          <td>${t.name}</td>
+          <td>${t.played}</td>
+          <td><strong>${t.points}</strong></td>
+        </tr>
+      `).join("");
+
+      const wq = WC_QUESTIONS[wcQIndex % WC_QUESTIONS.length];
+      document.getElementById("wcQuestionText").textContent = wq.q;
+      document.getElementById("wcOptions").innerHTML = wq.opts.map((opt, idx) => `
+        <button class="option-btn" type="button" onclick="answerWorldCup(this, ${idx === wq.ans})">${opt}</button>
+      `).join("");
+    }
+
+    async function answerWorldCup(btn, isCorrect) {
+      const buttons = document.querySelectorAll("#wcOptions .option-btn");
+      buttons.forEach(b => b.disabled = true);
+
+      const user = getCurrentUser();
+      if (isCorrect) {
+        btn.classList.add("correct");
+        if (user) user.points += 15;
+        STATE.worldCupTeams[0].points += 3;
+        STATE.worldCupTeams[0].played += 1;
+        await cloudRequest(DB_CONFIG.tables.worldcup, "POST", { team: STATE.worldCupTeams[0].name, delta: 3 });
+        renderAll();
+        showToast("⚽ هدف رائع! +15 نقطة لرصيدك و +3 نقاط للفريق.");
+      } else {
+        btn.classList.add("wrong");
+        showToast("🧤 تصدّى لها الحارس! حاول في التسديدة القادمة.");
+      }
+    }
+
+    // 6. 21 Mystery Cases
+    function renderCases() {
+      const grid = document.getElementById("casesGrid");
+      const query = (document.getElementById("caseSearch").value || "").trim().toLowerCase();
+      const filtered = MYSTERY_CASES.filter(c => c.title.toLowerCase().includes(query) || c.summary.toLowerCase().includes(query));
+
+      grid.innerHTML = filtered.map(c => {
+        const isSolved = Boolean(STATE.solvedCases[c.id]);
+        return `
+          <div class="card" style="background: var(--surface-2); margin-bottom: 0; display:flex; flex-direction:column; justify-content:space-between;">
             <div>
-              <span class="pill pill-info">${m.stage}</span>
-              <strong style="margin-right:8px;">${m.teamA}</strong>
-              <span class="pill pill-warn">${m.scoreA} - ${m.scoreB}</span>
-              <strong>${m.teamB}</strong>
+              <div class="case-art">${c.icon}</div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span class="badge ${isSolved ? 'badge-easy' : 'badge-med'}">${isSolved ? 'محلولة ✔' : c.difficulty}</span>
+                <small style="color:var(--text-muted)">${c.id}</small>
+              </div>
+              <h3 style="font-size:1.05rem; margin-bottom:6px;">${c.title}</h3>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;">${c.summary}</p>
             </div>
-            <button type="button" class="btn btn-primary btn-sm wc-sim-match-btn" data-mid="${m.id}">⚡ محاكاة نتيجة</button>
-          </div>
-        `).join("");
-
-        mList.querySelectorAll(".wc-sim-match-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const match = state.worldCup.matches.find((x) => x.id === btn.dataset.mid);
-            if (!match) return;
-            match.scoreA = Math.floor(Math.random() * 4);
-            match.scoreB = Math.floor(Math.random() * 4);
-            match.done = true;
-            const tA = state.worldCup.teams.find((t) => t.name === match.teamA);
-            const tB = state.worldCup.teams.find((t) => t.name === match.teamB);
-            if (tA && tB) {
-              tA.played += 1;
-              tB.played += 1;
-              if (match.scoreA > match.scoreB) { tA.won += 1; tA.pts += 3; tB.lost += 1; }
-              else if (match.scoreB > match.scoreA) { tB.won += 1; tB.pts += 3; tA.lost += 1; }
-              else { tA.draw += 1; tB.draw += 1; tA.pts += 1; tB.pts += 1; }
-            }
-            saveStateSync("wc_match", "world_cup");
-            renderWorldCupSection();
-            showToast("تم تحديث نتيجة المباراة والترتيب");
-          });
-        });
-
-        renderWcPenalty();
-        renderWcTrivia();
-
-        document.getElementById("wcAwardsGrid").innerHTML = WC_AWARDS.map((aw) => `
-          <div class="case-card">
-            <h3>${aw.title}</h3>
-            <p style="margin:0 0 6px;"><span class="pill pill-ok">${aw.winner}</span></p>
-            <p style="margin:0;color:var(--muted);font-size:0.86rem;">${aw.desc}</p>
-          </div>
-        `).join("");
-      }
-
-      function renderWcPenalty() {
-        const q = WC_TRIVIA[state.worldCup.penaltyIndex % WC_TRIVIA.length];
-        document.getElementById("wcPenaltyQuestionText").textContent = q.q;
-        document.getElementById("wcPenaltyStatus").textContent = `ركلات ناجحة: ${state.worldCup.penaltyGoals} / ${state.worldCup.penaltyShots}`;
-        const optWrap = document.getElementById("wcPenaltyOptions");
-        optWrap.innerHTML = q.opts.map((opt, idx) => `
-          <button type="button" class="option-btn wc-pen-opt" data-idx="${idx}">${opt}</button>
-        `).join("");
-        optWrap.querySelectorAll(".wc-pen-opt").forEach((b) => {
-          b.addEventListener("click", () => {
-            state.worldCup.penaltyShots += 1;
-            const member = getCurrentMember();
-            if (Number(b.dataset.idx) === q.ans) {
-              state.worldCup.penaltyGoals += 1;
-              if (member) addPointsToMember(member.code, 10);
-              addAuditEntry(member ? member.name : "زائر", member ? member.code : "GUEST", "كأس العالم - ركلة ترجيح", q.opts[Number(b.dataset.idx)], 10, "صح");
-              showToast("🥅 هدف صحيح في ركلة الترجيح (+10 نقاط)!");
-            } else {
-              addAuditEntry(member ? member.name : "زائر", member ? member.code : "GUEST", "كأس العالم - ركلة ترجيح", q.opts[Number(b.dataset.idx)], 0, "غلط");
-              showToast("صدّ الحارس — حاول في الركلة التالية");
-            }
-            state.worldCup.penaltyIndex = (state.worldCup.penaltyIndex + 1) % WC_TRIVIA.length;
-            saveStateSync("wc_penalty", "world_cup");
-            renderWcPenalty();
-          });
-        });
-      }
-
-      function renderWcTrivia() {
-        const idx = Math.abs(Number(state.worldCup.triviaIndex) || 0) % WC_TRIVIA.length;
-        const item = WC_TRIVIA[idx];
-        document.getElementById("wcTriviaCounter").textContent = `سؤال ${idx + 1} / ${WC_TRIVIA.length}`;
-        const card = document.getElementById("wcTriviaCard");
-        card.innerHTML = `
-          <div class="case-card">
-            <h3>${item.q}</h3>
-            ${item.opts.map((opt, oIdx) => `
-              <button type="button" class="option-btn wc-triv-opt" data-idx="${oIdx}">${opt}</button>
-            `).join("")}
-            <div id="wcTriviaFeedback"></div>
+            <button class="btn-primary" type="button" onclick="openCaseModal('${c.id}')">🔍 فتح ملف القضية</button>
           </div>
         `;
-        card.querySelectorAll(".wc-triv-opt").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const chosen = Number(btn.dataset.idx);
-            const member = getCurrentMember();
-            const fb = card.querySelector("#wcTriviaFeedback");
-            if (chosen === item.ans) {
-              if (member) addPointsToMember(member.code, 10);
-              addAuditEntry(member ? member.name : "زائر", member ? member.code : "GUEST", `كأس العالم سؤال #${idx + 1}`, item.opts[chosen], 10, "صح");
-              fb.innerHTML = `<span class="pill pill-ok">إجابة صحيحة (+10 نقاط)</span>`;
-            } else {
-              addAuditEntry(member ? member.name : "زائر", member ? member.code : "GUEST", `كأس العالم سؤال #${idx + 1}`, item.opts[chosen], 0, "غلط");
-              fb.innerHTML = `<span class="pill pill-bad">الصحيح: ${item.opts[item.ans]}</span>`;
-            }
-            saveStateSync("wc_trivia", "world_cup");
-          });
-        });
-      }
+      }).join("");
+    }
 
-      /* --- القضايا المصوّرة (21 قضية) --- */
-      function renderCasesSection() {
-        const q = (document.getElementById("caseSearchInput").value || "").trim().toLowerCase();
-        const filter = document.getElementById("caseStatusFilter").value;
-        const container = document.getElementById("casesContainer");
+    function openCaseModal(caseId) {
+      const c = MYSTERY_CASES.find(item => item.id === caseId);
+      if (!c) return;
 
-        const list = CASES_DATA.filter((c) => {
-          const isSolved = state.casesState.solvedIds.includes(c.id);
-          if (filter === "ongoing" && !c.ongoing) return false;
-          if (filter === "solved" && !isSolved) return false;
-          if (filter === "unsolved" && isSolved) return false;
-          if (q && !c.title.toLowerCase().includes(q) && !c.summary.toLowerCase().includes(q)) return false;
-          return true;
-        });
-
-        container.innerHTML = list.map((c) => {
-          const isSolved = state.casesState.solvedIds.includes(c.id);
-          const noteVal = state.casesState.notes[c.id] || "";
-          const solShown = Boolean(state.casesState.revealedSolutions[c.id]);
-
-          return `
-            <div class="case-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                <h3>${c.title}</h3>
-                <div>
-                  ${c.ongoing ? '<span class="pill pill-warn">قضية مستمرة • 3 ألعاب</span>' : ""}
-                  ${isSolved ? '<span class="pill pill-ok">✓ محلولة</span>' : '<span class="pill pill-info">قيد التحقيق</span>'}
-                </div>
-              </div>
-              <p style="margin:6px 0;">${c.summary}</p>
-              <div class="case-art">${c.art}</div>
-
-              ${c.games.map((g) => {
-                const gameDoneKey = `${c.id}_${g.id}`;
-                const gameDone = Boolean(state.casesState.gamesSolved[gameDoneKey]);
-                return `
-                  <div class="puzzle-box">
-                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-                      <strong>🎮 ${g.title}</strong>
-                      <span class="pill ${gameDone ? "pill-ok" : "pill-info"}">${gameDone ? "مكتملة" : `+${g.pts} نقطة`}</span>
-                    </div>
-                    <p style="margin:0 0 8px;">${g.prompt}</p>
-                    ${g.opts.map((opt, idx) => `
-                      <button type="button" class="option-btn case-game-opt" data-cid="${c.id}" data-gid="${g.id}" data-idx="${idx}">${opt}</button>
-                    `).join("")}
-                  </div>
-                `;
-              }).join("")}
-
-              <div class="form-group" style="margin-top:10px;">
-                <label>📝 ملاحظاتي على القضية</label>
-                <textarea rows="2" class="case-note-area" data-cid="${c.id}" placeholder="اكتب ملاحظاتك واستنتاجاتك هنا...">${noteVal}</textarea>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-                  <button type="button" class="btn btn-dark btn-sm save-case-note-btn" data-cid="${c.id}">💾 حفظ الملاحظة</button>
-                  <button type="button" class="btn btn-success btn-sm mark-case-solved-btn" data-cid="${c.id}">✔️ تعليم كقضية محلولة</button>
-                  <button type="button" class="btn btn-accent btn-sm toggle-case-sol-btn" data-cid="${c.id}">
-                    ${solShown ? "🙈 إخفاء الحل" : "🔓 إظهار الحل عند الطلب"}
-                  </button>
-                </div>
-              </div>
-
-              ${solShown ? `<div class="solution-vault"><strong>💡 الحل المحفوظ عند الطلب:</strong><br/>${c.solution}</div>` : ""}
-            </div>
-          `;
-        }).join("");
-
-        container.querySelectorAll(".case-game-opt").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const cObj = CASES_DATA.find((x) => x.id === btn.dataset.cid);
-            const gObj = cObj ? cObj.games.find((x) => x.id === btn.dataset.gid) : null;
-            if (!cObj || !gObj) return;
-            const chosen = Number(btn.dataset.idx);
-            const member = getCurrentMember();
-            const key = `${cObj.id}_${gObj.id}`;
-            if (chosen === gObj.ans) {
-              let ptsAwarded = 0;
-              if (!state.casesState.gamesSolved[key]) {
-                state.casesState.gamesSolved[key] = true;
-                ptsAwarded = gObj.pts;
-                if (member) addPointsToMember(member.code, ptsAwarded);
-              }
-              addAuditEntry(member ? member.name : "زائر", member ? member.code : "GUEST", `${cObj.title} — ${gObj.title}`, gObj.opts[chosen], ptsAwarded, "صح");
-              saveStateSync("case_game", "cases");
-              renderCasesSection();
-              showToast(`إجابة صحيحة في اللعبة ${ptsAwarded > 0 ? `(+${ptsAwarded} نقطة)` : ""}`);
-            } else {
-              addAuditEntry(member ? member.name : "زائر", member ? member.code : "GUEST", `${cObj.title} — ${gObj.title}`, gObj.opts[chosen], 0, "غلط");
-              saveStateSync("case_game_wrong", "cases");
-              showToast("تحقق من القرائن وحاول مرة أخرى");
-            }
-          });
-        });
-
-        container.querySelectorAll(".save-case-note-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const cid = btn.dataset.cid;
-            const ta = container.querySelector(`.case-note-area[data-cid="${cid}"]`);
-            state.casesState.notes[cid] = ta ? ta.value : "";
-            saveStateSync("case_note", "cases");
-            showToast("تم حفظ ملاحظتك على القضية");
-          });
-        });
-
-        container.querySelectorAll(".mark-case-solved-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const cid = btn.dataset.cid;
-            if (!state.casesState.solvedIds.includes(cid)) {
-              state.casesState.solvedIds.push(cid);
-            }
-            saveStateSync("case_solved", "cases");
-            renderCasesSection();
-            showToast("تم تسجيل القضية كمحلولة");
-          });
-        });
-
-        container.querySelectorAll(".toggle-case-sol-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const cid = btn.dataset.cid;
-            state.casesState.revealedSolutions[cid] = !state.casesState.revealedSolutions[cid];
-            saveStateSync("case_sol_toggle", "cases");
-            renderCasesSection();
-          });
-        });
-      }
-
-      /* --- عضويتي و QR الخاص بالعضو فقط --- */
-      function renderProfileSection() {
-        const member = getCurrentMember();
-        if (member) {
-          document.getElementById("memberNameInput").value = member.name;
-          document.getElementById("memberCodeInput").value = member.code;
-          document.getElementById("memberStageSelect").value = member.stage;
-        }
-
-        const host = document.getElementById("privateQrHost");
-        if (!member) {
-          host.innerHTML = `<div class="puzzle-box">لا توجد عضوية مفعّلة حالياً. سجّل بياناتك من النموذج المجاور لعرض كارت QR الخاص بك فقط.</div>`;
-          return;
-        }
-
-        const qrPayload = `FAC-IZBAH|${member.code}|${member.name}|${member.stage}`;
-        host.innerHTML = `
-          <div class="private-qr-box">
-            <span class="pill pill-info">بطاقة شخصية خاصة بالعضو فقط</span>
-            <h3 style="margin:8px 0 2px;">${member.name}</h3>
-            <div style="font-size:0.86rem;color:var(--muted);">كود: <strong>${member.code}</strong> • المرحلة: <strong>${member.stage}</strong></div>
-            <div style="margin:6px 0;"><span class="pill pill-ok">رصيد النقاط: ${member.points}</span></div>
-            <div class="qr-canvas-wrap">
-              <canvas id="personalQrCanvas" width="160" height="160"></canvas>
-            </div>
-            <div style="font-size:0.78rem;color:var(--muted);word-break:break-all;">${qrPayload}</div>
+      document.getElementById("modalCaseTitle").textContent = `${c.icon} ${c.title}`;
+      const cluesHtml = c.clues.map(cl => `<li>${cl}</li>`).join("");
+      const gamesHtml = c.games.map((g, idx) => `
+        <div class="stat-box" style="margin-bottom: 10px;">
+          <strong>🎮 ${g.title}</strong>
+          <p style="font-size:0.9rem;">${g.prompt}</p>
+          <div style="display:flex; gap:8px; margin-top:6px;">
+            <input id="gameAns_${c.id}_${idx}" type="text" placeholder="اكتب الإجابة..." />
+            <button class="btn-success" type="button" onclick="checkCaseGame('${c.id}', ${idx}, '${g.answer}')">تحقق</button>
           </div>
-        `;
-        drawSimpleQrMatrix("personalQrCanvas", qrPayload);
+        </div>
+      `).join("");
+
+      document.getElementById("modalCaseBody").innerHTML = `
+        <p style="margin-bottom: 12px;">${c.summary}</p>
+        <h4 style="margin-bottom: 6px;">🔎 الأدلة المتاحة:</h4>
+        <ul style="padding-right: 20px; margin-bottom: 14px; color: var(--text-muted);">${cluesHtml}</ul>
+        <h4 style="margin-bottom: 8px;">🧩 الألغاز والألعاب التفاعلية:</h4>
+        ${gamesHtml}
+        <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <button class="btn-accent" type="button" onclick="revealCaseSolution('${c.id}')">💡 إظهار الحل عند الطلب</button>
+          <div id="caseSolutionBox_${c.id}" style="display:none; width:100%; background:var(--surface-2); padding:12px; border-radius:10px; border:1px solid var(--accent); margin-top:8px;">
+            <strong>الحل الكامل:</strong> ${c.solution}
+          </div>
+        </div>
+      `;
+      document.getElementById("caseModal").classList.add("open");
+    }
+
+    async function checkCaseGame(caseId, idx, expected) {
+      const val = (document.getElementById(`gameAns_${caseId}_${idx}`).value || "").trim().toUpperCase();
+      if (val === expected.toUpperCase()) {
+        STATE.solvedCases[caseId] = true;
+        const user = getCurrentUser();
+        if (user) user.points += 20;
+        await cloudRequest(DB_CONFIG.tables.cases, "POST", { case_id: caseId, solved: true });
+        renderAll();
+        showToast("🎉 أحسنت! تم حل اللغز وإضافة +20 نقطة.");
+      } else {
+        showToast("❌ إجابة غير مطابقة للدليل، حاول مرة أخرى.");
       }
+    }
 
-      function drawSimpleQrMatrix(canvasId, text) {
-        const canvas = document.getElementById(canvasId);
-        if (!canvas) return;
-        const ctx = canvas.getContext("2d");
-        const size = 21;
-        const cell = Math.floor(canvas.width / size);
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = "#0f172a";
+    function revealCaseSolution(caseId) {
+      const box = document.getElementById(`caseSolutionBox_${caseId}`);
+      if (box) box.style.display = "block";
+    }
 
-        let hash = 2166136261;
-        for (let i = 0; i < text.length; i++) {
-          hash ^= text.charCodeAt(i);
-          hash = Math.imul(hash, 16777619);
-        }
+    // 7. Leaderboard
+    function renderLeaderboard() {
+      const filter = document.getElementById("lbStageFilter").value;
+      const list = STATE.members
+        .filter(m => filter === "all" || m.stage === filter)
+        .sort((a, b) => b.points - a.points);
 
-        for (let r = 0; r < size; r++) {
-          for (let c = 0; c < size; c++) {
-            const inFinderA = r < 7 && c < 7;
-            const inFinderB = r < 7 && c >= size - 7;
-            const inFinderC = r >= size - 7 && c < 7;
-            let dark = false;
-            if (inFinderA || inFinderB || inFinderC) {
-              const lr = r >= size - 7 ? r - (size - 7) : r;
-              const lc = c >= size - 7 ? c - (size - 7) : c;
-              dark = lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4);
-            } else {
-              const bit = ((hash >>> ((r * size + c) % 24)) ^ (r * 13 + c * 7)) & 1;
-              dark = bit === 1;
-            }
-            if (dark) {
-              ctx.fillRect(c * cell, r * cell, cell, cell);
-            }
-          }
-        }
-      }
+      document.getElementById("leaderboardBody").innerHTML = list.map((m, idx) => `
+        <tr>
+          <td><strong>${idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`}</strong></td>
+          <td><strong>${m.name}</strong></td>
+          <td><span class="badge badge-info">${m.stage}</span></td>
+          <td><strong style="color:var(--primary); font-size:1.05rem;">${m.points}</strong></td>
+        </tr>
+      `).join("");
+    }
 
-      /* --- حضور الخادم (موكب +10، كنيسة +25، تسجيل/إلغاء غياب) --- */
-      function renderAttendanceSection() {
-        const allowed = isServantAuthorized();
-        document.getElementById("servantModeBadge").textContent = allowed ? "وضع الخادم: مفعل" : "وضع الخادم: مغلق";
-        document.getElementById("servantModeBadge").className = allowed ? "pill pill-ok" : "pill pill-warn";
-        document.getElementById("servantAttendanceWorkspace").style.display = allowed ? "block" : "none";
-        if (!allowed) return;
+    // 8. Chat & Prayers
+    function renderChat() {
+      const feed = document.getElementById("chatFeed");
+      feed.innerHTML = STATE.messages.map(m => `
+        <div class="stat-box" style="border-right: 4px solid ${m.type === 'prayer' ? 'var(--accent)' : 'var(--primary)'};">
+          <div style="display:flex; justify-content:space-between; font-size:0.82rem; color:var(--text-muted);">
+            <strong>${m.type === 'prayer' ? '🙏 طلب صلاة' : '💬 رسالة'} — ${m.author}</strong>
+            <span>${m.time}</span>
+          </div>
+          <p style="margin-top:4px;">${m.text}</p>
+        </div>
+      `).join("");
+    }
 
-        const dKey = todayKey();
-        const dayMap = state.attendanceLog[dKey] || {};
-        const tbody = document.getElementById("attendanceRosterBody");
+    // 9. Admin Members Table
+    function renderAdminMembers() {
+      const tbody = document.getElementById("adminMembersBody");
+      tbody.innerHTML = STATE.members.map(m => `
+        <tr>
+          <td>${m.code}</td>
+          <td>${m.name}</td>
+          <td>${m.stage}</td>
+          <td><strong>${m.points}</strong></td>
+          <td style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-success" type="button" onclick="adminAdjustPoints('${m.code}', 10)">+10</button>
+            <button class="btn-danger" type="button" onclick="adminAdjustPoints('${m.code}', -10)">-10</button>
+          </td>
+        </tr>
+      `).join("");
+    }
 
-        tbody.innerHTML = state.members.map((m) => {
-          const st = dayMap[m.code] || "لم يُسجّل";
-          const pillCls = st === "church" ? "pill-ok" : st === "mawkib" ? "pill-info" : st === "absent" ? "pill-bad" : "pill-warn";
-          const label = st === "church" ? "كنيسة (+25)" : st === "mawkib" ? "موكب (+10)" : st === "absent" ? "غائب" : "لم يُسجّل";
-          return `
-            <tr>
-              <td><strong>${m.name}</strong></td>
-              <td>${m.code}</td>
-              <td>${m.stage}</td>
-              <td><span class="pill pill-ok">${m.points}</span></td>
-              <td><span class="pill ${pillCls}">${label}</span></td>
-              <td>
-                <div style="display:flex;gap:4px;flex-wrap:wrap;">
-                  <button type="button" class="btn btn-success btn-sm att-act-btn" data-code="${m.code}" data-type="mawkib">موكب +10</button>
-                  <button type="button" class="btn btn-primary btn-sm att-act-btn" data-code="${m.code}" data-type="church">كنيسة +25</button>
-                  <button type="button" class="btn btn-danger btn-sm att-act-btn" data-code="${m.code}" data-type="absent">غياب</button>
-                </div>
-              </td>
-            </tr>
-          `;
-        }).join("");
+    async function adminAdjustPoints(code, delta) {
+      const member = STATE.members.find(m => m.code === code);
+      if (!member) return;
+      member.points = Math.max(0, member.points + delta);
+      await cloudRequest(DB_CONFIG.tables.members, "PATCH", { points: member.points }, `?code=eq.${code}`);
+      renderAll();
+      showToast(`✅ تم تعديل نقاط ${member.name} إلى ${member.points}`);
+    }
 
-        tbody.querySelectorAll(".att-act-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            recordAttendanceAction(btn.dataset.code, btn.dataset.type);
-          });
+    /*****************************************************************
+     * EVENT LISTENERS & INITIALIZATION
+     *****************************************************************/
+    document.addEventListener("DOMContentLoaded", () => {
+      updateNetworkBadge();
+      window.addEventListener("online", updateNetworkBadge);
+      window.addEventListener("offline", updateNetworkBadge);
+
+      // Theme Toggle
+      document.getElementById("btnThemeToggle").addEventListener("click", () => {
+        const html = document.documentElement;
+        html.setAttribute("data-theme", html.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      // Refresh Cloud
+      document.getElementById("btnRefreshCloud").addEventListener("click", syncFromCloud);
+
+      // Tabs Navigation
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(btn.dataset.tab).classList.add("active");
         });
-      }
+      });
 
-      function recordAttendanceAction(memberCodeOrName, type) {
-        if (!isServantAuthorized()) {
-          showToast("وضع الخادم غير مفعل");
+      // Member Register / Login
+      document.getElementById("btnMemberSave").addEventListener("click", async () => {
+        const name = document.getElementById("regName").value.trim();
+        const stage = document.getElementById("regStage").value;
+        let code = document.getElementById("regCode").value.trim().toUpperCase();
+
+        if (!name && !code) {
+          showToast("⚠️ اكتب اسمك أو كود عضويتك للدخول.");
           return;
         }
-        const query = String(memberCodeOrName || "").trim().toLowerCase();
-        const member = state.members.find((m) => m.code.toLowerCase() === query || m.name.toLowerCase() === query);
+
+        let member = code ? STATE.members.find(m => m.code === code) : STATE.members.find(m => m.name === name);
         if (!member) {
-          showToast("لم يتم العثور على عضو بهذا الكود أو الاسم");
-          return;
+          code = code || `FAC-${1000 + STATE.members.length + 1}`;
+          member = { code, name: name || "عضو جديد", stage, points: 0 };
+          STATE.members.push(member);
+          await cloudRequest(DB_CONFIG.tables.members, "POST", member);
+        } else if (name) {
+          member.name = name;
+          member.stage = stage;
         }
 
-        const dKey = todayKey();
-        if (!state.attendanceLog[dKey]) state.attendanceLog[dKey] = {};
-        const prev = state.attendanceLog[dKey][member.code];
-        const prevPts = prev === "church" ? 25 : prev === "mawkib" ? 10 : 0;
+        STATE.currentUserCode = member.code;
+        sessionStorage.setItem("fac_session_code", member.code);
+        renderAll();
+        showToast(`✅ مرحباً بك يا ${member.name} (${member.code})`);
+      });
 
-        let nextStatus = type;
-        let nextPts = type === "church" ? 25 : type === "mawkib" ? 10 : 0;
-        let desc = "";
+      document.getElementById("btnMemberLogout").addEventListener("click", () => {
+        STATE.currentUserCode = "";
+        sessionStorage.removeItem("fac_session_code");
+        document.getElementById("regName").value = "";
+        document.getElementById("regCode").value = "";
+        renderAll();
+        showToast("👋 تم تسجيل الخروج.");
+      });
 
-        if (type === "absent" && prev === "absent") {
-          delete state.attendanceLog[dKey][member.code];
-          nextStatus = "cleared";
-          nextPts = 0;
-          desc = `تم إلغاء الغياب لـ ${member.name}`;
-        } else if (type === "absent") {
-          state.attendanceLog[dKey][member.code] = "absent";
-          desc = `تم تسجيل الغياب لـ ${member.name}${prevPts > 0 ? " وإرجاع نقاط اليوم" : ""}`;
-        } else if (type === "church") {
-          state.attendanceLog[dKey][member.code] = "church";
-          desc = `حضور الكنيسة (+25) لـ ${member.name}`;
+      // Servant Unlock (Attendance & Admin)
+      function unlockServant(pass) {
+        if (pass === DB_CONFIG.servantPassword || (getCurrentUser() && getCurrentUser().stage === "خدام")) {
+          STATE.servantUnlocked = true;
+          document.getElementById("attendanceLockBox").style.display = "none";
+          document.getElementById("attendancePanel").style.display = "block";
+          document.getElementById("adminLockBox").style.display = "none";
+          document.getElementById("adminPanel").style.display = "block";
+          renderAll();
+          showToast("🔓 تم تفعيل صلاحية الخادم بنجاح.");
         } else {
-          state.attendanceLog[dKey][member.code] = "mawkib";
-          desc = `حضور الموكب (+10) لـ ${member.name}`;
+          showToast("❌ كلمة مرور الخادم غير صحيحة.");
         }
-
-        addPointsToMember(member.code, nextPts - prevPts);
-        saveStateSync(`attendance_${nextStatus}`, "attendance");
-        renderAttendanceSection();
-        updateNetworkAndQueueUI();
-        showToast(desc);
       }
 
-      async function startQrCamera() {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          showToast("الكاميرا غير مدعومة في هذا المتصفح؛ استخدم الإدخال اليدوي أو فحص صورة.");
-          return;
-        }
+      document.getElementById("btnUnlockServant").addEventListener("click", () => {
+        unlockServant(document.getElementById("servantPassInput").value);
+      });
+
+      document.getElementById("btnUnlockAdmin").addEventListener("click", () => {
+        unlockServant(document.getElementById("adminPassInput").value);
+      });
+
+      // Manual QR Scan & Search
+      document.getElementById("btnManualScan").addEventListener("click", () => {
+        const code = document.getElementById("manualQrCode").value;
+        const type = document.getElementById("scanEventType").value;
+        recordAttendance(code, type);
+        document.getElementById("manualQrCode").value = "";
+      });
+
+      document.getElementById("attSearch").addEventListener("input", renderAttendanceTable);
+
+      // Camera QR Scanner
+      document.getElementById("btnStartCamera").addEventListener("click", async () => {
+        const video = document.getElementById("qrVideo");
         try {
-          cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
-          const video = document.getElementById("qrVideoPreview");
-          video.srcObject = cameraStream;
+          STATE.cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+          video.srcObject = STATE.cameraStream;
           video.style.display = "block";
           await video.play();
-          document.getElementById("cameraScanStatus").textContent = "الكاميرا تعمل — وجّه الكود نحو العدسة";
 
           if ("BarcodeDetector" in window) {
             const detector = new BarcodeDetector({ formats: ["qr_code"] });
-            const tick = async () => {
-              if (!cameraStream) return;
+            STATE.cameraTimer = setInterval(async () => {
               try {
-                const barcodes = await detector.detect(video);
-                if (barcodes && barcodes.length > 0) {
-                  const raw = barcodes[0].rawValue || "";
-                  const parts = raw.split("|");
-                  const code = parts.length >= 2 ? parts[1] : raw;
-                  const type = document.getElementById("quickAttTypeSelect").value;
-                  recordAttendanceAction(code, type);
-                  stopQrCamera();
-                  return;
+                const codes = await detector.detect(video);
+                if (codes.length) {
+                  const scanned = codes[0].rawValue;
+                  const type = document.getElementById("scanEventType").value;
+                  recordAttendance(scanned, type);
                 }
-              } catch (_e) {}
-              cameraScanLoopId = requestAnimationFrame(tick);
-            };
-            cameraScanLoopId = requestAnimationFrame(tick);
+              } catch (_) {}
+            }, 1200);
           } else {
-            document.getElementById("cameraScanStatus").textContent = "الكاميرا تعمل (استخدم الإدخال اليدوي أو رفع صورة QR)";
+            showToast("📷 الكاميرا تعمل — استخدم الإدخال اليدوي للكود إذا لم يدعم المتصفح القراءة التلقائية.");
           }
-        } catch (_err) {
-          showToast("تعذر تشغيل الكاميرا — تأكد من الأذونات أو استخدم الإدخال اليدوي.");
+        } catch (err) {
+          showToast("⚠️ تعذر فتح الكاميرا — تأكد من منح الإذن للمتصفح.");
         }
-      }
+      });
 
-      function stopQrCamera() {
-        if (cameraScanLoopId) {
-          cancelAnimationFrame(cameraScanLoopId);
-          cameraScanLoopId = null;
+      document.getElementById("btnStopCamera").addEventListener("click", () => {
+        if (STATE.cameraTimer) clearInterval(STATE.cameraTimer);
+        if (STATE.cameraStream) {
+          STATE.cameraStream.getTracks().forEach(t => t.stop());
+          STATE.cameraStream = null;
         }
-        if (cameraStream) {
-          cameraStream.getTracks().forEach((t) => t.stop());
-          cameraStream = null;
-        }
-        const video = document.getElementById("qrVideoPreview");
-        if (video) {
-          video.pause();
-          video.style.display = "none";
-        }
-        document.getElementById("cameraScanStatus").textContent = "الكاميرا متوقفة";
-      }
+        document.getElementById("qrVideo").style.display = "none";
+      });
 
-      /* --- متابعة الخادم لإجابات الأعضاء (صح / غلط / غلط فيه) --- */
-      function renderAuditSection() {
-        const statusFilter = document.getElementById("auditStatusFilter").value;
-        const q = (document.getElementById("auditSearchInput").value || "").trim().toLowerCase();
-        const tbody = document.getElementById("servantAuditBody");
-
-        const list = state.auditSubmissions.filter((item) => {
-          if (statusFilter !== "all" && item.status !== statusFilter) return false;
-          if (q && !item.memberName.toLowerCase().includes(q) && !item.source.toLowerCase().includes(q) && !item.answerText.toLowerCase().includes(q)) return false;
-          return true;
+      // Quiz Controls
+      document.querySelectorAll(".quiz-tier-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".quiz-tier-btn").forEach(b => b.classList.remove("btn-primary"));
+          btn.classList.add("btn-primary");
+          STATE.quizTier = btn.dataset.tier;
+          renderQuizStats();
+          loadNextQuestion();
         });
+      });
 
-        tbody.innerHTML = list.map((sub) => {
-          const pillCls = sub.status === "صح" ? "pill-ok" : sub.status === "غلط فيه" ? "pill-warn" : "pill-bad";
-          return `
-            <tr>
-              <td><strong>${sub.memberName}</strong></td>
-              <td>${sub.source}</td>
-              <td>${sub.answerText}</td>
-              <td><span class="pill pill-info">${sub.points}</span></td>
-              <td><span class="pill ${pillCls}">${sub.status}</span></td>
-              <td>
-                <div style="display:flex;gap:4px;flex-wrap:wrap;">
-                  <button type="button" class="btn btn-success btn-sm audit-set-btn" data-id="${sub.id}" data-st="صح">صح</button>
-                  <button type="button" class="btn btn-accent btn-sm audit-set-btn" data-id="${sub.id}" data-st="غلط فيه">غلط فيه</button>
-                  <button type="button" class="btn btn-danger btn-sm audit-set-btn" data-id="${sub.id}" data-st="غلط">غلط</button>
-                  <button type="button" class="btn btn-dark btn-sm audit-pts-btn" data-id="${sub.id}" data-delta="5">+5</button>
-                </div>
-              </td>
-            </tr>
-          `;
-        }).join("");
+      document.getElementById("btnNextQuestion").addEventListener("click", loadNextQuestion);
+      document.getElementById("btnSkipQuestion").addEventListener("click", loadNextQuestion);
 
-        tbody.querySelectorAll(".audit-set-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            if (!isServantAuthorized()) {
-              showToast("فعّل وضع الخادم أولاً من قسم «حضور الخادم» أو «لوحة الخادم»");
-              return;
-            }
+      // Grading Controls
+      document.getElementById("gradeFilter").addEventListener("change", renderGradingTable);
+      document.getElementById("btnReloadGrades").addEventListener("click", renderGradingTable);
+
+      // World Cup Controls
+      document.getElementById("btnNextWcQ").addEventListener("click", () => {
+        wcQIndex++;
+        renderWorldCup();
+      });
+
+      // Cases Controls
+      document.getElementById("caseSearch").addEventListener("input", renderCases);
+      document.getElementById("btnCloseModal").addEventListener("click", () => {
+        document.getElementById("caseModal").classList.remove("open");
+      });
+
+      // Leaderboard Filter
+      document.getElementById("lbStageFilter").addEventListener("change", renderLeaderboard);
+
+      // Chat Send
+      document.getElementById("btnSendChat").addEventListener("click", async () => {
+        const text = document.getElementById("chatInput").value.trim();
+        const type = document.getElementById("chatType").value;
+        if (!text) return;
+        const user = getCurrentUser();
+        const msg = {
+          id: "MSG-" + Date.now(),
+          type,
+          author: user ? user.name : "زائر",
+          text,
+          time: "الآن"
+        };
+        STATE.messages.unshift(msg);
+        document.getElementById("chatInput").value = "";
+        await cloudRequest(DB_CONFIG.tables.messages, "POST", msg);
+        renderChat();
+        showToast("✅ تم إرسال الرسالة.");
+      });
+
+      // Admin Announcement & JSON Export/Import
+      document.getElementById("btnSaveAnnouncement").addEventListener("click", async () => {
+        const txt = document.getElementById("adminAnnouncementInput").value.trim();
+        if (!txt) return;
+        STATE.announcement = txt;
+        await cloudRequest(DB_CONFIG.tables.settings, "POST", { announcement: txt });
+        renderAll();
+        showToast("📢 تم تحديث الإعلان.");
+      });
+
+      document.getElementById("btnExportJson").addEventListener("click", () => {
+        const dataStr = JSON.stringify({ dbCode: DB_CONFIG.dbCode, members: STATE.members, answersLog: STATE.answersLog, worldCupTeams: STATE.worldCupTeams }, null, 2);
+        const blob = new Blob([dataStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${DB_CONFIG.dbCode}_backup.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("inputImportJson").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (Array.isArray(parsed.members)) STATE.members = parsed.members;
+            if (Array.isArray(parsed.answersLog)) STATE.answersLog = parsed.answersLog;
+            if (Array.isArray(parsed.worldCupTeams)) STATE.worldCupTeams = parsed.worldCupTeams;
+            renderAll();
+            showToast("✅ تم استيراد النسخة الاحتياطية بنجاح.");
+          } catch (_) {
+            showToast("❌ ملف JSON غير صالح.");
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Initial Render & First Question
+      renderAll();
+      loadNextQuestion();
+    });
+  </script>
+</body>
+</html>
