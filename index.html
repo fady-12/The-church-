@@ -2259,14 +2259,14 @@
         member = existing[0];
       } else {
         const newId = "gmem_" + Date.now();
-        const created = await sbFetch("members", "", "POST", [{
+        const created = await insertMemberSafe({
           id: newId,
           name: cleanVal,
           phone: phoneInput,
           member_group: groupInput,
           points: 10,
           joined_at: todayKey
-        }]);
+        });
         member = created[0];
       }
 
@@ -3421,13 +3421,15 @@
     }
   }
 
+  /* ==================== اتصال قاعدة البيانات Supabase ==================== */
   async function sbFetch(table, query = "", method = "GET", body = null) {
     const headers = {
       "apikey": SUPABASE_ANON_KEY,
       "Content-Type": "application/json",
       "Prefer": "return=representation"
     };
-    if (SUPABASE_ANON_KEY.startsWith("eyJ")) {
+    // يُستخدم Authorization: Bearer فقط مع مفاتيح JWT التقليدية التي تبدأ بـ eyJ
+    if (typeof SUPABASE_ANON_KEY === "string" && SUPABASE_ANON_KEY.startsWith("eyJ")) {
       headers["Authorization"] = `Bearer ${SUPABASE_ANON_KEY}`;
     }
     const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}${query}`, {
@@ -3440,6 +3442,21 @@
       throw new Error(`(${res.status}) ${text}`);
     }
     return text ? JSON.parse(text) : [];
+  }
+
+  async function insertMemberSafe(payload) {
+    try {
+      return await sbFetch("members", "", "POST", [payload]);
+    } catch (err) {
+      const fallbackPayload = {
+        id: payload.id,
+        name: payload.name,
+        phone: payload.phone,
+        member_group: payload.member_group,
+        points: payload.points
+      };
+      return await sbFetch("members", "", "POST", [fallbackPayload]);
+    }
   }
 
   async function testDatabaseConnection() {
@@ -4344,14 +4361,14 @@
         member = existing[0];
       } else {
         const newId = "mem_" + Date.now();
-        const created = await sbFetch("members", "", "POST", [{
+        const created = await insertMemberSafe({
           id: newId,
           name,
           phone,
           member_group: group,
           points: 10,
           joined_at: todayKey
-        }]);
+        });
         member = created[0];
       }
 
@@ -4670,12 +4687,12 @@
             <button class="btn btn-gold btn-sm" onclick="setExactMemberPoints('${m.id}')">تعديل</button>
           </td>
           <td>
-            <span class="badge ${isPresent ? 'badge-ok' : 'badge-warn'}">${isPresent ? 'حاضر ✅' : 'غائب ⚠️'}</span>
-          </td>
-          <td>
-            <button class="btn ${isPresent ? 'btn-danger' : 'btn-success'} btn-sm" onclick="toggleMemberAttendance('${m.id}', '${selectedDate}', ${!isPresent})">
+            <span class="badge ${isPresent ? 'badge-ok' : 'badge-warn'}">${isPresent ? 'حاضر ✅' : 'غائب ⚠️'}</span><br/>
+            <button class="btn ${isPresent ? 'btn-danger' : 'btn-success'} btn-sm" style="margin-top:4px;" onclick="toggleMemberAttendance('${m.id}', '${selectedDate}', ${!isPresent})">
               ${isPresent ? 'تسجيل غياب' : 'تسجيل حضور'}
             </button>
+          </td>
+          <td>
             <button class="btn btn-danger btn-sm" onclick="deleteMember('${m.id}')">حذف</button>
           </td>
         </tr>
@@ -4692,39 +4709,29 @@
     if (!member) return;
 
     try {
-      const currentRows = await sbFetch("attendance", `?att_date=eq.${encodeURIComponent(dateStr)}&member_id=eq.${encodeURIComponent(memberId)}`);
+      const existing = await sbFetch("attendance", `?att_date=eq.${encodeURIComponent(dateStr)}&member_id=eq.${encodeURIComponent(memberId)}`);
       if (makePresent) {
-        if (!currentRows.length) {
+        if (existing.length === 0) {
           await sbFetch("attendance", "", "POST", [{ att_date: dateStr, member_id: memberId }]);
-          member.points = (member.points || 0) + 15;
-          await sbFetch("members", `?id=eq.${encodeURIComponent(memberId)}`, "PATCH", { points: member.points });
+          const updatedPoints = (member.points || 0) + 15;
+          await sbFetch("members", `?id=eq.${encodeURIComponent(memberId)}`, "PATCH", { points: updatedPoints });
         }
       } else {
-        if (currentRows.length > 0) {
+        if (existing.length > 0) {
           await sbFetch("attendance", `?att_date=eq.${encodeURIComponent(dateStr)}&member_id=eq.${encodeURIComponent(memberId)}`, "DELETE");
-          member.points = Math.max(0, (member.points || 0) - 15);
-          await sbFetch("members", `?id=eq.${encodeURIComponent(memberId)}`, "PATCH", { points: member.points });
         }
       }
       await pullFromCloud(false);
     } catch (err) {
-      alert("تعذر تحديث الحضور في قاعدة البيانات: " + err.message);
+      alert("تعذر تحديث الحضور: " + err.message);
     }
   }
 
   async function deleteMember(memberId) {
-    if (!isAdminUnlocked) {
-      alert("حذف الأعضاء متاح للخادم فقط.");
-      return;
-    }
     if (!confirm("هل تريد حذف هذا العضو نهائياً من قاعدة البيانات؟")) return;
     try {
       await sbFetch("attendance", `?member_id=eq.${encodeURIComponent(memberId)}`, "DELETE");
       await sbFetch("members", `?id=eq.${encodeURIComponent(memberId)}`, "DELETE");
-      if (currentUser && currentUser.id === memberId) {
-        currentUser = null;
-        localStorage.removeItem("church_current_user");
-      }
       await pullFromCloud(false);
     } catch (err) {
       alert("تعذر حذف العضو: " + err.message);
@@ -4732,7 +4739,7 @@
   }
 
   function downloadCsvFile(filename, headers, rows) {
-    const csvContent = "\uFEFF" + [headers, ...rows].map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+    const csvContent = "\uFEFF" + [headers.join(","), ...rows.map(r => r.map(x => `"${String(x ?? "").replace(/"/g, '""')}"`).join(","))].join("\n");
     const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -4745,70 +4752,62 @@
   function exportCSVReport() {
     const selectedDate = document.getElementById("adminDateSelect").value || todayKey;
     const presentIds = churchState.attendance[selectedDate] || [];
+    const headers = ["الاسم", "الهاتف", "المرحلة", "النقاط", "إجمالي أيام الحضور", `حالة ${selectedDate}`];
     const rows = churchState.members.map(m => [
-      m.name, m.phone, m.group, m.points || 0, getMemberAttendanceCount(m.id), presentIds.includes(m.id) ? "حاضر" : "غائب", selectedDate
+      m.name, m.phone, m.group, m.points || 0, getMemberAttendanceCount(m.id),
+      presentIds.includes(m.id) ? "حاضر" : "غائب"
     ]);
-    downloadCsvFile(`تقرير_حضور_الكنيسة_${selectedDate}.csv`, ["الاسم", "الهاتف", "المرحلة", "النقاط", "أيام الحضور", "الحالة", "التاريخ"], rows);
+    downloadCsvFile(`attendance_${selectedDate}.csv`, headers, rows);
   }
 
   function exportServantsCSVReport() {
     const selectedDate = document.getElementById("adminDateSelect").value || todayKey;
     const presentIds = churchState.attendance[selectedDate] || [];
-    const rows = churchState.members.filter(m => m.group === "خدام").map(s => [
-      s.name, s.phone, s.points || 0, getMemberAttendanceCount(s.id), presentIds.includes(s.id) ? "حاضر" : "غائب", selectedDate
+    const headers = ["اسم الخادم", "الهاتف", "النقاط", `حالة ${selectedDate}`];
+    const rows = churchState.members.filter(m => m.group === "خدام").map(m => [
+      m.name, m.phone, m.points || 0, presentIds.includes(m.id) ? "حاضر" : "غائب"
     ]);
-    downloadCsvFile(`تقرير_الخدام_${selectedDate}.csv`, ["اسم الخادم", "الهاتف", "النقاط", "أيام الحضور", "الحالة", "التاريخ"], rows);
+    downloadCsvFile(`servants_${selectedDate}.csv`, headers, rows);
   }
 
   function exportAbsentCSVReport() {
     const selectedDate = document.getElementById("adminDateSelect").value || todayKey;
     const presentIds = churchState.attendance[selectedDate] || [];
+    const headers = ["الاسم", "الهاتف", "المرحلة", "النقاط"];
     const rows = churchState.members.filter(m => !presentIds.includes(m.id)).map(m => [
-      m.name, m.phone, m.group, m.points || 0, getMemberAttendanceCount(m.id), "غائب", selectedDate
+      m.name, m.phone, m.group, m.points || 0
     ]);
-    downloadCsvFile(`تقرير_الغائبين_${selectedDate}.csv`, ["الاسم", "الهاتف", "المرحلة", "النقاط", "أيام الحضور", "الحالة", "التاريخ"], rows);
+    downloadCsvFile(`absent_${selectedDate}.csv`, headers, rows);
   }
 
   function copyAbsentNames() {
     const selectedDate = document.getElementById("adminDateSelect").value || todayKey;
     const presentIds = churchState.attendance[selectedDate] || [];
-    const absent = churchState.members.filter(m => !presentIds.includes(m.id));
-    if (!absent.length) {
-      alert("لا يوجد غائبون في هذا التاريخ 🎉");
-      return;
-    }
-    const text = `قائمة الغائبين للافتقاد (${selectedDate}):\n` + absent.map((m, i) => `${i + 1}. ${m.name} (${m.group}) - ${m.phone}`).join("\n");
-    navigator.clipboard.writeText(text).then(() => alert("✅ تم نسخ أسماء الغائبين وأرقامهم!"));
+    const absentList = churchState.members.filter(m => !presentIds.includes(m.id)).map(m => `• ${m.name} (${m.phone})`);
+    const txt = `قائمة الغائبين للافتقاد (${selectedDate}):\n` + (absentList.join("\n") || "لا يوجد غائبون.");
+    navigator.clipboard.writeText(txt).then(() => alert("✅ تم نسخ قائمة الغائبين للواتساب!"));
   }
 
   function copyFullSummaryForWhatsApp() {
     const selectedDate = document.getElementById("adminDateSelect").value || todayKey;
     const presentIds = churchState.attendance[selectedDate] || [];
-    const servants = churchState.members.filter(m => m.group === "خدام");
-    const presentServants = servants.filter(s => presentIds.includes(s.id));
-    const absentMembers = churchState.members.filter(m => !presentIds.includes(m.id));
-
+    const presentNames = churchState.members.filter(m => presentIds.includes(m.id)).map(m => m.name);
+    const absentNames = churchState.members.filter(m => !presentIds.includes(m.id)).map(m => m.name);
+    const servantNames = churchState.members.filter(m => m.group === "خدام").map(m => `${m.name} (${presentIds.includes(m.id) ? "حاضر" : "غائب"})`);
     const summary =
-      `✝️ *ملخص الكنيسة الرسولية الأولى بالعزية (${selectedDate})*\n` +
-      `👥 إجمالي الأعضاء: ${churchState.members.length}\n` +
-      `✅ الحاضرون: ${presentIds.length}\n` +
-      `⚠️ الغائبون: ${absentMembers.length}\n` +
-      `✝️ الخدام الحاضرون: ${presentServants.length} من ${servants.length}`;
-
-    navigator.clipboard.writeText(summary).then(() => alert("✅ تم نسخ ملخص الحضور والخدام للواتساب!"));
+      `✝️ ملخص الكنيسة (${selectedDate})\n` +
+      `الحاضرون (${presentNames.length}): ${presentNames.join("، ") || "لا يوجد"}\n` +
+      `الغائبون (${absentNames.length}): ${absentNames.join("، ") || "لا يوجد"}\n` +
+      `الخدام (${servantNames.length}): ${servantNames.join("، ") || "لا يوجد"}`;
+    navigator.clipboard.writeText(summary).then(() => alert("✅ تم نسخ الملخص الكامل للواتساب!"));
   }
 
   function downloadBackupJson() {
-    const payload = {
-      exportedAt: new Date().toISOString(),
-      date: todayKey,
-      state: churchState
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), state: churchState }, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `نسخة_احتياطية_الكنيسة_${todayKey}.json`;
+    a.download = `church_backup_${todayKey}.json`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -4818,146 +4817,119 @@
     const timeEl = document.getElementById("lastSyncTime");
     try {
       const [membersRows, attRows, msgRows] = await Promise.all([
-        sbFetch("members", "?order=points.desc"),
-        sbFetch("attendance", "?select=att_date,member_id"),
-        sbFetch("messages", "?order=id.asc")
+        sbFetch("members", "?select=*"),
+        sbFetch("attendance", "?select=*"),
+        sbFetch("messages", "?select=*&order=id.asc")
       ]);
 
-      churchState.members = membersRows.map(m => ({
-        id: m.id,
-        name: m.name,
-        phone: m.phone,
-        group: m.member_group || "عام",
-        points: m.points || 0,
-        joinedAt: m.joined_at || todayKey
+      churchState.members = membersRows.map(r => ({
+        id: r.id,
+        name: r.name,
+        phone: r.phone,
+        group: r.member_group,
+        points: Number(r.points) || 0,
+        joinedAt: r.joined_at || todayKey
       }));
 
       const attMap = {};
-      attRows.forEach(r => {
-        if (!attMap[r.att_date]) attMap[r.att_date] = [];
-        if (!attMap[r.att_date].includes(r.member_id)) {
-          attMap[r.att_date].push(r.member_id);
-        }
+      attRows.forEach(row => {
+        if (!attMap[row.att_date]) attMap[row.att_date] = [];
+        if (!attMap[row.att_date].includes(row.member_id)) attMap[row.att_date].push(row.member_id);
       });
       churchState.attendance = attMap;
+
       churchState.messages = msgRows;
+      churchState.wcOpen = false;
+      churchState.customQuestions = [];
+      churchState.customSlides = [];
+      churchState.wcSolverLogs = {};
+      quizSolverLogs = {};
+      churchState.activeTopic = "ALL_CUSTOM";
+      churchState.geminiApiKey = "";
+      churchState.customVerse = "";
+      churchState.announcement = "";
 
-      const wcCtrl = [...msgRows].reverse().find(m => m.sender === "WC_CONTROL");
-      churchState.wcOpen = wcCtrl ? wcCtrl.text === "OPEN" : false;
-
-      const topicCtrl = [...msgRows].reverse().find(m => m.sender === "TOPIC_CONTROL");
-      churchState.activeTopic = topicCtrl && topicCtrl.text ? topicCtrl.text : "ALL_CUSTOM";
-
-      const passCtrl = [...msgRows].reverse().find(m => m.sender === "PASS_CONTROL");
-      if (passCtrl && passCtrl.text) {
-        churchState.servantPassword = passCtrl.text.trim();
-        localStorage.setItem("church_servant_pass_fallback", churchState.servantPassword);
-      }
-
-      const keyCtrl = [...msgRows].reverse().find(m => m.sender === "GEMINI_KEY");
-      churchState.geminiApiKey = keyCtrl && keyCtrl.text ? keyCtrl.text.trim() : "";
-
-      const verseCtrl = [...msgRows].reverse().find(m => m.sender === "VERSE_CONTROL");
-      churchState.customVerse = verseCtrl && verseCtrl.text ? verseCtrl.text.trim() : "";
-
-      const annCtrl = [...msgRows].reverse().find(m => m.sender === "ANN_CONTROL");
-      churchState.announcement = annCtrl && annCtrl.text ? annCtrl.text.trim() : "";
-
-      const sessionCfgCtrl = [...msgRows].reverse().find(m => m.sender === "QUIZ_SESSION_CFG");
-      if (sessionCfgCtrl && sessionCfgCtrl.text) {
-        try {
-          const parsedCfg = JSON.parse(sessionCfgCtrl.text);
-          quizSessionConfig = {
-            endTime: Number(parsedCfg.endTime) || 0,
-            excludedMemberIds: Array.isArray(parsedCfg.excludedMemberIds) ? parsedCfg.excludedMemberIds : []
-          };
-        } catch (_) {}
-      }
-
-      const solverMap = {};
-      msgRows.filter(m => m.sender === "QUIZ_SOLVER_LOG").forEach(m => {
-        try {
-          const logObj = JSON.parse(m.text);
-          if (logObj && logObj.memberId) {
-            solverMap[logObj.memberId] = logObj;
-          }
-        } catch (_) {}
-      });
-      quizSolverLogs = solverMap;
-
-      const wcLogsMap = {};
-      msgRows.filter(m => m.sender === "WC_LOG").forEach(m => {
-        try {
-          const logObj = JSON.parse(m.text);
-          if (logObj && logObj.memberId) {
-            wcLogsMap[logObj.memberId] = logObj;
-          }
-        } catch (_) {}
-      });
-      churchState.wcSolverLogs = wcLogsMap;
-
-      const loadedSlides = [];
-      msgRows.filter(m => m.sender === "SLIDE_DECK").forEach(m => {
-        try {
-          const sObj = JSON.parse(m.text);
-          if (sObj && (sObj.title || sObj.body || sObj.img || sObj.fileUrl)) {
-            loadedSlides.push(sObj);
-          }
-        } catch (_) {}
-      });
-      churchState.customSlides = loadedSlides.reverse();
-
-      const customQs = [];
-      msgRows.filter(m => m.sender === "CUSTOM_Q").forEach(m => {
-        try {
-          const parsed = JSON.parse(m.text);
-          if (parsed && parsed.q && Array.isArray(parsed.opts)) {
-            customQs.push({
-              id: parsed.id || String(m.id),
-              topic: parsed.topic || "درس عام",
-              q: parsed.q,
-              opts: parsed.opts,
-              a: Number(parsed.a) || 0,
-              target: parsed.target || "LESSON"
-            });
-          }
-        } catch (_) {}
-      });
-      churchState.customQuestions = customQs;
-
-      msgRows.filter(m => m.sender === "QUESTION_90D_HISTORY").forEach(m => {
-        try {
-          const hObj = JSON.parse(m.text);
-          if (hObj && hObj.fp && typeof hObj.seenAt === "number") {
-            const prev = question90dHistory[hObj.fp] || 0;
-            if (hObj.seenAt > prev) {
-              question90dHistory[hObj.fp] = hObj.seenAt;
+      msgRows.forEach(m => {
+        if (m.sender === "WC_CONTROL") {
+          churchState.wcOpen = (m.text === "OPEN");
+        } else if (m.sender === "TOPIC_CONTROL") {
+          churchState.activeTopic = m.text || "ALL_CUSTOM";
+        } else if (m.sender === "PASS_CONTROL" && m.text) {
+          churchState.servantPassword = m.text.trim();
+          localStorage.setItem("church_servant_pass_fallback", churchState.servantPassword);
+        } else if (m.sender === "GEMINI_KEY" && m.text) {
+          churchState.geminiApiKey = m.text.trim();
+        } else if (m.sender === "VERSE_CONTROL" && m.text) {
+          churchState.customVerse = m.text.trim();
+        } else if (m.sender === "ANN_CONTROL") {
+          churchState.announcement = (m.text || "").trim();
+        } else if (m.sender === "SLIDE_DECK") {
+          try {
+            const parsedSlide = JSON.parse(m.text);
+            if (parsedSlide && (parsedSlide.title || parsedSlide.body || parsedSlide.img || parsedSlide.fileUrl)) {
+              churchState.customSlides.unshift(parsedSlide);
             }
-          }
-        } catch (_) {}
+          } catch (_) {}
+        } else if (m.sender === "WC_LOG") {
+          try {
+            const parsedLog = JSON.parse(m.text);
+            if (parsedLog && parsedLog.memberId) {
+              churchState.wcSolverLogs[parsedLog.memberId] = parsedLog;
+            }
+          } catch (_) {}
+        } else if (m.sender === "QUIZ_SOLVER_LOG") {
+          try {
+            const parsedQLog = JSON.parse(m.text);
+            if (parsedQLog && parsedQLog.memberId) {
+              quizSolverLogs[parsedQLog.memberId] = parsedQLog;
+            }
+          } catch (_) {}
+        } else if (m.sender === "QUIZ_SESSION_CFG") {
+          try {
+            const parsedCfg = JSON.parse(m.text);
+            if (parsedCfg) {
+              quizSessionConfig = {
+                endTime: Number(parsedCfg.endTime) || 0,
+                excludedMemberIds: Array.isArray(parsedCfg.excludedMemberIds) ? parsedCfg.excludedMemberIds : []
+              };
+            }
+          } catch (_) {}
+        } else if (m.sender === "QUESTION_90D_HISTORY") {
+          try {
+            const parsedHist = JSON.parse(m.text);
+            if (parsedHist && parsedHist.fp && typeof parsedHist.seenAt === "number") {
+              const prevTs = question90dHistory[parsedHist.fp] || 0;
+              if (parsedHist.seenAt > prevTs) {
+                question90dHistory[parsedHist.fp] = parsedHist.seenAt;
+              }
+            }
+          } catch (_) {}
+        } else if (m.sender === "CUSTOM_Q") {
+          try {
+            const parsedQ = JSON.parse(m.text);
+            if (parsedQ && parsedQ.q && Array.isArray(parsedQ.opts)) {
+              churchState.customQuestions.push(parsedQ);
+            }
+          } catch (_) {}
+        }
       });
+
       saveLocal90dHistory();
-
-      if (currentUser && !churchState.members.some(m => m.id === currentUser.id)) {
-        currentUser = null;
-        localStorage.removeItem("church_current_user");
-      }
-
-      statusEl.innerHTML = '🟢 متصل بقاعدة البيانات مباشرة';
-      timeEl.textContent = "آخر مزامنة: " + new Date().toLocaleTimeString("ar-EG");
       await ensureTodayChatQuestionPosted();
+
+      statusEl.textContent = "🟢 متصل بقاعدة البيانات (Supabase)";
+      timeEl.textContent = "آخر مزامنة: " + new Date().toLocaleTimeString("ar-EG");
       renderAll();
-      if (showAlert) alert("✅ تم التحديث من قاعدة البيانات بنجاح!");
+      if (showAlert) alert("✅ تم تحديث البيانات من قاعدة البيانات!");
     } catch (err) {
-      statusEl.innerHTML = '🔴 تعذر الاتصال بقاعدة البيانات';
-      timeEl.textContent = err.message;
+      statusEl.textContent = `🔴 غير متصل بقاعدة البيانات (${err.message})`;
+      timeEl.textContent = "فشل الاتصال";
       renderAll();
-      if (showAlert) alert("❌ خطأ في الاتصال بقاعدة البيانات:\n" + err.message);
+      if (showAlert) alert("❌ تعذر الاتصال بقاعدة البيانات: " + err.message);
     }
   }
 
   function renderAll() {
-    renderAdminGateState();
     renderDailyVerse();
     renderMemberProfileExtras();
     renderSlidesSection();
