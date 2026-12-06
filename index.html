@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الكنيسة الرسولية الأولى بالعزية | المنصة المتكاملة (أوفلاين وأونلاين)</title>
+  <title>الكنيسة الرسولية الأولى بالعزية | رمز القعدة وحضور الخادم و١٥٠ سؤال وأوفلاين</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     /* ==================== متغيرات الألوان والوضع الليلي/النهاري ==================== */
@@ -114,6 +114,31 @@
       font-size: 0.86rem;
       font-weight: 700;
       display: none;
+    }
+
+    .gathering-code-banner {
+      background: linear-gradient(135deg, var(--card), var(--soft));
+      border: 1.5px solid var(--primary-light);
+      border-right: 5px solid var(--primary-light);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .gathering-code-chip {
+      background: #0f172a;
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.5px;
     }
 
     .verse-banner {
@@ -667,11 +692,26 @@
 <!-- ترويسة الكنيسة -->
 <header>
   <h1>✝️ الكنيسة الرسولية الأولى بالعزية</h1>
-  <p>١٥٠ سؤال يومي (سهل +10 • وسط +15 • صعب +25) • QR خاص لكل عضو • حضور الخادم • ٢٠+ قضية مصوّرة • أوفلاين وأونلاين</p>
+  <p>رمز القعدة • QR خاص لكل عضو • حضور الخادم • ١٥٠ سؤال يومي (سهل +10 • وسط +15 • صعب +25) • ٢٠+ قضية • أوفلاين وأونلاين</p>
 </header>
 
 <div class="container">
   <div id="churchAnnouncementBar" class="announcement-bar"></div>
+
+  <!-- شريط رمز القعدة الحالي للقراءة والنسخ والتحقق -->
+  <div class="gathering-code-banner">
+    <div>
+      <strong style="color:var(--primary-light); font-size:0.9rem;">🪑 رمز القعدة الحالي:</strong>
+      <span class="gathering-code-chip" id="topGatheringCodeValue">QA-101</span>
+      <span style="font-size:0.82rem; color:var(--muted); margin-right:8px;" id="topGatheringLabelValue">قعدة الخدمة والموكب اليومية</span>
+    </div>
+    <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+      <button class="btn btn-gold btn-sm" onclick="copyGatheringCode()">📋 نسخ رمز القعدة</button>
+      <input type="text" id="memberVerifyGatheringInput" placeholder="تحقق من رمز القعدة..." style="width:155px; padding:6px 10px; font-size:0.8rem;" onkeydown="if(event.key==='Enter') verifyGatheringCodeByUser()" />
+      <button class="btn btn-primary btn-sm" onclick="verifyGatheringCodeByUser()">✔️ تحقق</button>
+    </div>
+  </div>
+  <div id="gatheringVerifyFeedback" style="font-size:0.83rem; font-weight:700; margin-top:-6px; margin-bottom:10px;"></div>
 
   <div class="verse-banner">
     <strong>✨ آية اليوم وقراءة الكتاب المقدس</strong>
@@ -759,12 +799,12 @@
     </div>
   </div>
 
-  <!-- 2. العضوية وكارت QR الخاص بالمخدوم وحده -->
+  <!-- 2. العضوية وكارت QR الخاص بالمخدوم وحده + عرض رمز القعدة -->
   <div id="register" class="section">
     <div class="card">
       <h2>👤 تسجيل دخول أو إنشاء حساب (كارت QR خاص بك وحدك)</h2>
       <p style="font-size:0.83rem; color:var(--muted); margin-top:0;">
-        كل عضو يرى كارت QR الخاص بحسابه فقط ولا يمكنه رؤية أكواد الآخرين أو تسجيل حضور ذاتي؛ الخادم فقط هو من يسجل الحضور والغياب.
+        كل عضو يرى كارت QR الخاص بحسابه فقط ولا يمكنه رؤية أكواد الآخرين أو تسجيل حضور ذاتي؛ الخادم فقط هو من يسجل الحضور والغياب، ويمكنك الاطلاع على رمز القعدة الحالي للقاء/الموكب.
       </p>
       <div class="grid-2">
         <div class="form-group">
@@ -794,9 +834,9 @@
     </div>
 
     <div class="card" id="memberPrivateQrCard" style="display:none;">
-      <h2>🪪 كارت QR الخاص بك وحدك</h2>
+      <h2>🪪 كارت QR الخاص بك وحدك ورمز القعدة</h2>
       <p style="font-size:0.82rem; color:var(--muted); margin-top:0;">
-        أظهر هذا الكارت للخادم ليقوم بتصويره وتسجيل حضور الموكب (+10 نقاط) أو حضور الكنيسة (+25 نقطة).
+        أظهر هذا الكارت للخادم ليقوم بتصويره وتسجيل حضور الموكب (+10 نقاط) أو حضور الكنيسة (+25 نقطة) المرتبط برمز القعدة الحالي.
       </p>
 
       <div class="qr-pass-card">
@@ -807,9 +847,13 @@
         <div>
           <h3 style="margin:0 0 4px; font-size:1.1rem;" id="myPrivateQrName">-</h3>
           <div style="font-size:0.85rem; color:var(--muted);" id="myPrivateQrMeta">-</div>
+          <div style="margin-top:6px;">
+            <span class="badge badge-info" id="memberCardGatheringBadge">🪑 رمز القعدة: QA-101</span>
+          </div>
           <div style="margin-top:8px;" id="myPrivateBadgesArea"></div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
             <button class="btn btn-gold btn-sm" onclick="downloadMyPrivateQrPng()">📥 تحميل كارت QR الخاص بي</button>
+            <button class="btn btn-dark btn-sm" onclick="copyGatheringCode()">📋 نسخ رمز القعدة</button>
           </div>
         </div>
       </div>
@@ -819,7 +863,7 @@
     </div>
   </div>
 
-  <!-- 3. قسم الحضور والغياب (للخادم فقط: كاميرا QR + يدوى: موكب +10 / كنيسة +25 / غياب) -->
+  <!-- 3. قسم الحضور والغياب (للخادم فقط: رمز القعدة + كاميرا QR + يدوى: موكب +10 / كنيسة +25 / غياب) -->
   <div id="qrAttendance" class="section">
     <div id="servantOnlyLockBox" class="card" style="display:none;">
       <div class="lock-banner">
@@ -837,6 +881,26 @@
     </div>
 
     <div id="servantOnlyWorkspace" style="display:none;">
+      <!-- إدارة وتوليد وتعديل رمز القعدة للخادم -->
+      <div class="card">
+        <h2>🪑 إدارة رمز القعدة للقاء / الموكب (للخادم)</h2>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>رمز القعدة الحالي (مثال: QA-101):</label>
+            <input type="text" id="servantGatheringCodeInput" placeholder="أدخل رمز القعدة..." />
+          </div>
+          <div class="form-group">
+            <label>عنوان / وصف القعدة:</label>
+            <input type="text" id="servantGatheringLabelInput" placeholder="مثال: قعدة الموكب والخدمة المسائية" />
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="saveGatheringCodeFromServant()">💾 حفظ رمز القعدة</button>
+          <button class="btn btn-gold btn-sm" onclick="generateNewGatheringCode()">🎲 توليد رمز قعدة جديد</button>
+          <button class="btn btn-dark btn-sm" onclick="copyGatheringCode()">📋 نسخ الرمز</button>
+        </div>
+      </div>
+
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <h2 style="margin:0; border:none; padding:0;">📸 الخادم يصور QR — حضور الموكب (+10) والكنيسة (+25)</h2>
@@ -944,10 +1008,10 @@
           </div>
         </div>
         <div class="form-group" style="margin:0;">
-          <label>استبعاد أو إعادة عضو مؤقتاً:</label>
+          <label>حوش / استبعاد أو إعادة عضو مؤقتاً:</label>
           <div style="display:flex; gap:8px;">
             <select id="indQuizTargetMemberSelect"></select>
-            <button class="btn btn-danger btn-sm" onclick="toggleExcludeMemberFromQuiz()">🚫 استبعاد / إعادة</button>
+            <button class="btn btn-danger btn-sm" onclick="toggleExcludeMemberFromQuiz()">🚫 حوش / إعادة</button>
           </div>
         </div>
       </div>
@@ -1113,7 +1177,7 @@
     <div class="card">
       <h2>🤖 مساعد الكنيسة الذكي (يعمل أوفلاين وأونلاين)</h2>
       <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">
-        اسأل عن آية أو تفسير أو فكرة خدمة أو مساعدة في أسئلة الـ ١٥٠ سؤال والقضايا.
+        اسأل عن رمز القعدة، أو آية أو تفسير، أو أسئلة الـ ١٥٠ سؤال، أو قضية «ليلة انقطاع السيرفر».
       </p>
       <div class="chat-box" id="assistantChatBox"></div>
       <div style="display:flex; gap:8px;">
@@ -1169,11 +1233,26 @@
     <div id="adminPanelContent" style="display:none;">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <h2 style="margin:0; border:none; padding:0;">🛡️ لوحة تحكم الخادم والتصدير والنسخ الاحتياطي</h2>
+          <h2 style="margin:0; border:none; padding:0;">🛡️ لوحة تحكم الخادم ورمز القعدة والتصدير والنسخ الاحتياطي</h2>
           <button class="btn btn-danger btn-sm" onclick="lockAdmin()">🔒 قفل اللوحة</button>
         </div>
 
         <div class="grid-2" style="margin-top:12px;">
+          <div class="form-group">
+            <label>رمز القعدة الحالي:</label>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="adminGatheringCodeInput" placeholder="مثال: QA-101" />
+              <button class="btn btn-primary btn-sm" onclick="saveGatheringCodeFromAdmin()">💾 حفظ</button>
+              <button class="btn btn-gold btn-sm" onclick="generateNewGatheringCode()">🎲 جديد</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>عنوان / وصف القعدة:</label>
+            <input type="text" id="adminGatheringLabelInput" placeholder="مثال: قعدة الخدمة والموكب اليومية" />
+          </div>
+        </div>
+
+        <div class="grid-2">
           <div class="form-group">
             <label>إعلان عاجل</label>
             <input type="text" id="adminAnnouncementInput" placeholder="اكتب إعلاناً..." />
@@ -1221,9 +1300,9 @@
   const SUPABASE_URL = "https://kdxmrxcymeuzoxxmccgg.supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable_N3YDAUjaKH5rjmTMbAdZPA_c3JHhOrH";
 
-  const STATE_CACHE_KEY = "church_full_platform_v5_state";
-  const QUEUE_CACHE_KEY = "church_full_platform_v5_queue";
-  const Q150_HISTORY_KEY = "church_q150_90day_history_v5";
+  const STATE_CACHE_KEY = "church_full_platform_v6_state";
+  const QUEUE_CACHE_KEY = "church_full_platform_v6_queue";
+  const Q150_HISTORY_KEY = "church_q150_90day_history_v6";
   const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
 
   const PROCESSION_POINTS = 10;
@@ -1233,13 +1312,15 @@
   document.getElementById("todayDateBadge").textContent = todayKey;
   document.getElementById("servantAttDateInput").value = todayKey;
 
-  let isAdminUnlocked = sessionStorage.getItem("church_admin_unlocked_v5") === "1";
-  let currentUser = JSON.parse(localStorage.getItem("church_current_user_v5") || "null");
+  let isAdminUnlocked = sessionStorage.getItem("church_admin_unlocked_v6") === "1";
+  let currentUser = JSON.parse(localStorage.getItem("church_current_user_v6") || "null");
 
   let appState = {
     dark: false,
     announcement: "",
     servantPassword: "1234",
+    gatheringCode: "QA-101",
+    gatheringLabel: "قعدة الخدمة والموكب اليومية",
     members: [
       { id: "m_1001", qrCode: "CHR-1001", name: "مينا جرجس فهيم", phone: "01200001001", group: "شباب وجامعة", points: 60, joinedAt: todayKey },
       { id: "m_1002", qrCode: "CHR-1002", name: "مريم سامي حنا", phone: "01200001002", group: "ثانوي", points: 45, joinedAt: todayKey },
@@ -1253,7 +1334,7 @@
     ],
     prayers: [],
     assistantHistory: [
-      { role: "المساعد", text: "أهلاً بك! يمكنني مساعدتك في أسئلة الـ ١٥٠ سؤال، أو شرح فكرة في القضايا (مثل ليلة انقطاع السيرفر)، أو مشاركة آيات وتأملات." }
+      { role: "المساعد", text: "أهلاً بك! يمكنني مساعدتك في رمز القعدة، أو أسئلة الـ ١٥٠ سؤال، أو قضية «ليلة انقطاع السيرفر»، أو مشاركة آيات وتأملات." }
     ],
     slides: [
       { title: "شركة المحبة في الكنيسة الأولى", verse: "أعمال الرسل 2: 42", body: "كانوا يواظبون على تعليم الرسل والشركة وكسر الخبز والصلوات." },
@@ -1341,6 +1422,8 @@
           appState = {
             ...appState,
             ...parsed,
+            gatheringCode: String(parsed.gatheringCode || appState.gatheringCode || "QA-101").trim(),
+            gatheringLabel: String(parsed.gatheringLabel || appState.gatheringLabel || "قعدة الخدمة والموكب اليومية").trim(),
             indQuizConfig: { ...appState.indQuizConfig, ...(parsed.indQuizConfig || {}) }
           };
         }
@@ -1466,6 +1549,97 @@
     if (tabId === "quiz150") startQ150Timer();
     else stopQ150Timer();
     renderAll();
+  }
+
+  // ==================== إدارة رمز القعدة ====================
+  function renderGatheringCodeUI() {
+    const code = String(appState.gatheringCode || "QA-101").trim().toUpperCase();
+    const label = String(appState.gatheringLabel || "قعدة الخدمة والموكب اليومية").trim();
+    const topCode = document.getElementById("topGatheringCodeValue");
+    const topLabel = document.getElementById("topGatheringLabelValue");
+    const memberBadge = document.getElementById("memberCardGatheringBadge");
+    if (topCode) topCode.textContent = code;
+    if (topLabel) topLabel.textContent = label;
+    if (memberBadge) memberBadge.textContent = `🪑 رمز القعدة: ${code}`;
+
+    const sCode = document.getElementById("servantGatheringCodeInput");
+    const sLabel = document.getElementById("servantGatheringLabelInput");
+    const aCode = document.getElementById("adminGatheringCodeInput");
+    const aLabel = document.getElementById("adminGatheringLabelInput");
+    if (sCode && document.activeElement !== sCode) sCode.value = code;
+    if (sLabel && document.activeElement !== sLabel) sLabel.value = label;
+    if (aCode && document.activeElement !== aCode) aCode.value = code;
+    if (aLabel && document.activeElement !== aLabel) aLabel.value = label;
+  }
+
+  function copyGatheringCode() {
+    const code = String(appState.gatheringCode || "QA-101").trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).catch(() => {});
+    }
+    showToast(`📋 تم نسخ رمز القعدة: ${code}`);
+  }
+
+  function verifyGatheringCodeByUser() {
+    const inp = document.getElementById("memberVerifyGatheringInput");
+    const fb = document.getElementById("gatheringVerifyFeedback");
+    const entered = (inp?.value || "").trim().toUpperCase();
+    const current = String(appState.gatheringCode || "QA-101").trim().toUpperCase();
+    if (!entered) {
+      if (fb) { fb.style.color = "var(--danger)"; fb.textContent = "⚠️ أدخل رمز القعدة للتحقق."; }
+      return;
+    }
+    if (entered === current) {
+      if (fb) { fb.style.color = "var(--success)"; fb.textContent = `✅ رمز القعدة (${current}) مطابق للقعدة الحالية (${appState.gatheringLabel}).`; }
+      showToast(`✅ رمز القعدة (${current}) صحيح`);
+    } else {
+      if (fb) { fb.style.color = "var(--danger)"; fb.textContent = `❌ الرمز (${entered}) لا يطابق رمز القعدة الحالي.`; }
+    }
+  }
+
+  function saveGatheringCodeFromServant() {
+    if (!isCurrentUserServant()) {
+      showToast("🔒 الخادم فقط هو من يعدل رمز القعدة");
+      return;
+    }
+    const newCode = (document.getElementById("servantGatheringCodeInput")?.value || "").trim().toUpperCase();
+    const newLabel = (document.getElementById("servantGatheringLabelInput")?.value || "").trim();
+    if (!newCode) {
+      showToast("⚠️ اكتب رمز القعدة أولاً");
+      return;
+    }
+    appState.gatheringCode = newCode;
+    if (newLabel) appState.gatheringLabel = newLabel;
+    saveStateLocally();
+    renderGatheringCodeUI();
+    showToast(`💾 تم حفظ رمز القعدة: ${newCode}`);
+  }
+
+  function saveGatheringCodeFromAdmin() {
+    if (!isAdminUnlocked) return;
+    const newCode = (document.getElementById("adminGatheringCodeInput")?.value || "").trim().toUpperCase();
+    const newLabel = (document.getElementById("adminGatheringLabelInput")?.value || "").trim();
+    if (!newCode) {
+      showToast("⚠️ اكتب رمز القعدة أولاً");
+      return;
+    }
+    appState.gatheringCode = newCode;
+    if (newLabel) appState.gatheringLabel = newLabel;
+    saveStateLocally();
+    renderGatheringCodeUI();
+    showToast(`💾 تم حفظ رمز القعدة: ${newCode}`);
+  }
+
+  function generateNewGatheringCode() {
+    if (!isCurrentUserServant() && !isAdminUnlocked) {
+      showToast("🔒 الخادم فقط هو من يولد رمز القعدة");
+      return;
+    }
+    const rnd = Math.floor(100 + Math.random() * 900);
+    appState.gatheringCode = `QA-${rnd}`;
+    saveStateLocally();
+    renderGatheringCodeUI();
+    showToast(`🎲 تم توليد رمز قعدة جديد: ${appState.gatheringCode}`);
   }
 
   // ==================== 1. بنك الـ ١٥٠ سؤال يومي بثلاث مراحل (سهل +10 / وسط +15 / صعب +25) ====================
@@ -1668,7 +1842,7 @@
   let q150TimerInterval = null;
 
   function loadOrInitQ150Daily() {
-    const key = `church_q150_daily_v5_${todayKey}`;
+    const key = `church_q150_daily_v6_${todayKey}`;
     try {
       const saved = JSON.parse(localStorage.getItem(key) || "null");
       if (saved && saved.date === todayKey) q150State = { ...q150State, ...saved };
@@ -1686,7 +1860,7 @@
   }
 
   function saveQ150Daily() {
-    try { localStorage.setItem(`church_q150_daily_v5_${todayKey}`, JSON.stringify(q150State)); } catch (_) {}
+    try { localStorage.setItem(`church_q150_daily_v6_${todayKey}`, JSON.stringify(q150State)); } catch (_) {}
   }
 
   function getFilteredQ150Indices() {
@@ -1959,7 +2133,7 @@
     }
 
     currentUser = { id: member.id, name: member.name };
-    localStorage.setItem("church_current_user_v5", JSON.stringify(currentUser));
+    localStorage.setItem("church_current_user_v6", JSON.stringify(currentUser));
     saveStateLocally();
     renderAll();
     showToast(`✅ أهلاً بك يا ${member.name} — كارت QR الخاص بك جاهز`);
@@ -1967,7 +2141,7 @@
 
   function logoutCurrentMember() {
     currentUser = null;
-    localStorage.removeItem("church_current_user_v5");
+    localStorage.removeItem("church_current_user_v6");
     stopServantCamera();
     renderAll();
     showToast("🚪 تم تسجيل الخروج وإخفاء كارت QR");
@@ -2065,12 +2239,19 @@
     box.textContent = `👋 ${m.name} • المرحلة: ${m.group} • النقاط: ${m.points || 0}`;
 
     card.style.display = "block";
-    renderQrCanvas("myPrivateQrCanvas", JSON.stringify({ church: "FIRST_APOSTOLIC_IZBAH", id: m.id, code: m.qrCode, name: m.name }));
+    renderQrCanvas("myPrivateQrCanvas", JSON.stringify({
+      church: "FIRST_APOSTOLIC_IZBAH",
+      gatheringCode: appState.gatheringCode,
+      id: m.id,
+      code: m.qrCode,
+      name: m.name
+    }));
 
     const stats = getMemberAttendanceStats(m.id);
     document.getElementById("myPrivateQrCodeBadge").textContent = `كودك: ${m.qrCode}`;
     document.getElementById("myPrivateQrName").textContent = m.name;
     document.getElementById("myPrivateQrMeta").textContent = `المرحلة: ${m.group} • النقاط الكلية: ${m.points || 0}`;
+    document.getElementById("memberCardGatheringBadge").textContent = `🪑 رمز القعدة: ${appState.gatheringCode || "QA-101"}`;
     document.getElementById("myPrivateBadgesArea").innerHTML =
       `<span class="badge badge-gold">🚶 الموكب: ${stats.processionDays}</span> ` +
       `<span class="badge badge-ok">⛪ الكنيسة: ${stats.churchDays}</span>`;
@@ -2096,7 +2277,7 @@
     const val = document.getElementById("quickServantPassInput").value.trim();
     if (val === (appState.servantPassword || "1234")) {
       isAdminUnlocked = true;
-      sessionStorage.setItem("church_admin_unlocked_v5", "1");
+      sessionStorage.setItem("church_admin_unlocked_v6", "1");
       document.getElementById("quickServantPassInput").value = "";
       document.getElementById("quickServantPassErr").textContent = "";
       renderAll();
@@ -2153,6 +2334,7 @@
     const list = isChurch ? rec.church : rec.procession;
     const ptsDelta = isChurch ? CHURCH_POINTS : PROCESSION_POINTS;
     const typeArabic = isChurch ? "حضور الكنيسة (+25 نقطة)" : "حضور الموكب (+10 نقاط)";
+    const gCode = String(appState.gatheringCode || "QA-101").trim();
 
     if (list.includes(member.id)) {
       showToast(`ℹ️ (${member.name}) مسجل بالفعل في ${typeArabic}`);
@@ -2162,13 +2344,14 @@
     list.push(member.id);
     member.points = (Number(member.points) || 0) + ptsDelta;
     await writeCloudOrOffline("members", `?id=eq.${encodeURIComponent(member.id)}`, "PATCH", { points: member.points });
-    await writeCloudOrOffline("attendance", "", "POST", [{ date_key: `${dateKey}_${type}`, member_id: member.id }]);
+    await writeCloudOrOffline("attendance", "", "POST", [{ date_key: `${dateKey}_${type}_${gCode}`, member_id: member.id }]);
 
     appState.recentScans.unshift({
       id: "sc_" + Date.now(),
       memberName: member.name,
       group: member.group,
       typeArabic,
+      gatheringCode: gCode,
       sourceLabel,
       date: dateKey,
       time: new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" })
@@ -2179,9 +2362,9 @@
     const banner = document.getElementById("servantLastScanBanner");
     if (banner) {
       banner.style.color = "var(--success)";
-      banner.textContent = `✅ تم تسجيل ${typeArabic} للمخدوم (${member.name}) [${sourceLabel}]`;
+      banner.textContent = `✅ تم تسجيل ${typeArabic} للمخدوم (${member.name}) • رمز القعدة: ${gCode} [${sourceLabel}]`;
     }
-    showToast(`✅ ${typeArabic}: ${member.name}`);
+    showToast(`✅ ${typeArabic}: ${member.name} (${gCode})`);
     renderAll();
   }
 
@@ -2331,184 +2514,4 @@
       ? appState.recentScans.slice(0, 6).map(item => `
         <div class="scan-feed-item">
           <strong>${item.memberName}</strong>
-          <span class="badge ${item.typeArabic.includes("الكنيسة") ? "badge-ok" : "badge-gold"}">${item.typeArabic}</span>
-          <span class="badge badge-info">${item.sourceLabel}</span>
-          <div style="font-size:0.76rem; color:var(--muted); margin-top:3px;">${item.group} • ${item.date} • ${item.time}</div>
-        </div>
-      `).join("")
-      : "<p style='color:var(--muted); font-size:0.84rem;'>لا توجد عمليات مسح حديثة.</p>";
-
-    renderServantRoster();
-  }
-
-  function renderServantRoster() {
-    if (!isCurrentUserServant()) return;
-    const d = getActiveServantDate();
-    const rec = ensureDateAttendanceRecord(d);
-    document.getElementById("manualStatTotal").textContent = String(appState.members.length);
-    document.getElementById("manualStatProcession").textContent = String(rec.procession.length);
-    document.getElementById("manualStatChurch").textContent = String(rec.church.length);
-
-    const q = (document.getElementById("manualSearchInput")?.value || "").trim().toLowerCase();
-    const grp = document.getElementById("manualGroupFilter")?.value || "الكل";
-    const list = appState.members.filter(m =>
-      (grp === "الكل" || m.group === grp) &&
-      (!q || m.name.toLowerCase().includes(q) || String(m.phone || "").toLowerCase().includes(q))
-    );
-
-    const tbody = document.getElementById("servantRosterTableBody");
-    tbody.innerHTML = list.length ? list.map(m => {
-      const inP = rec.procession.includes(m.id);
-      const inC = rec.church.includes(m.id);
-      let st = "";
-      if (inP) st += `<span class="badge badge-gold">🚶 موكب +10</span> `;
-      if (inC) st += `<span class="badge badge-ok">⛪ كنيسة +25</span> `;
-      if (!inP && !inC) st = `<span class="badge badge-danger">غائب</span>`;
-      return `
-        <tr>
-          <td><strong>${m.name}</strong><br/><small style="color:var(--muted);">${m.phone || ""}</small></td>
-          <td>${m.group}</td>
-          <td><strong>${m.points || 0}</strong></td>
-          <td>${st}</td>
-          <td>
-            <div style="display:flex; gap:5px; flex-wrap:wrap;">
-              <button class="btn btn-gold btn-sm" ${inP ? "disabled style='opacity:0.5;'" : ""} onclick="servantMarkAttendance('${m.id}', 'procession', '${d}', 'يدوى')">🚶 موكب (+10)</button>
-              <button class="btn btn-success btn-sm" ${inC ? "disabled style='opacity:0.5;'" : ""} onclick="servantMarkAttendance('${m.id}', 'church', '${d}', 'يدوى')">⛪ كنيسة (+25)</button>
-              <button class="btn btn-danger btn-sm" onclick="servantMarkAbsentOrClear('${m.id}', '${d}')">❌ غياب</button>
-            </div>
-          </td>
-        </tr>
-      `;
-    }).join("") : "<tr><td colspan='5' style='text-align:center;color:var(--muted);'>لا توجد نتائج.</td></tr>";
-  }
-
-  // ==================== 4. المسابقة المستقلة مع تحكم الخادم ====================
-  const IND_QUIZ_BANK = [
-    { q: "من الذي قاد شعب إسرائيل لعبور نهر الأردن ودخول أرض الموعد؟", opts: ["يشوع بن نون", "موسى", "جدعون", "صموئيل"], a: 0 },
-    { q: "في أي مدينة وُلد السيد المسيح؟", opts: ["بيت لحم", "الناصرة", "أريحا", "قيصرية"], a: 0 },
-    { q: "ما السفر الذي يضم ١٥٠ مزموراً؟", opts: ["سفر المزامير", "سفر الأمثال", "سفر الجامعة", "سفر أيوب"], a: 0 },
-    { q: "من الذي دعا بطرس وأندراوس ليكونا صيادي ناس؟", opts: ["يسوع المسيح", "يوحنا المعمدان", "بولس", "إيليا"], a: 0 }
-  ];
-
-  function setIndQuizTimerByServant() {
-    if (!isCurrentUserServant()) {
-      showToast("🔒 الخادم فقط هو من يضبط مدة المسابقة");
-      return;
-    }
-    const mins = Math.max(0, Number(document.getElementById("indQuizMinutesInput").value) || 0);
-    appState.indQuizConfig.endTime = mins > 0 ? Date.now() + mins * 60000 : 0;
-    saveStateLocally();
-    renderIndQuiz();
-    showToast(mins > 0 ? `⏱️ تم ضبط مدة المسابقة على ${mins} دقيقة` : "⏱️ تم إلغاء مؤقت المسابقة");
-  }
-
-  function toggleExcludeMemberFromQuiz() {
-    if (!isCurrentUserServant()) {
-      showToast("🔒 الخادم فقط هو من يستبعد أو يعيد عضواً");
-      return;
-    }
-    const id = document.getElementById("indQuizTargetMemberSelect").value;
-    if (!id) return;
-    const ex = appState.indQuizConfig.excludedMemberIds || [];
-    const idx = ex.indexOf(id);
-    if (idx >= 0) ex.splice(idx, 1);
-    else ex.push(id);
-    appState.indQuizConfig.excludedMemberIds = ex;
-    saveStateLocally();
-    renderIndQuiz();
-    showToast("🔄 تم تحديث حالة العضو في المسابقة");
-  }
-
-  function renderIndQuiz() {
-    const sel = document.getElementById("indQuizTargetMemberSelect");
-    if (sel) {
-      sel.innerHTML = appState.members.map(m => {
-        const isEx = (appState.indQuizConfig.excludedMemberIds || []).includes(m.id);
-        return `<option value="${m.id}">${m.name} ${isEx ? "(مستبعد)" : ""}</option>`;
-      }).join("");
-    }
-
-    const endT = Number(appState.indQuizConfig.endTime || 0);
-    const remSec = endT > 0 ? Math.max(0, Math.ceil((endT - Date.now()) / 1000)) : null;
-    document.getElementById("indQuizTimerBadge").textContent =
-      remSec !== null ? `⏱️ متبقي: ${Math.floor(remSec / 60)}:${String(remSec % 60).padStart(2, "0")}` : "⏱️ الوقت المتبقي: مفتوح";
-
-    const isExcluded = currentUser && (appState.indQuizConfig.excludedMemberIds || []).includes(currentUser.id);
-    const isExpired = remSec !== null && remSec <= 0;
-    const notice = document.getElementById("indQuizBlockedNotice");
-    if (isExcluded || isExpired) {
-      notice.style.display = "block";
-      notice.textContent = isExcluded ? "🚫 تم استبعادك مؤقتاً من المسابقة بواسطة الخادم." : "⌛ انتهى الوقت المحدد للمسابقة.";
-    } else {
-      notice.style.display = "none";
-    }
-
-    const qObj = IND_QUIZ_BANK[(appState.indQuizConfig.qIndex || 0) % IND_QUIZ_BANK.length];
-    document.getElementById("indQuizQuestionPrompt").textContent = qObj.q;
-    const box = document.getElementById("indQuizOptionsBox");
-    box.innerHTML = "";
-    qObj.opts.forEach((opt, idx) => {
-      const btn = document.createElement("button");
-      btn.className = "quiz-option";
-      btn.textContent = opt;
-      btn.disabled = Boolean(isExcluded || isExpired);
-      btn.onclick = () => {
-        const correct = idx === qObj.a;
-        btn.classList.add(correct ? "correct" : "wrong");
-        box.querySelectorAll(".quiz-option").forEach(b => b.disabled = true);
-        const actorId = currentUser ? currentUser.id : "guest";
-        const actorName = currentUser ? currentUser.name : "زائر";
-        const actorGroup = currentUser ? (appState.members.find(m => m.id === currentUser.id)?.group || "عام") : "عام";
-        if (!appState.indQuizAttempts[actorId]) {
-          appState.indQuizAttempts[actorId] = { name: actorName, group: actorGroup, total: 0, right: 0, wrong: 0, last: "-" };
-        }
-        const rec = appState.indQuizAttempts[actorId];
-        rec.total++;
-        if (correct) { rec.right++; rec.last = "صح ✅"; }
-        else { rec.wrong++; rec.last = "غلط ❌"; }
-        document.getElementById("indQuizFeedback").textContent = correct ? "✅ إجابة صحيحة!" : `❌ إجابة خاطئة — الصحيح: ${qObj.opts[qObj.a]}`;
-        saveStateLocally();
-        renderIndQuizTable();
-      };
-      box.appendChild(btn);
-    });
-
-    renderIndQuizTable();
-  }
-
-  function nextIndQuizQuestion() {
-    appState.indQuizConfig.qIndex = ((appState.indQuizConfig.qIndex || 0) + 1) % IND_QUIZ_BANK.length;
-    document.getElementById("indQuizFeedback").textContent = "";
-    saveStateLocally();
-    renderIndQuiz();
-  }
-
-  function renderIndQuizTable() {
-    const tbody = document.getElementById("indQuizAttemptsTableBody");
-    const entries = Object.entries(appState.indQuizAttempts || {});
-    tbody.innerHTML = entries.length ? entries.map(([id, r]) => {
-      const ex = (appState.indQuizConfig.excludedMemberIds || []).includes(id);
-      return `
-        <tr>
-          <td><strong>${r.name}</strong></td>
-          <td>${r.group}</td>
-          <td>${ex ? '<span class="badge badge-danger">مستبعد</span>' : '<span class="badge badge-ok">نشط</span>'}</td>
-          <td>${r.total}</td>
-          <td style="color:var(--success); font-weight:700;">${r.right}</td>
-          <td style="color:var(--danger); font-weight:700;">${r.wrong}</td>
-          <td>${r.last}</td>
-        </tr>
-      `;
-    }).join("") : "<tr><td colspan='7' style='text-align:center;color:var(--muted);'>لا توجد محاولات مسجلة بعد.</td></tr>";
-  }
-
-  // ==================== 5. كأس العالم (+50 سؤالاً + ركلات الترجيح + المواجهات) ====================
-  const WC_50_QUESTIONS = Array.from({ length: 50 }, (_, i) => {
-    const base = IND_QUIZ_BANK[i % IND_QUIZ_BANK.length];
-    return {
-      q: `[بطولة #${i + 1}] ${base.q}`,
-      opts: base.opts,
-      a: base.a
-    };
-  });
-  let wcQIdx 
+          <span class="badge ${item.typeArabic.includes("الكنيسة") ? "badge-ok" : "badge-gold"}">${
