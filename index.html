@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="r84XIlkn0rXdCZby-eZB_FANKx6DYwJOSHrX493YDJw" />
   <meta name="robots" content="index, follow" />
-  <meta name="description" content="الموقع الرسمي لمنصة الكنيسة الرسولية الأولى بالعزية: كلمة سر للخادم، QR للخادم يمسحه المخدوم ليأخذ حضور، أول ماسح QR يأخذ حضور، نظام أوف لاين ومزامنة تلقائية، ١٥٠ سؤال يومي مختلف، المسابقة، كأس العالم والقضايا." />
+  <meta name="description" content="الموقع الرسمي لمنصة الكنيسة الرسولية الأولى بالعزية: كلمة سر على لوحة الخادم، QR للخادم يمسحه المخدوم ليأخذ حضور، أول ماسح QR يأخذ حضور، نظام أوف لاين ومزامنة تلقائية، ١٥٠ سؤال يومي مختلف، المسابقة، كأس العالم والقضايا." />
   <link rel="canonical" href="https://fady-12.github.io/The-church-/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="الكنيسة الرسولية الأولى بالعزية" />
   <meta property="og:url" content="https://fady-12.github.io/The-church-/" />
-  <meta property="og:title" content="الكنيسة الرسولية الأولى بالعزية | QR للخادم وأول ماسح QR وأوف لاين" />
-  <meta property="og:description" content="منصة متكاملة للأعضاء والخدام تشمل كلمة سر للخادم، QR خاص بالخادم يمسحه المخدوم، أول ماسح QR يأخذ حضور، نظام أوف لاين ومزامنة تلقائية، ١٥٠ سؤال يومي مختلف، المسابقة، كأس العالم والقضايا." />
+  <meta property="og:title" content="الكنيسة الرسولية الأولى بالعزية | كلمة سر على لوحة الخادم" />
+  <meta property="og:description" content="منصة متكاملة للأعضاء والخدام تشمل كلمة سر على لوحة الخادم، QR خاص بالخادم يمسحه المخدوم، أول ماسح QR يأخذ حضور، نظام أوف لاين ومزامنة تلقائية، ١٥٠ سؤال يومي مختلف، المسابقة، كأس العالم والقضايا." />
 
-  <title>الكنيسة الرسولية الأولى بالعزية | QR للخادم وأول ماسح QR وأوف لاين</title>
+  <title>الكنيسة الرسولية الأولى بالعزية | كلمة سر على لوحة الخادم</title>
 
   <script type="application/ld+json">
   {
@@ -312,7 +312,7 @@
 
 <header>
   <h1>✝️ الكنيسة الرسولية الأولى بالعزية</h1>
-  <p>أول ماسح QR يأخذ حضور • كود QR للخادم يمسحه المخدوم ليأخذ حضور • أوف لاين ومزامنة تلقائية</p>
+  <p>كلمة سر على لوحة الخادم • QR للخادم يمسحه المخدوم ليأخذ حضور • أول ماسح QR يأخذ حضور</p>
 </header>
 
 <div class="container">
@@ -333,7 +333,7 @@
     <button class="tab-btn" onclick="switchTab('assistant', this)">🤖 مساعد ذكي</button>
     <button class="tab-btn" onclick="switchTab('leaderboard', this)">🏆 المتصدرين</button>
     <button class="tab-btn" onclick="switchTab('chat', this)">💬 تواصل وصلاة</button>
-    <button class="tab-btn" onclick="switchTab('admin', this)">🛡️ الخادم</button>
+    <button class="tab-btn" onclick="switchTab('admin', this)">🔐 لوحة الخادم</button>
   </div>
 
   <!-- 1. العضوية + مسح QR الخادم + كود QR الخاص بالمخدوم -->
@@ -843,18 +843,18 @@
     </div>
   </div>
 
-  <!-- 10. لوحة تحكم الخادم وقائمة الخدام -->
+  <!-- 10. لوحة الخادم محمية بكلمة سر -->
   <div id="admin" class="section">
     <div id="adminPassGateScreen" class="card">
-      <h2>🔐 دخول لوحة الخادم وقائمة الخدام (كلمة سر الخادم)</h2>
+      <h2>🔐 كلمة سر لوحة الخادم</h2>
       <p style="color:var(--muted); font-size:0.86rem; margin-top:0;">
-        أدخل <strong>كلمة سر الخادم</strong> لفتح قائمة الخدام، كود QR الخاص بالخادم، كاميرا مسح QR، كتابة اسم المخدوم لتسجيل الحضور، والحضور بدون QR. (الافتراضية: <strong>1234</strong>)
+        لوحة الخادم مقفولة بكلمة سر لحماية بيانات الحضور والغياب وإعدادات الكنيسة. أدخل <strong>كلمة سر الخادم</strong> لفتح اللوحة (الافتراضية: <strong>1234</strong>).
       </p>
       <div class="form-group">
-        <label>كلمة سر الخادم</label>
-        <input type="password" id="adminGatePassInput" placeholder="أدخل كلمة سر الخادم..." onkeydown="if(event.key==='Enter') unlockAdminWithPassword()" />
+        <label>كلمة سر لوحة الخادم</label>
+        <input type="password" id="adminGatePassInput" placeholder="أدخل كلمة سر لوحة الخادم..." onkeydown="if(event.key==='Enter') unlockAdminWithPassword()" />
       </div>
-      <button class="btn btn-primary" onclick="unlockAdminWithPassword()">🔓 تأكيد كلمة السر وفتح لوحة الخادم</button>
+      <button class="btn btn-primary" onclick="unlockAdminWithPassword()">🔓 فتح لوحة الخادم</button>
       <div id="adminGateErrorMsg" style="margin-top:8px; font-weight:700; color:var(--danger);"></div>
     </div>
 
@@ -932,8 +932,8 @@
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🔑 تغيير كلمة سر الخادم</h2>
-          <button class="btn btn-danger btn-sm" onclick="lockAdminDashboard()">🔒 قفل اللوحة بكلمة السر الآن</button>
+          <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0;">🔑 تغيير كلمة سر لوحة الخادم</h2>
+          <button class="btn btn-danger btn-sm" onclick="lockAdminDashboard()">🔒 قفل لوحة الخادم بكلمة السر الآن</button>
         </div>
         <div class="grid-2" style="margin-top:10px;">
           <div class="form-group">
@@ -1706,7 +1706,7 @@
 
   async function attendByWrittenName(makePresent = true) {
     if (!isAdminUnlocked) {
-      alert("🔐 أدخل كلمة سر الخادم أولاً لفتح لوحة الخادم وتسجيل الحضور.");
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
       return;
     }
     const nameInput = document.getElementById("servantWriteMemberNameInput");
@@ -1754,7 +1754,7 @@
 
   async function processQrPayloadScan(rawText, markPresent = true) {
     if (!isAdminUnlocked) {
-      alert("🔐 أدخل كلمة سر الخادم أولاً لفتح لوحة الخادم ومسح QR.");
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
       return;
     }
     const clean = String(rawText || "").trim();
@@ -1814,7 +1814,7 @@
 
   async function startServantQrCamera() {
     if (!isAdminUnlocked) {
-      alert("🔐 أدخل كلمة سر الخادم أولاً لفتح الكاميرا.");
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
       return;
     }
     const videoEl = document.getElementById("servantQrVideo");
@@ -2469,7 +2469,7 @@
     const expectedPass = churchState.servantPassword || localStorage.getItem("church_servant_pass_fallback") || "1234";
 
     if (!entered) {
-      errEl.textContent = "برجاء إدخال كلمة سر الخادم أولاً.";
+      errEl.textContent = "برجاء إدخال كلمة سر لوحة الخادم أولاً.";
       return;
     }
 
@@ -2481,7 +2481,7 @@
       renderAdminGateState();
       renderAll();
     } else {
-      errEl.textContent = "❌ كلمة سر الخادم غير صحيحة.";
+      errEl.textContent = "❌ كلمة سر لوحة الخادم غير صحيحة.";
     }
   }
 
@@ -2507,7 +2507,7 @@
 
   async function changeServantPassword() {
     if (!isAdminUnlocked) {
-      alert("🔐 أدخل كلمة سر الخادم أولاً.");
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
       return;
     }
     const newPass = document.getElementById("newAdminPassInput").value.trim();
@@ -2533,7 +2533,7 @@
     localStorage.setItem("church_servant_pass_fallback", newPass);
     document.getElementById("newAdminPassInput").value = "";
     document.getElementById("confirmAdminPassInput").value = "";
-    msgEl.textContent = "✅ تم تغيير كلمة سر الخادم وحفظها (أوف لاين وسحابياً)!";
+    msgEl.textContent = "✅ تم تغيير كلمة سر لوحة الخادم وحفظها (أوف لاين وسحابياً)!";
     saveOfflineSnapshot();
   }
 
@@ -3029,7 +3029,7 @@
 
   async function generateWorldCupQuestionsWithAI(count = 5, customFocus = "مواجهات ونقاط وتحديات كأس العالم") {
     if (!isAdminUnlocked) {
-      alert("🔐 أدخل كلمة سر الخادم أولاً.");
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
       return;
     }
     const safeCount = Math.min(10, Math.max(1, Number(count) || 5));
@@ -4117,7 +4117,7 @@
 
   async function saveAnnouncement() {
     if (!isAdminUnlocked) {
-      alert("🔐 أدخل كلمة سر الخادم أولاً.");
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
       return;
     }
     const txt = document.getElementById("announcementInput").value.trim();
@@ -4132,7 +4132,7 @@
 
   async function saveCustomDailyVerse() {
     if (!isAdminUnlocked) {
-      alert("🔐 أدخل كلمة سر الخادم أولاً.");
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
       return;
     }
     const verseText = document.getElementById("customVerseInput").value.trim();
@@ -4149,7 +4149,7 @@
 
   async function saveGeminiApiKey() {
     if (!isAdminUnlocked) {
-      alert("🔐 أدخل كلمة سر الخادم أولاً.");
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
       return;
     }
     const key = document.getElementById("geminiApiKeyInput").value.trim();
@@ -4185,7 +4185,7 @@
 
   async function addExtraWorldCupBatch(batchCount = 10) {
     if (!isAdminUnlocked) {
-      alert("🔐 أدخل كلمة سر الخادم أولاً.");
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
       return;
     }
     const currentTotal = getAllWorldCupQuestions().length;
@@ -4228,7 +4228,7 @@
 
   async function generateSmartLocalQuestions() {
     if (!isAdminUnlocked) {
-      alert("🔐 أدخل كلمة سر الخادم أولاً.");
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
       return;
     }
     const topic = document.getElementById("aiTopicInput").value.trim() || "موضوع روحي";
@@ -4251,7 +4251,7 @@
 
   async function addPresetChristmas7Questions() {
     if (!isAdminUnlocked) {
-      alert("🔐 أدخل كلمة سر الخادم أولاً.");
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
       return;
     }
     const target = document.getElementById("aiTargetSelect").value;
@@ -4264,7 +4264,7 @@
 
   async function generateQuestionsWithGemini() {
     if (!isAdminUnlocked) {
-      alert("🔐 أدخل كلمة سر الخادم أولاً.");
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
       return;
     }
     const topic = document.getElementById("aiTopicInput").value.trim() || "موضوع روحي";
@@ -4279,7 +4279,7 @@
 
   async function addCustomQuestion() {
     if (!isAdminUnlocked) {
-      alert("🔐 أدخل كلمة سر الخادم أولاً.");
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
       return;
     }
     const topic = document.getElementById("newQTopic").value.trim() || "درس عام";
@@ -4308,7 +4308,7 @@
 
   async function deleteCustomQuestion(qId) {
     if (!isAdminUnlocked) {
-      alert("🔐 أدخل كلمة سر الخادم أولاً.");
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
       return;
     }
     churchState.customQuestions = churchState.customQuestions.filter(q => q.id !== qId);
@@ -4326,7 +4326,7 @@
 
   async function applyLessonFilter(topicVal) {
     if (!isAdminUnlocked) {
-      alert("🔐 أدخل كلمة سر الخادم أولاً.");
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
       return;
     }
     currentQuestionIdx = 0;
@@ -4376,7 +4376,7 @@
 
   async function setWorldCupQuestionsOpen(isOpen) {
     if (!isAdminUnlocked) {
-      alert("🔐 أدخل كلمة سر الخادم أولاً.");
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
       return;
     }
     await sbFetch("messages", "?sender=eq.WC_CONTROL", "DELETE");
@@ -4721,165 +4721,252 @@
       `إجمالي أيام حضورك: ${attCount} يوم • سلسلة الحضور المتواصل: ${streak} • نقاطك الحالية: ${memberObj?.points || 0}`;
 
     if (actLog) {
-      actLog.textContent = `نشاط اليوم: مسابقة (${savedProgress.answered.length} سؤال) • صفحة الـ150 سؤال (${saved100Progress.answered.length} سؤال) • كأس العالم (${Object.keys(wcAnsweredMap).length} سؤال).`;
+      actLog.textContent = `نشاط اليوم: مسابقة (${savedProgress.answered.length} سؤال) • صفحة الـ150 سؤال (${saved100Progress.answered.length} سؤال) • كأس العالم (${Object.keys(wcAnsweredMap).length} سؤال)`;
     }
 
-    const dates = Object.keys(churchState.attendance).filter(d => (churchState.attendance[d] || []).includes(currentUser.id)).sort();
+    const dates = Object.keys(churchState.attendance)
+      .filter(d => (churchState.attendance[d] || []).includes(currentUser.id))
+      .sort().reverse();
+
     document.getElementById("memberAttDates").innerHTML = dates.length
       ? dates.map(d => `<span class="badge badge-ok">✅ ${d}</span>`).join("")
-      : `<span style="color:var(--muted); font-size:0.84rem;">لم يُسجّل لك حضور بعد.</span>`;
-  }
-
-  function getTeamPointsMap() {
-    const groups = ["إعدادي", "ثانوي", "شباب وجامعة", "خدام", "عام"];
-    const map = {};
-    groups.forEach(g => map[g] = 0);
-    churchState.members.forEach(m => {
-      const g = map[m.group] !== undefined ? m.group : "عام";
-      const attPts = getMemberAttendanceCount(m.id) * 25;
-      map[g] += (m.points || 0) + attPts;
-    });
-    return map;
-  }
-
-  function renderWorldCupStandings() {
-    const map = getTeamPointsMap();
-    const sorted = Object.entries(map).sort((a, b) => b[1] - a[1]);
-    const container = document.getElementById("worldCupStandings");
-
-    const topScorer = [...churchState.members].sort((a, b) => (b.points || 0) - (a.points || 0))[0];
-    const mostAttended = [...churchState.members].sort((a, b) => getMemberAttendanceCount(b.id) - getMemberAttendanceCount(a.id))[0];
-    document.getElementById("topScorerAward").textContent = topScorer ? `${topScorer.name} (${topScorer.points || 0})` : "-";
-    document.getElementById("mostAttendedAward").textContent = mostAttended ? `${mostAttended.name} (${getMemberAttendanceCount(mostAttended.id)} يوم)` : "-";
-    document.getElementById("topTeamAward").textContent = sorted[0] ? `${sorted[0][0]} (${sorted[0][1]})` : "-";
-
-    container.innerHTML = sorted.map(([team, pts], idx) => `
-      <div class="leader-item">
-        <div style="display:flex; align-items:center;">
-          <div class="leader-rank ${idx === 0 ? 'rank-1' : idx === 1 ? 'rank-2' : idx === 2 ? 'rank-3' : ''}">${idx + 1}</div>
-          <div><strong>منتخب: ${team}</strong></div>
-        </div>
-        <span class="badge badge-gold">${pts} نقطة</span>
-      </div>
-    `).join("");
-
-    const fixtures = [
-      ["إعدادي", "ثانوي"],
-      ["شباب وجامعة", "خدام"],
-      ["عام", "إعدادي"],
-      ["ثانوي", "شباب وجامعة"]
-    ];
-    document.getElementById("worldCupMatches").innerHTML = fixtures.map(([t1, t2]) => {
-      const p1 = map[t1] || 0;
-      const p2 = map[t2] || 0;
-      const status = p1 === p2 ? "تعادل" : (p1 > p2 ? `تفوق: ${t1}` : `تفوق: ${t2}`);
-      return `
-        <div class="match-item">
-          <div><strong>${t1}</strong> <span class="badge badge-ok">${p1}</span></div>
-          <span class="badge badge-gold">${status}</span>
-          <div><span class="badge badge-ok">${p2}</span> <strong>${t2}</strong></div>
-        </div>
-      `;
-    }).join("");
+      : `<span style="color:var(--muted); font-size:0.84rem;">لم يتم تسجيل أيام حضور بعد.</span>`;
   }
 
   function renderLeaderboard() {
-    const sorted = [...churchState.members].sort((a, b) => (b.points || 0) - (a.points || 0));
     const list = document.getElementById("leaderboardList");
+    const sorted = [...churchState.members].sort((a, b) => (b.points || 0) - (a.points || 0));
     if (!sorted.length) {
-      list.innerHTML = "<p style='text-align:center;color:var(--muted);'>لا يوجد أعضاء مسجلون بعد.</p>";
+      list.innerHTML = "<p style='color:var(--muted); text-align:center;'>لا يوجد أعضاء مسجلون بعد.</p>";
       return;
     }
-    list.innerHTML = sorted.map((m, i) => {
-      const rankClass = i === 0 ? "rank-1" : i === 1 ? "rank-2" : i === 2 ? "rank-3" : "";
+    list.innerHTML = sorted.map((m, idx) => {
+      const rankClass = idx === 0 ? "rank-1" : idx === 1 ? "rank-2" : idx === 2 ? "rank-3" : "";
       const attCount = getMemberAttendanceCount(m.id);
       return `
         <div class="leader-item">
           <div style="display:flex; align-items:center;">
-            <div class="leader-rank ${rankClass}">${i + 1}</div>
+            <div class="leader-rank ${rankClass}">${idx + 1}</div>
             <div>
               <strong>${m.name}</strong>
               <div style="font-size:0.78rem; color:var(--muted);">منتخب: ${m.group} • حضور: ${attCount} يوم</div>
             </div>
           </div>
-          <span class="badge badge-gold">${m.points || 0} نقطة</span>
+          <div style="font-weight:800; color:var(--gold);">${m.points || 0} نقطة</div>
         </div>
       `;
     }).join("");
   }
 
-  function renderAdminTable() {
-    renderAdminGateState();
-    if (!isAdminUnlocked) return;
+  function renderWorldCup() {
+    const groups = ["إعدادي", "ثانوي", "شباب وجامعة", "خدام", "عام"];
+    const teamStats = groups.map(g => {
+      const groupMembers = churchState.members.filter(m => m.group === g);
+      const basePoints = groupMembers.reduce((sum, m) => sum + (m.points || 0), 0);
+      const attendanceBonus = groupMembers.reduce((sum, m) => sum + getMemberAttendanceCount(m.id) * 25, 0);
+      return {
+        group: g,
+        count: groupMembers.length,
+        totalPoints: basePoints + attendanceBonus,
+        attendanceBonus
+      };
+    }).sort((a, b) => b.totalPoints - a.totalPoints);
 
-    const selectedDate = document.getElementById("adminDateSelect").value || todayKey;
+    const topScorer = [...churchState.members].sort((a, b) => (b.points || 0) - (a.points || 0))[0];
+    const mostAttended = [...churchState.members].sort((a, b) => getMemberAttendanceCount(b.id) - getMemberAttendanceCount(a.id))[0];
+
+    document.getElementById("topScorerAward").textContent = topScorer ? `${topScorer.name} (${topScorer.points || 0} ن)` : "-";
+    document.getElementById("mostAttendedAward").textContent = mostAttended ? `${mostAttended.name} (${getMemberAttendanceCount(mostAttended.id)} يوم)` : "-";
+    document.getElementById("topTeamAward").textContent = teamStats[0] ? `${teamStats[0].group} (${teamStats[0].totalPoints} ن)` : "-";
+
+    const maxPts = Math.max(1, ...teamStats.map(t => t.totalPoints));
+    document.getElementById("worldCupStandings").innerHTML = teamStats.map((t, i) => {
+      const pct = Math.min(100, Math.round((t.totalPoints / maxPts) * 100));
+      return `
+        <div class="match-item" style="flex-direction:column; align-items:stretch;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div><strong>#${i + 1} منتخب ${t.group}</strong> <small style="color:var(--muted);">(${t.count} لاعب • نقاط حضور: +${t.attendanceBonus})</small></div>
+            <span class="badge badge-gold">${t.totalPoints} نقطة</span>
+          </div>
+          <div style="background:var(--border); height:8px; border-radius:99px; overflow:hidden; margin-top:6px;">
+            <div style="width:${pct}%; height:100%; background:var(--gold);"></div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const t0 = teamStats[0] || { group: "إعدادي", totalPoints: 0 };
+    const t1 = teamStats[1] || { group: "ثانوي", totalPoints: 0 };
+    const t2 = teamStats[2] || { group: "شباب وجامعة", totalPoints: 0 };
+    const t3 = teamStats[3] || { group: "خدام", totalPoints: 0 };
+
+    const fixtures = [
+      { left: t0.group, ptsL: t0.totalPoints, right: t1.group, ptsR: t1.totalPoints, stage: "نهائي الكأس" },
+      { left: t2.group, ptsL: t2.totalPoints, right: t3.group, ptsR: t3.totalPoints, stage: "مواجهة التحدي" }
+    ];
+
+    document.getElementById("worldCupMatches").innerHTML = fixtures.map(f => {
+      const status = f.ptsL > f.ptsR
+        ? `تفوّق ${f.left}`
+        : f.ptsR > f.ptsL
+        ? `تفوّق ${f.right}`
+        : "تعادل";
+      return `
+        <div class="match-item">
+          <div><strong>${f.left}</strong> <span class="badge badge-ok">${f.ptsL} ن</span></div>
+          <span class="badge badge-gold">${f.stage} • ${status}</span>
+          <div><span class="badge badge-ok">${f.ptsR} ن</span> <strong>${f.right}</strong></div>
+        </div>
+      `;
+    }).join("");
+
+    renderWorldCupQuestions();
+  }
+
+  async function submitPrayerRequest() {
+    const text = document.getElementById("prayerInput").value.trim();
+    const isAnon = document.getElementById("prayerAnon").checked;
+    if (!text) {
+      alert("برجاء كتابة طلب الصلاة أو السؤال أولاً.");
+      return;
+    }
+    const sender = isAnon ? "مجهول" : (currentUser ? currentUser.name : "عضو من الكنيسة");
+    const localPrayers = JSON.parse(localStorage.getItem("church_local_prayers") || "[]");
+    localPrayers.unshift({ id: "pr_" + Date.now(), sender: `🙏 صلاة: ${sender}`, text, date: todayKey });
+    localStorage.setItem("church_local_prayers", JSON.stringify(localPrayers));
+
+    await sbFetch("messages", "", "POST", [{ sender: `🙏 صلاة: ${sender}`, text, time: todayKey }]);
+    document.getElementById("prayerInput").value = "";
+    document.getElementById("prayerSentMsg").textContent = "✅ تم إرسال طلب الصلاة بنجاح!";
+    renderAdminPrayers();
+  }
+
+  function renderAdminPrayers() {
+    const list = document.getElementById("adminPrayersList");
+    if (!list || !isAdminUnlocked) return;
+    const localPrayers = JSON.parse(localStorage.getItem("church_local_prayers") || "[]");
+    const remotePrayers = churchState.messages.filter(m => m.sender && (m.sender.startsWith("🙏") || m.sender.startsWith("✍️")));
+    const merged = [...localPrayers, ...remotePrayers.map(m => ({ id: m.id, sender: m.sender, text: m.text, date: m.time || todayKey }))];
+    const unique = [];
+    const seen = new Set();
+    for (const p of merged) {
+      const key = `${p.sender}|${p.text}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        unique.push(p);
+      }
+    }
+
+    if (!unique.length) {
+      list.innerHTML = "<p style='color:var(--muted);'>لا توجد طلبات صلاة أو مشاركات حتى الآن.</p>";
+      return;
+    }
+    list.innerHTML = unique.map(p => `
+      <div class="prayer-item">
+        <div>
+          <strong>${p.sender}</strong> <small style="color:var(--muted);">(${p.date})</small>
+          <div style="margin-top:4px;">${p.text}</div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function renderServantsReport(selectedDate) {
+    const tbody = document.getElementById("servantsReportTable");
+    const summaryEl = document.getElementById("servantsSummaryText");
+    if (!tbody || !isAdminUnlocked) return;
+
+    const servants = churchState.members.filter(m => String(m.group || "").trim() === "خدام");
     const presentIds = churchState.attendance[selectedDate] || [];
-    const searchTerm = (document.getElementById("adminSearchInput")?.value || "").trim().toLowerCase();
-    const groupFilter = document.getElementById("adminGroupFilter")?.value || "الكل";
-    const statusFilter = document.getElementById("adminStatusFilter")?.value || "الكل";
+    const presentServantsCount = servants.filter(s => presentIds.includes(s.id)).length;
 
-    const servants = churchState.members.filter(m => m.group === "خدام");
-    const presentServants = servants.filter(s => presentIds.includes(s.id));
-    document.getElementById("servantsSummaryText").textContent =
-      `إجمالي الخدام: ${servants.length} • حاضرون في ${selectedDate}: ${presentServants.length} • غائبون: ${servants.length - presentServants.length}`;
+    if (summaryEl) {
+      summaryEl.textContent = `إجمالي الخدام: ${servants.length} • حاضرون في (${selectedDate}): ${presentServantsCount} • غائبون: ${Math.max(0, servants.length - presentServantsCount)}`;
+    }
 
-    const servantsTbody = document.getElementById("servantsReportTable");
-    servantsTbody.innerHTML = servants.length ? servants.map(s => {
-      const isP = presentIds.includes(s.id);
+    if (!servants.length) {
+      tbody.innerHTML = "<tr><td colspan='4' style='text-align:center;color:var(--muted);'>لا يوجد خدام مسجلون بعد.</td></tr>";
+      return;
+    }
+
+    tbody.innerHTML = servants.map(s => {
+      const isPresent = presentIds.includes(s.id);
       return `
         <tr>
           <td><strong>${s.name}</strong></td>
           <td>${s.phone || "-"}</td>
           <td><strong>${s.points || 0}</strong></td>
-          <td>${isP ? '<span class="badge badge-ok">حاضر ✅</span>' : '<span class="badge badge-warn">غائب ⚠️</span>'}</td>
+          <td>
+            <span class="badge ${isPresent ? 'badge-ok' : 'badge-warn'}">${isPresent ? 'حاضر ✅' : 'غائب ❌'}</span>
+            <button class="btn ${isPresent ? 'btn-danger' : 'btn-success'} btn-sm" style="margin-right:6px;" onclick="toggleMemberAttendance('${s.id}', '${selectedDate}', ${!isPresent})">
+              ${isPresent ? 'تسجيل غياب' : 'تسجيل حضور'}
+            </button>
+          </td>
         </tr>
       `;
-    }).join("") : "<tr><td colspan='4' style='text-align:center;color:var(--muted);'>لا يوجد خدام مسجلون بعد.</td></tr>";
+    }).join("");
+  }
+
+  function renderAdminTable() {
+    if (!isAdminUnlocked) return;
+    renderServantQrCard();
+    renderServantCaseAnswersSheet();
+
+    const selectedDate = document.getElementById("adminDateSelect").value || todayKey;
+    const search = (document.getElementById("adminSearchInput").value || "").trim().toLowerCase();
+    const groupFilter = document.getElementById("adminGroupFilter").value;
+    const statusFilter = document.getElementById("adminStatusFilter").value;
+    const presentIds = churchState.attendance[selectedDate] || [];
 
     document.getElementById("statTotal").textContent = churchState.members.length;
     document.getElementById("statPresent").textContent = presentIds.length;
     document.getElementById("statAbsent").textContent = Math.max(0, churchState.members.length - presentIds.length);
 
-    const filtered = churchState.members.filter(m => {
-      const isP = presentIds.includes(m.id);
-      const matchSearch = !searchTerm || (m.name || "").toLowerCase().includes(searchTerm) || (m.phone || "").toLowerCase().includes(searchTerm);
-      const matchGroup = groupFilter === "الكل" || m.group === groupFilter;
-      const matchStatus = statusFilter === "الكل" || (statusFilter === "حاضر" && isP) || (statusFilter === "غائب" && !isP);
-      return matchSearch && matchGroup && matchStatus;
-    });
+    renderServantsReport(selectedDate);
 
     const tbody = document.getElementById("adminMembersTable");
+    const filtered = churchState.members.filter(m => {
+      const isPresent = presentIds.includes(m.id);
+      const matchesSearch = !search || m.name.toLowerCase().includes(search) || (m.phone && m.phone.toLowerCase().includes(search));
+      const matchesGroup = groupFilter === "الكل" || m.group === groupFilter;
+      const matchesStatus = statusFilter === "الكل" || (statusFilter === "حاضر" && isPresent) || (statusFilter === "غائب" && !isPresent);
+      return matchesSearch && matchesGroup && matchesStatus;
+    });
+
     if (!filtered.length) {
-      tbody.innerHTML = "<tr><td colspan='5' style='text-align:center;color:var(--muted);'>لا توجد نتائج مطابقة للبحث أو الفلتر.</td></tr>";
+      tbody.innerHTML = "<tr><td colspan='5' style='text-align:center;color:var(--muted);'>لا توجد نتائج مطابقة.</td></tr>";
       return;
     }
 
     tbody.innerHTML = filtered.map(m => {
       const isPresent = presentIds.includes(m.id);
-      const attDays = getMemberAttendanceCount(m.id);
-      const qrCodeVal = buildMemberQrPayload(m);
+      const totalAtt = getMemberAttendanceCount(m.id);
+      const memberQrUrl = generateQrMatrixDataUrl(buildMemberQrPayload(m), 96);
       return `
         <tr>
           <td>
-            <strong>${m.name}</strong><br/>
-            <small style="color:var(--muted);">${m.phone || ""} • حضور: ${attDays} يوم</small><br/>
-            <small style="color:var(--primary-light); font-weight:700;">QR: ${qrCodeVal}</small>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <img src="${memberQrUrl}" alt="QR ${m.name}" style="width:48px; height:48px; border-radius:6px; background:#fff; padding:2px; border:1px solid var(--border); flex-shrink:0;" />
+              <div>
+                <strong>${m.name}</strong><br/>
+                <small style="color:var(--muted);">${m.phone || "-"} • حضور: ${totalAtt} يوم</small><br/>
+                <small style="color:var(--gold); font-size:0.72rem;">QR: ${buildMemberQrPayload(m)}</small>
+              </div>
+            </div>
           </td>
           <td>${m.group}</td>
           <td><strong>${m.points || 0}</strong></td>
           <td>
-            ${isPresent ? '<span class="badge badge-ok">حاضر ✅</span>' : '<span class="badge badge-warn">غائب ⚠️</span>'}
-            <div style="margin-top:6px; display:flex; gap:4px; flex-wrap:wrap;">
-              <button class="btn btn-success btn-sm" onclick="toggleMemberAttendance('${m.id}', '${selectedDate}', true)">تسجيل حضور</button>
-              <button class="btn btn-danger btn-sm" onclick="toggleMemberAttendance('${m.id}', '${selectedDate}', false)">تسجيل غياب</button>
-            </div>
+            <span class="badge ${isPresent ? 'badge-ok' : 'badge-warn'}">${isPresent ? 'حاضر ✅' : 'غائب ❌'}</span><br/>
+            <button class="btn ${isPresent ? 'btn-danger' : 'btn-success'} btn-sm" style="margin-top:4px;" onclick="toggleMemberAttendance('${m.id}', '${selectedDate}', ${!isPresent})">
+              ${isPresent ? 'تسجيل غياب (بدون QR)' : 'تسجيل حضور (بدون QR)'}
+            </button>
           </td>
           <td>
-            <div style="display:flex; gap:4px; flex-wrap:wrap;">
-              <button class="btn btn-gold btn-sm" onclick="changeMemberPoints('${m.id}', 10)">+10</button>
-              <button class="btn btn-dark btn-sm" onclick="changeMemberPoints('${m.id}', -10)">-10</button>
-              <button class="btn btn-danger btn-sm" onclick="deleteMember('${m.id}')">حذف</button>
-            </div>
+            <button class="btn btn-gold btn-sm" onclick="changeMemberPoints('${m.id}', 10)">+10</button>
+            <button class="btn btn-dark btn-sm" onclick="changeMemberPoints('${m.id}', -10)">-10</button>
+            <button class="btn btn-primary btn-sm" onclick="processQrPayloadScan('${buildMemberQrPayload(m).replace(/'/g, "\\'")}', true)">📷 مسح QR</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteMember('${m.id}')">حذف</button>
           </td>
         </tr>
       `;
@@ -4888,26 +4975,25 @@
 
   async function toggleMemberAttendance(memberId, dateStr, makePresent) {
     if (!isAdminUnlocked) {
-      alert("🔐 أدخل كلمة سر الخادم أولاً.");
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
       return;
     }
     if (!churchState.attendance[dateStr]) churchState.attendance[dateStr] = [];
-    const arr = churchState.attendance[dateStr];
-    const currentlyPresent = arr.includes(memberId);
     const member = churchState.members.find(m => m.id === memberId);
+    const alreadyPresent = churchState.attendance[dateStr].includes(memberId);
 
-    if (makePresent && !currentlyPresent) {
-      arr.push(memberId);
-      await sbFetch("attendance", "", "POST", [{ att_date: dateStr, member_id: memberId }]);
+    if (makePresent && !alreadyPresent) {
+      churchState.attendance[dateStr].push(memberId);
       if (member) {
         member.points = (member.points || 0) + 25;
+        await sbFetch("attendance", "", "POST", [{ att_date: dateStr, member_id: memberId }]);
         await sbFetch("members", `?id=eq.${encodeURIComponent(memberId)}`, "PATCH", { points: member.points });
       }
-    } else if (!makePresent && currentlyPresent) {
-      churchState.attendance[dateStr] = arr.filter(id => id !== memberId);
-      await sbFetch("attendance", `?att_date=eq.${encodeURIComponent(dateStr)}&member_id=eq.${encodeURIComponent(memberId)}`, "DELETE");
+    } else if (!makePresent && alreadyPresent) {
+      churchState.attendance[dateStr] = churchState.attendance[dateStr].filter(id => id !== memberId);
       if (member) {
         member.points = Math.max(0, (member.points || 0) - 25);
+        await sbFetch("attendance", `?att_date=eq.${encodeURIComponent(dateStr)}&member_id=eq.${encodeURIComponent(memberId)}`, "DELETE");
         await sbFetch("members", `?id=eq.${encodeURIComponent(memberId)}`, "PATCH", { points: member.points });
       }
     }
@@ -4916,7 +5002,7 @@
 
   async function changeMemberPoints(memberId, delta) {
     if (!isAdminUnlocked) {
-      alert("🔐 أدخل كلمة سر الخادم أولاً.");
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
       return;
     }
     const member = churchState.members.find(m => m.id === memberId);
@@ -4928,247 +5014,136 @@
 
   async function deleteMember(memberId) {
     if (!isAdminUnlocked) {
-      alert("🔐 أدخل كلمة سر الخادم أولاً.");
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
       return;
     }
-    if (!confirm("هل تريد حذف هذا العضو نهائياً؟")) return;
+    if (!confirm("هل أنت متأكد من حذف هذا العضو نهائياً؟")) return;
+    churchState.members = churchState.members.filter(m => m.id !== memberId);
     await sbFetch("attendance", `?member_id=eq.${encodeURIComponent(memberId)}`, "DELETE");
     await sbFetch("members", `?id=eq.${encodeURIComponent(memberId)}`, "DELETE");
-    churchState.members = churchState.members.filter(m => m.id !== memberId);
     renderAll();
   }
 
-  async function submitPrayerRequest() {
-    const text = document.getElementById("prayerInput").value.trim();
-    const isAnon = document.getElementById("prayerAnon").checked;
-    if (!text) {
-      alert("اكتب طلب الصلاة أو السؤال أولاً.");
-      return;
-    }
-    const senderLabel = isAnon ? "طلب مجهول" : (currentUser ? currentUser.name : "عضو");
-    const localPrayers = JSON.parse(localStorage.getItem("church_local_prayers") || "[]");
-    localPrayers.unshift({ id: "p_" + Date.now(), sender: senderLabel, text, date: todayKey });
-    localStorage.setItem("church_local_prayers", JSON.stringify(localPrayers));
-    await sbFetch("messages", "", "POST", [{ sender: `🙏 صلاة (${senderLabel})`, text, time: todayKey }]);
-    document.getElementById("prayerInput").value = "";
-    document.getElementById("prayerSentMsg").textContent = "✅ تم إرسال طلب الصلاة بنجاح!";
-    renderAdminPrayers();
-  }
-
-  function renderAdminPrayers() {
-    const list = document.getElementById("adminPrayersList");
-    if (!list || !isAdminUnlocked) return;
-    const localPrayers = JSON.parse(localStorage.getItem("church_local_prayers") || "[]");
-    const remotePrayers = churchState.messages
-      .filter(m => typeof m.sender === "string" && (m.sender.startsWith("🙏 صلاة") || m.sender.startsWith("✍️ تأمل")))
-      .map(m => ({ id: m.id, sender: m.sender, text: m.text, date: m.time || todayKey }));
-
-    const merged = [...localPrayers];
-    remotePrayers.forEach(rp => {
-      if (!merged.some(lp => lp.text === rp.text && lp.sender === rp.sender)) merged.push(rp);
-    });
-
-    if (!merged.length) {
-      list.innerHTML = "<p style='color:var(--muted);'>لا توجد طلبات صلاة أو مشاركات واردة بعد.</p>";
-      return;
-    }
-
-    list.innerHTML = merged.map(p => `
-      <div class="prayer-item">
-        <div>
-          <strong>${p.sender}</strong> <small style="color:var(--muted);">(${p.date})</small>
-          <div style="margin-top:4px;">${p.text}</div>
-        </div>
-      </div>
-    `).join("");
-  }
-
-  function downloadCsvFile(filename, rows) {
-    const csvContent = "data:text/csv;charset=utf-8,\uFEFF" + rows.map(r => r.map(c => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+  function downloadCsvFile(filename, headers, rows) {
+    const csv = "\uFEFF" + [headers, ...rows].map(r => r.map(x => `"${String(x ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const link = document.createElement("a");
-    link.setAttribute("href", encodeURI(csvContent));
-    link.setAttribute("download", filename);
-    document.body.appendChild(link);
+    link.href = URL.createObjectURL(blob);
+    link.download = filename;
     link.click();
-    document.body.removeChild(link);
   }
 
   function exportCSVReport() {
-    if (!isAdminUnlocked) return alert("🔐 أدخل كلمة سر الخادم أولاً.");
+    if (!isAdminUnlocked) {
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
+      return;
+    }
     const selectedDate = document.getElementById("adminDateSelect").value || todayKey;
     const presentIds = churchState.attendance[selectedDate] || [];
-    const rows = [["الاسم", "الهاتف", "المرحلة", "النقاط", "إجمالي أيام الحضور", `حالة ${selectedDate}`]];
-    churchState.members.forEach(m => {
-      rows.push([m.name, m.phone, m.group, m.points || 0, getMemberAttendanceCount(m.id), presentIds.includes(m.id) ? "حاضر" : "غائب"]);
-    });
-    downloadCsvFile(`تقرير_الحضور_${selectedDate}.csv`, rows);
+    const rows = churchState.members.map(m => [
+      m.name, m.phone || "", m.group, m.points || 0, getMemberAttendanceCount(m.id), presentIds.includes(m.id) ? "حاضر" : "غائب", selectedDate
+    ]);
+    downloadCsvFile(`تقرير_الكنيسة_${selectedDate}.csv`, ["الاسم", "الهاتف", "المرحلة", "النقاط", "إجمالي أيام الحضور", "حالة اليوم", "التاريخ"], rows);
   }
 
   function exportServantsCSVReport() {
-    if (!isAdminUnlocked) return alert("🔐 أدخل كلمة سر الخادم أولاً.");
+    if (!isAdminUnlocked) {
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
+      return;
+    }
     const selectedDate = document.getElementById("adminDateSelect").value || todayKey;
     const presentIds = churchState.attendance[selectedDate] || [];
-    const rows = [["اسم الخادم", "الهاتف", "النقاط", "إجمالي أيام الحضور", `حالة ${selectedDate}`]];
-    churchState.members.filter(m => m.group === "خدام").forEach(s => {
-      rows.push([s.name, s.phone, s.points || 0, getMemberAttendanceCount(s.id), presentIds.includes(s.id) ? "حاضر" : "غائب"]);
-    });
-    downloadCsvFile(`تقرير_الخدام_${selectedDate}.csv`, rows);
+    const servants = churchState.members.filter(m => String(m.group || "").trim() === "خدام");
+    const rows = servants.map(m => [
+      m.name, m.phone || "", m.points || 0, getMemberAttendanceCount(m.id), presentIds.includes(m.id) ? "حاضر" : "غائب", selectedDate
+    ]);
+    downloadCsvFile(`تقرير_الخدام_${selectedDate}.csv`, ["اسم الخادم", "الهاتف", "النقاط", "إجمالي أيام الحضور", "حالة اليوم", "التاريخ"], rows);
   }
 
   function exportAbsentCSVReport() {
-    if (!isAdminUnlocked) return alert("🔐 أدخل كلمة سر الخادم أولاً.");
+    if (!isAdminUnlocked) {
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
+      return;
+    }
     const selectedDate = document.getElementById("adminDateSelect").value || todayKey;
     const presentIds = churchState.attendance[selectedDate] || [];
-    const rows = [["الاسم", "الهاتف", "المرحلة", "النقاط", "إجمالي أيام الحضور"]];
-    churchState.members.filter(m => !presentIds.includes(m.id)).forEach(m => {
-      rows.push([m.name, m.phone, m.group, m.points || 0, getMemberAttendanceCount(m.id)]);
-    });
-    downloadCsvFile(`تقرير_الغائبين_${selectedDate}.csv`, rows);
+    const absentMembers = churchState.members.filter(m => !presentIds.includes(m.id));
+    const rows = absentMembers.map(m => [m.name, m.phone || "", m.group, m.points || 0, getMemberAttendanceCount(m.id), selectedDate]);
+    downloadCsvFile(`تقرير_الغائبين_${selectedDate}.csv`, ["الاسم", "الهاتف", "المرحلة", "النقاط", "إجمالي أيام الحضور", "التاريخ"], rows);
   }
 
   function copyAbsentNames() {
-    if (!isAdminUnlocked) return alert("🔐 أدخل كلمة سر الخادم أولاً.");
+    if (!isAdminUnlocked) {
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
+      return;
+    }
     const selectedDate = document.getElementById("adminDateSelect").value || todayKey;
     const presentIds = churchState.attendance[selectedDate] || [];
     const absent = churchState.members.filter(m => !presentIds.includes(m.id));
-    if (!absent.length) return alert("لا يوجد غائبون في هذا التاريخ!");
-    const text = `أسماء الغائبين للافتقاد (${selectedDate}):\n` + absent.map((m, i) => `${i + 1}. ${m.name} (${m.group}) - ${m.phone}`).join("\n");
-    navigator.clipboard.writeText(text).then(() => alert("📋 تم نسخ أسماء الغائبين للواتساب!"));
+    if (!absent.length) {
+      alert("لا يوجد غائبون في هذا التاريخ 🎉");
+      return;
+    }
+    const txt = `📋 أسماء الغائبين للافتقاد (${selectedDate}):\n` + absent.map((m, i) => `${i + 1}. ${m.name} (${m.group}) - ${m.phone || ""}`).join("\n");
+    navigator.clipboard.writeText(txt).then(() => alert("✅ تم نسخ أسماء الغائبين للواتساب!"));
   }
 
   function copyFullSummaryForWhatsApp() {
-    if (!isAdminUnlocked) return alert("🔐 أدخل كلمة سر الخادم أولاً.");
+    if (!isAdminUnlocked) {
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
+      return;
+    }
     const selectedDate = document.getElementById("adminDateSelect").value || todayKey;
     const presentIds = churchState.attendance[selectedDate] || [];
-    const servants = churchState.members.filter(m => m.group === "خدام");
-    const presentServants = servants.filter(s => presentIds.includes(s.id));
+    const presentMembers = churchState.members.filter(m => presentIds.includes(m.id));
     const absentMembers = churchState.members.filter(m => !presentIds.includes(m.id));
+    const servants = churchState.members.filter(m => String(m.group || "").trim() === "خدام");
+    const presentServants = servants.filter(s => presentIds.includes(s.id));
+
     const summary =
-      `✝️ ملخص الكنيسة (${selectedDate})\n` +
+      `✝️ ملخص الكنيسة الرسولية الأولى بالعزية (${selectedDate})\n` +
       `• إجمالي الأعضاء: ${churchState.members.length}\n` +
-      `• الحاضرون: ${presentIds.length}\n` +
-      `• الغائبون: ${absentMembers.length}\n` +
-      `• الخدام الحاضرون: ${presentServants.length} من ${servants.length}`;
-    navigator.clipboard.writeText(summary).then(() => alert("📲 تم نسخ ملخص الحضور والخدام للواتساب!"));
+      `• الحاضرون: ${presentMembers.length} | الغائبون: ${absentMembers.length}\n` +
+      `• الخدام: ${presentServants.length} حاضر من أصل ${servants.length}`;
+
+    navigator.clipboard.writeText(summary).then(() => alert("✅ تم نسخ الملخص للواتساب!"));
   }
 
   function downloadBackupJson() {
-    if (!isAdminUnlocked) return alert("🔐 أدخل كلمة سر الخادم أولاً.");
-    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({
+    if (!isAdminUnlocked) {
+      alert("🔐 أدخل كلمة سر لوحة الخادم أولاً.");
+      return;
+    }
+    const safeBackup = {
       exportedAt: new Date().toISOString(),
-      ...churchState
-    }, null, 2));
-    const link = document.createElement("a");
-    link.setAttribute("href", dataStr);
-    link.setAttribute("download", `نسخة_احتياطية_الكنيسة_${todayKey}.json`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  }
-
-  function parseStateFromRows(membersRows, attRows, msgRows) {
-    const parsedMembers = (membersRows || []).map(m => ({
-      id: m.id,
-      name: m.name,
-      phone: m.phone,
-      group: m.member_group || m.group || "عام",
-      points: Number(m.points) || 0,
-      joinedAt: m.joined_at || ""
-    }));
-
-    const parsedAtt = {};
-    (attRows || []).forEach(r => {
-      if (!parsedAtt[r.att_date]) parsedAtt[r.att_date] = [];
-      if (!parsedAtt[r.att_date].includes(r.member_id)) parsedAtt[r.att_date].push(r.member_id);
-    });
-
-    const parsedMsgs = msgRows || [];
-    let wcOpen = false;
-    let activeTopic = "ALL_CUSTOM";
-    let geminiApiKey = "";
-    let customVerse = "";
-    let announcement = "";
-    let servantPassword = churchState.servantPassword || localStorage.getItem("church_servant_pass_fallback") || "1234";
-    let servantQrToken = churchState.servantQrToken || localStorage.getItem(SERVANT_QR_TOKEN_KEY) || "SERVANT_MAIN_2026";
-    const customQuestions = [];
-    const customSlides = [];
-    const wcSolverLogs = {};
-
-    parsedMsgs.forEach(m => {
-      if (m.sender === "WC_CONTROL") wcOpen = m.text === "OPEN";
-      else if (m.sender === "TOPIC_CONTROL") activeTopic = m.text || "ALL_CUSTOM";
-      else if (m.sender === "PASS_CONTROL" && m.text) {
-        servantPassword = m.text.trim();
-        localStorage.setItem("church_servant_pass_fallback", servantPassword);
-      } else if (m.sender === "SERVANT_QR_TOKEN" && m.text) {
-        servantQrToken = m.text.trim();
-        localStorage.setItem(SERVANT_QR_TOKEN_KEY, servantQrToken);
-      } else if (m.sender === "GEMINI_KEY" && m.text) geminiApiKey = m.text.trim();
-      else if (m.sender === "VERSE_CONTROL" && m.text) customVerse = m.text.trim();
-      else if (m.sender === "ANN_CONTROL") announcement = (m.text || "").trim();
-      else if (m.sender === "CUSTOM_Q") {
-        try { customQuestions.push(JSON.parse(m.text)); } catch (_) {}
-      } else if (m.sender === "SLIDE_DECK") {
-        try { customSlides.unshift(JSON.parse(m.text)); } catch (_) {}
-      } else if (m.sender === "WC_LOG") {
-        try {
-          const logObj = JSON.parse(m.text);
-          if (logObj && logObj.memberId) wcSolverLogs[logObj.memberId] = logObj;
-        } catch (_) {}
-      } else if (m.sender === "QUIZ_SOLVER_LOG") {
-        try {
-          const qLog = JSON.parse(m.text);
-          if (qLog && qLog.memberId) quizSolverLogs[qLog.memberId] = qLog;
-        } catch (_) {}
-      } else if (m.sender === "QUIZ_SESSION_CFG") {
-        try {
-          const cfg = JSON.parse(m.text);
-          if (cfg && typeof cfg === "object") {
-            quizSessionConfig = {
-              endTime: Number(cfg.endTime) || 0,
-              excludedMemberIds: Array.isArray(cfg.excludedMemberIds) ? cfg.excludedMemberIds : []
-            };
-          }
-        } catch (_) {}
-      } else if (m.sender === "QUESTION_90D_HISTORY") {
-        try {
-          const hObj = JSON.parse(m.text);
-          if (hObj && hObj.fp && typeof hObj.seenAt === "number") {
-            if ((Date.now() - hObj.seenAt) <= QUESTION_NO_REPEAT_MS) {
-              const prevTs = question90dHistory[hObj.fp] || 0;
-              if (hObj.seenAt > prevTs) {
-                question90dHistory[hObj.fp] = hObj.seenAt;
-              }
-            }
-          }
-        } catch (_) {}
-      }
-    });
-
-    saveLocal90dHistory();
-
-    churchState = {
-      members: parsedMembers,
-      attendance: parsedAtt,
-      messages: parsedMsgs,
-      wcOpen,
-      customQuestions,
-      customSlides,
-      wcSolverLogs,
-      activeTopic,
-      geminiApiKey,
-      customVerse,
-      announcement,
-      servantPassword,
-      servantQrToken
+      members: churchState.members,
+      attendance: churchState.attendance,
+      wcOpen: churchState.wcOpen,
+      activeTopic: churchState.activeTopic,
+      customVerse: churchState.customVerse,
+      announcement: churchState.announcement,
+      customQuestionsCount: churchState.customQuestions.length,
+      customSlidesCount: churchState.customSlides.length
     };
-    saveOfflineSnapshot();
+    const blob = new Blob([JSON.stringify(safeBackup, null, 2)], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `نسخة_احتياطية_الكنيسة_${todayKey}.json`;
+    link.click();
   }
 
-  async function pullFromCloud(showResultAlert = false) {
+  async function pullFromCloud(showAlert = false) {
     const statusEl = document.getElementById("syncStatus");
-    const timeEl = document.getElementById("lastSyncTime");
+    const lastSyncEl = document.getElementById("lastSyncTime");
     saveSyncQueue();
+
+    if (navigator.onLine === false) {
+      if (statusEl) {
+        statusEl.textContent = `🟡 وضع أوف لاين — البيانات محفوظة محلياً (${offlineSyncQueue.length} بانتظار المزامنة)`;
+      }
+      renderAll();
+      return;
+    }
 
     try {
       const [membersRows, attRows, msgRows] = await Promise.all([
@@ -5176,56 +5151,162 @@
         sbFetchDirect("attendance", "?select=*"),
         sbFetchDirect("messages", "?select=*&order=id.asc")
       ]);
-      parseStateFromRows(membersRows, attRows, msgRows);
-      await ensureTodayChatQuestionPosted();
 
-      statusEl.textContent = offlineSyncQueue.length
-        ? `🟢 متصل — بانتظار مزامنة (${offlineSyncQueue.length})`
-        : "🟢 متصل بقاعدة البيانات (مزامنة كاملة)";
-      timeEl.textContent = `آخر تحديث: ${new Date().toLocaleTimeString("ar-EG")}`;
+      const remoteMembers = (membersRows || []).map(r => ({
+        id: r.id,
+        name: r.name,
+        phone: r.phone,
+        group: r.member_group || r.group || "عام",
+        points: Number(r.points) || 0,
+        joinedAt: r.joined_at || todayKey
+      }));
+
+      const localOnlyMembers = churchState.members.filter(lm => !remoteMembers.some(rm => rm.id === lm.id));
+      churchState.members = [...remoteMembers, ...localOnlyMembers];
+
+      const attMap = {};
+      (attRows || []).forEach(r => {
+        if (!attMap[r.att_date]) attMap[r.att_date] = [];
+        if (!attMap[r.att_date].includes(r.member_id)) attMap[r.att_date].push(r.member_id);
+      });
+      Object.keys(churchState.attendance || {}).forEach(d => {
+        if (!attMap[d]) attMap[d] = [];
+        (churchState.attendance[d] || []).forEach(mid => {
+          if (!attMap[d].includes(mid)) attMap[d].push(mid);
+        });
+      });
+      churchState.attendance = attMap;
+
+      churchState.messages = msgRows || [];
+      churchState.customQuestions = [];
+      churchState.customSlides = [];
+      churchState.wcSolverLogs = {};
+      quizSolverLogs = {};
+      churchState.wcOpen = false;
+      churchState.activeTopic = "ALL_CUSTOM";
+
+      for (const m of churchState.messages) {
+        if (m.sender === "WC_CONTROL") {
+          churchState.wcOpen = m.text === "OPEN";
+        } else if (m.sender === "TOPIC_CONTROL") {
+          churchState.activeTopic = m.text || "ALL_CUSTOM";
+        } else if (m.sender === "PASS_CONTROL" && m.text) {
+          churchState.servantPassword = m.text.trim();
+          localStorage.setItem("church_servant_pass_fallback", churchState.servantPassword);
+        } else if (m.sender === "SERVANT_QR_TOKEN" && m.text) {
+          churchState.servantQrToken = m.text.trim();
+          localStorage.setItem(SERVANT_QR_TOKEN_KEY, churchState.servantQrToken);
+        } else if (m.sender === "GEMINI_KEY" && m.text) {
+          churchState.geminiApiKey = m.text.trim();
+        } else if (m.sender === "VERSE_CONTROL" && m.text) {
+          churchState.customVerse = m.text.trim();
+        } else if (m.sender === "ANN_CONTROL") {
+          churchState.announcement = (m.text || "").trim();
+        } else if (m.sender === "CUSTOM_Q") {
+          try {
+            const parsedQ = JSON.parse(m.text);
+            if (parsedQ && parsedQ.q && Array.isArray(parsedQ.opts)) {
+              churchState.customQuestions.push(parsedQ);
+            }
+          } catch (_) {}
+        } else if (m.sender === "SLIDE_DECK") {
+          try {
+            const parsedSlide = JSON.parse(m.text);
+            if (parsedSlide && (parsedSlide.title || parsedSlide.body || parsedSlide.img || parsedSlide.fileUrl)) {
+              churchState.customSlides.unshift(parsedSlide);
+            }
+          } catch (_) {}
+        } else if (m.sender === "WC_LOG") {
+          try {
+            const parsedLog = JSON.parse(m.text);
+            if (parsedLog && parsedLog.memberId) {
+              churchState.wcSolverLogs[parsedLog.memberId] = parsedLog;
+            }
+          } catch (_) {}
+        } else if (m.sender === "QUIZ_SESSION_CFG") {
+          try {
+            const parsedCfg = JSON.parse(m.text);
+            if (parsedCfg) {
+              quizSessionConfig = {
+                endTime: Number(parsedCfg.endTime) || 0,
+                excludedMemberIds: Array.isArray(parsedCfg.excludedMemberIds) ? parsedCfg.excludedMemberIds : []
+              };
+            }
+          } catch (_) {}
+        } else if (m.sender === "QUIZ_SOLVER_LOG") {
+          try {
+            const parsedQLog = JSON.parse(m.text);
+            if (parsedQLog && parsedQLog.memberId) {
+              quizSolverLogs[parsedQLog.memberId] = parsedQLog;
+            }
+          } catch (_) {}
+        } else if (m.sender === "QUESTION_90D_HISTORY") {
+          try {
+            const parsedHist = JSON.parse(m.text);
+            if (parsedHist && parsedHist.fp && typeof parsedHist.seenAt === "number") {
+              const prevSeen = question90dHistory[parsedHist.fp] || 0;
+              if (parsedHist.seenAt > prevSeen) {
+                question90dHistory[parsedHist.fp] = parsedHist.seenAt;
+              }
+            }
+          } catch (_) {}
+        }
+      }
+
+      saveLocal90dHistory();
+      saveOfflineSnapshot();
+
+      const pendingNote = offlineSyncQueue.length > 0 ? ` (${offlineSyncQueue.length} بانتظار المزامنة)` : "";
+      statusEl.textContent = `🟢 متصل ومزامَن (${churchState.members.length} عضو)${pendingNote}`;
+      if (lastSyncEl) {
+        lastSyncEl.textContent = `آخر مزامنة: ${new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
+      }
       renderAll();
-      if (showResultAlert) alert("✅ تم الاتصال بقاعدة البيانات ومزامنة كافة البيانات بنجاح!");
-    } catch (err) {
-      statusEl.textContent = `🟡 وضع أوف لاين — البيانات محفوظة محلياً (${offlineSyncQueue.length} بانتظار المزامنة)`;
-      timeEl.textContent = `آخر محاولة: ${new Date().toLocaleTimeString("ar-EG")}`;
+      ensureTodayChatQuestionPosted();
+      if (showAlert) alert(`✅ تمت المزامنة بنجاح! عدد الأعضاء: ${churchState.members.length}`);
+    } catch (_) {
+      statusEl.textContent = `🟡 وضع أوف لاين — يعمل محلياً (${offlineSyncQueue.length} بانتظار المزامنة)`;
       renderAll();
-      if (showResultAlert) alert(`⚠️ وضع أوف لاين نشط الآن — كل التعديلات محفوظة محلياً وستُزامَن تلقائياً عند عودة الإنترنت.`);
+      ensureTodayChatQuestionPosted();
+      if (showAlert) alert("⚠️ لا يوجد اتصال بالشبكة حالياً — البيانات محفوظة محلياً وستُزامَن تلقائياً عند عودة الاتصال.");
     }
   }
 
   function renderAll() {
-    saveOfflineSnapshot();
-    saveSyncQueue();
+    renderAdminGateState();
     renderDailyVerse();
     renderMemberProfileExtras();
+    renderSlidesSection();
     renderQuiz100();
     renderQuiz();
-    renderWorldCupStandings();
-    renderWorldCupQuestions();
+    renderWorldCup();
     renderCaseSection();
     renderLeaderboard();
     renderChat();
-    renderSlidesSection();
     renderAdminQuestionsManager();
     renderAdminTable();
     renderAdminPrayers();
   }
 
-  loadOfflineSnapshot();
-  renderAll();
-  pullFromCloud(false);
-
   window.addEventListener("online", () => {
     flushOfflineSyncQueue(false);
   });
 
-  setInterval(() => {
-    if (offlineSyncQueue.length > 0) {
-      flushOfflineSyncQueue(false);
-    } else {
-      pullFromCloud(false);
+  window.addEventListener("offline", () => {
+    const statusEl = document.getElementById("syncStatus");
+    if (statusEl) {
+      statusEl.textContent = `🟡 وضع أوف لاين — يعمل محلياً (${offlineSyncQueue.length} بانتظار المزامنة)`;
     }
-  }, 15000);
+  });
+
+  loadOfflineSnapshot();
+  saveSyncQueue();
+  renderAll();
+  generateDaily100QuestionsWithAI(false);
+  flushOfflineSyncQueue(false);
+  setInterval(() => {
+    if (navigator.onLine !== false) flushOfflineSyncQueue(false);
+  }, 30000);
 </script>
 </body>
 </html>
